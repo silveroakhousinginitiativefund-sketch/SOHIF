@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<title>SOHIF | Disaster Recovery | US-European Bilateral Housing Authority</title>
+
+<style>
+
+:root{
+  --primary:#0b2e4f;
+  --secondary:#133b63;
+  --gold:#d4a64f;
+  --white:#ffffff;
+  --light:#f5f7fa;
+  --text:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#fff;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1200;
+  background:rgba(11,46,79,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.nav-item > a{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-item > a:hover{
+  color:var(--gold);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:38px;
+  left:0;
+  background:white;
+  min-width:240px;
+  border-radius:8px;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s ease;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.2s;
+}
+
+.dropdown a:hover{
+  background:#f3f4f6;
+  color:var(--primary);
+}
+
+/* APPLY BUTTON */
+
+.apply-btn{
+  background:var(--gold);
+  color:white;
+  padding:12px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.apply-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HAMBURGER */
+
+.hamburger{
+  display:none;
+  width:30px;
+  height:22px;
+  position:relative;
+  cursor:pointer;
+  z-index:1300;
+}
+
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:white;
+  border-radius:20px;
+  transition:0.35s ease;
+}
+
+.hamburger span:nth-child(1){
+  top:0;
+}
+
+.hamburger span:nth-child(2){
+  top:9px;
+}
+
+.hamburger span:nth-child(3){
+  top:18px;
+}
+
+/* ACTIVE HAMBURGER */
+
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  visibility:hidden;
+  transition:0.35s ease;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+
+  /* PREVENT CONTENT HIDING UNDER NAVBAR */
+  margin-top:78px;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:1s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+/* IMAGES */
+
+.slide1{
+  background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267');
+}
+
+.slide2{
+  background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+}
+
+.slide3{
+  background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858');
+}
+
+.nav-item > a i,
+.dropdown a i,
+.apply-btn i{
+  margin-right:10px;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.apply-btn i{
+  margin-right:10px;
+  color:white;
+  font-size:24px;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* optional polish */
+.nav-item > a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* circular image */
+.logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+}
+
+.logo img{
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  max-width:900px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:white;
+}
+
+.btn-secondary{
+  background:white;
+  color:var(--primary);
+}
+
+.hero-buttons a:hover{
+  transform:translateY(-2px);
+}
+
+/* INDICATORS */
+
+.indicators{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:110px 30px 40px;
+    gap:25px;
+    transition:0.4s ease;
+    z-index:1100;
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .dropdown{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    background:transparent;
+    display:none;
+    margin-top:10px;
+  }
+
+  .dropdown a{
+    color:white;
+    padding:10px 0;
+  }
+
+  .nav-item.open .dropdown{
+    display:block;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    margin-top:72px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:110px 30px 80px;
+
+    -webkit-overflow-scrolling:touch;
+  }
+
+}
+@media(max-width:992px){
+  .nav-links{
+    scrollbar-width:thin;
+    scrollbar-color:rgba(212,166,79,0.6) transparent;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    width:6px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb{
+    background:rgba(212,166,79,0.6);
+    border-radius:10px;
+  }
+}
+
+/* =========================================================== */
+/* DISASTER RECOVERY SECTION — NEW, INTEGRATED WITH SOHIF THEME */
+/* =========================================================== */
+
+/* ── HERO BANNER ── */
+.dr-hero{
+  background:linear-gradient(135deg, var(--primary) 0%, #0d3a60 60%, #071c31 100%);
+  position:relative;
+  overflow:hidden;
+  padding:110px 24px 90px;
+  text-align:center;
+  color:#fff;
+}
+
+.dr-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(212,166,79,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* subtle grid overlay */
+.dr-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+.dr-hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  margin:auto;
+}
+
+.dr-hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(212,166,79,0.15);
+  border:1px solid rgba(212,166,79,0.45);
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:8px 20px;
+  border-radius:30px;
+  margin-bottom:28px;
+}
+
+.dr-hero h1{
+  font-size:3.2rem;
+  line-height:1.15;
+  margin-bottom:22px;
+  font-weight:800;
+}
+
+.dr-hero h1 span{
+  color:var(--gold);
+}
+
+.dr-hero p{
+  font-size:1.08rem;
+  line-height:1.85;
+  color:rgba(255,255,255,0.82);
+  max-width:780px;
+  margin:0 auto 38px;
+}
+
+.dr-hero-stats{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+  flex-wrap:wrap;
+  margin-top:48px;
+  padding-top:38px;
+  border-top:1px solid rgba(255,255,255,0.10);
+}
+
+.dr-stat{
+  text-align:center;
+}
+
+.dr-stat strong{
+  display:block;
+  font-size:2.2rem;
+  font-weight:800;
+  color:var(--gold);
+  line-height:1;
+}
+
+.dr-stat span{
+  display:block;
+  font-size:13px;
+  color:rgba(255,255,255,0.65);
+  margin-top:6px;
+  letter-spacing:0.5px;
+}
+
+/* ── SECTION INTRO ── */
+.dr-intro{
+  background:var(--light);
+  padding:80px 24px;
+  text-align:center;
+}
+
+.dr-intro-inner{
+  max-width:1000px;
+  margin:auto;
+}
+
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.section-label::before,
+.section-label::after{
+  content:"";
+  display:block;
+  width:32px;
+  height:2px;
+  background:var(--gold);
+}
+
+.dr-intro h2{
+  font-size:2.4rem;
+  color:var(--primary);
+  margin-bottom:22px;
+  line-height:1.2;
+}
+
+.dr-intro p{
+  font-size:1rem;
+  color:#4b5563;
+  line-height:1.9;
+  max-width:820px;
+  margin:auto;
+}
+
+/* ── PROGRAM NAV TABS ── */
+.dr-tabs{
+  background:var(--primary);
+  display:flex;
+  justify-content:center;
+  gap:0;
+  position:sticky;
+  top:78px;
+  z-index:900;
+  border-bottom:3px solid var(--gold);
+  flex-wrap:wrap;
+}
+
+.dr-tab{
+  color:rgba(255,255,255,0.70);
+  padding:18px 28px;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.4px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border-bottom:3px solid transparent;
+  margin-bottom:-3px;
+  transition:0.25s ease;
+  text-decoration:none;
+}
+
+.dr-tab:hover,
+.dr-tab.active{
+  color:#fff;
+  border-bottom-color:var(--gold);
+  background:rgba(212,166,79,0.10);
+}
+
+.dr-tab i{
+  font-size:16px;
+  color:var(--gold);
+}
+
+/* ── PROGRAM PANELS ── */
+.dr-panel{
+  display:none;
+}
+
+.dr-panel.active{
+  display:block;
+}
+
+/* ── SHARED PANEL HERO ── */
+.panel-hero{
+  position:relative;
+  height:480px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:flex-end;
+}
+
+.panel-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(7,28,49,0.92) 0%, rgba(7,28,49,0.40) 60%, transparent 100%);
+}
+
+.panel-hero-content{
+  position:relative;
+  z-index:2;
+  padding:48px 60px;
+  max-width:800px;
+}
+
+.panel-hero-content .badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--gold);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:6px 16px;
+  border-radius:20px;
+  margin-bottom:16px;
+}
+
+.panel-hero-content h2{
+  font-size:2.6rem;
+  color:#fff;
+  font-weight:800;
+  line-height:1.15;
+  margin-bottom:12px;
+}
+
+.panel-hero-content p{
+  color:rgba(255,255,255,0.85);
+  font-size:1rem;
+  line-height:1.7;
+}
+
+/* ── PANEL BODY ── */
+.panel-body{
+  max-width:1300px;
+  margin:auto;
+  padding:80px 40px;
+}
+
+/* OVERVIEW BLOCK */
+.panel-overview{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:64px;
+  align-items:start;
+  margin-bottom:80px;
+}
+
+.panel-overview-text h3{
+  font-size:1.75rem;
+  color:var(--primary);
+  margin-bottom:20px;
+  line-height:1.3;
+}
+
+.panel-overview-text p{
+  font-size:0.975rem;
+  color:#374151;
+  line-height:1.95;
+  margin-bottom:18px;
+}
+
+.panel-overview-text p:last-child{
+  margin-bottom:0;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box{
+  background:var(--primary);
+  border-radius:14px;
+  padding:38px 34px;
+  color:#fff;
+}
+
+.highlight-box h4{
+  font-size:1.1rem;
+  color:var(--gold);
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.highlight-box ul{
+  list-style:none;
+}
+
+.highlight-box ul li{
+  padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  font-size:14px;
+  line-height:1.65;
+  color:rgba(255,255,255,0.88);
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.highlight-box ul li:last-child{
+  border-bottom:none;
+}
+
+.highlight-box ul li i{
+  color:var(--gold);
+  font-size:15px;
+  margin-top:2px;
+  flex-shrink:0;
+}
+
+/* SERVICES GRID */
+.services-label{
+  text-align:center;
+  margin-bottom:44px;
+}
+
+.services-label h3{
+  font-size:1.85rem;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.services-label p{
+  color:#6b7280;
+  font-size:0.96rem;
+  max-width:680px;
+  margin:auto;
+  line-height:1.8;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px;
+  margin-bottom:80px;
+}
+
+.service-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:34px 28px;
+  transition:0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:100%;
+  background:var(--gold);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:0.3s ease;
+}
+
+.service-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(11,46,79,0.12);
+  border-color:transparent;
+}
+
+.service-card:hover::before{
+  transform:scaleY(1);
+}
+
+.service-card-icon{
+  width:54px;
+  height:54px;
+  background:rgba(11,46,79,0.07);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+}
+
+.service-card-icon i{
+  font-size:22px;
+  color:var(--primary);
+}
+
+.service-card h4{
+  font-size:1.05rem;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.service-card p{
+  font-size:14px;
+  color:#4b5563;
+  line-height:1.8;
+}
+
+/* ELIGIBILITY TABLE */
+.eligibility-block{
+  background:var(--light);
+  border-radius:16px;
+  padding:54px 44px;
+  margin-bottom:80px;
+}
+
+.eligibility-block h3{
+  font-size:1.6rem;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+.eligibility-block > p{
+  color:#6b7280;
+  font-size:0.94rem;
+  margin-bottom:32px;
+  line-height:1.75;
+}
+
+.eligibility-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.elig-card{
+  background:#fff;
+  border-radius:10px;
+  padding:24px 26px;
+  border-left:4px solid var(--gold);
+}
+
+.elig-card h5{
+  font-size:14px;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.elig-card p{
+  font-size:14px;
+  color:#374151;
+  line-height:1.8;
+}
+
+/* PROCESS TIMELINE */
+.process-block{
+  margin-bottom:80px;
+}
+
+.process-block h3{
+  font-size:1.75rem;
+  color:var(--primary);
+  margin-bottom:10px;
+  text-align:center;
+}
+
+.process-block > p{
+  color:#6b7280;
+  text-align:center;
+  font-size:0.95rem;
+  margin-bottom:48px;
+  line-height:1.8;
+}
+
+.timeline{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  top:36px;
+  left:12.5%;
+  right:12.5%;
+  height:3px;
+  background:linear-gradient(90deg, var(--gold) 0%, rgba(212,166,79,0.3) 100%);
+  z-index:0;
+}
+
+.timeline-step{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:0 20px;
+}
+
+.step-num{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  font-size:1.3rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  border:4px solid var(--gold);
+  box-shadow:0 8px 25px rgba(11,46,79,0.20);
+}
+
+.timeline-step h5{
+  font-size:15px;
+  color:var(--primary);
+  margin-bottom:10px;
+  font-weight:700;
+}
+
+.timeline-step p{
+  font-size:13.5px;
+  color:#4b5563;
+  line-height:1.75;
+}
+
+/* CTA BLOCK */
+.panel-cta{
+  background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius:20px;
+  padding:64px 54px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+  color:#fff;
+  flex-wrap:wrap;
+}
+
+.panel-cta-text h3{
+  font-size:1.9rem;
+  margin-bottom:14px;
+}
+
+.panel-cta-text p{
+  font-size:0.97rem;
+  color:rgba(255,255,255,0.80);
+  line-height:1.8;
+  max-width:600px;
+}
+
+.panel-cta-buttons{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  flex-shrink:0;
+}
+
+.cta-btn-primary{
+  background:var(--gold);
+  color:#fff;
+  padding:15px 30px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:15px;
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.cta-btn-secondary{
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  padding:15px 30px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  border:1px solid rgba(255,255,255,0.30);
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.cta-btn-primary:hover,
+.cta-btn-secondary:hover{
+  transform:translateY(-3px);
+}
+
+/* PANEL BACKGROUNDS */
+.flood-bg  { background-image:url('https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600'); }
+.fire-bg   { background-image:url('https://images.unsplash.com/photo-1623210584419-0f4ef0562a41?w=1600'); }
+.hurricane-bg{ background-image:url('https://images.unsplash.com/photo-1504707748692-419802cf939d?w=1600'); }
+.shelter-bg{ background-image:url('https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=1600'); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .services-grid{ grid-template-columns:repeat(2,1fr); }
+  .timeline{ grid-template-columns:repeat(2,1fr); gap:40px; }
+  .timeline::before{ display:none; }
+}
+
+@media(max-width:900px){
+  .panel-overview{ grid-template-columns:1fr; gap:36px; }
+  .eligibility-grid{ grid-template-columns:1fr; }
+  .panel-cta{ flex-direction:column; padding:44px 32px; }
+  .panel-hero-content{ padding:36px 30px; }
+  .panel-hero-content h2{ font-size:1.9rem; }
+  .panel-body{ padding:60px 24px; }
+}
+
+@media(max-width:640px){
+  .dr-hero h1{ font-size:2.1rem; }
+  .dr-hero-stats{ gap:28px; }
+  .services-grid{ grid-template-columns:1fr; }
+  .timeline{ grid-template-columns:1fr; }
+  .dr-tabs .dr-tab{ font-size:12px; padding:15px 14px; }
+  .dr-intro h2{ font-size:1.7rem; }
+}
+
+/* ========================= */
+/* ELITE FEMA FOOTER */
+/* ========================= */
+
+.elite-footer{
+  background:#071c31;
+  color:white;
+  margin-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+
+.footer-top{
+  background:linear-gradient(
+    135deg,
+    rgba(212,166,79,0.12),
+    rgba(255,255,255,0.03)
+  );
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-top-content{
+  max-width:1400px;
+  margin:auto;
+  padding:70px 24px;
+  text-align:center;
+}
+
+.footer-top-content h2{
+  font-size:2.7rem;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+.footer-top-content p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+  font-size:1rem;
+}
+
+.footer-top-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.footer-btn{
+  padding:15px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.primary-btn{
+  background:var(--gold);
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:var(--primary);
+}
+
+.footer-btn:hover{
+  transform:translateY(-3px);
+}
+
+.footer-main{
+  max-width:1400px;
+  margin:auto;
+  padding:80px 40px;
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;
+  gap:50px;
+  align-items:flex-start;
+}
+
+.footer-column{
+  width:100%;
+  text-align:left;
+}
+
+.footer-brand{
+  padding-right:20px;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.footer-logo img{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+}
+
+.footer-logo h3{
+  font-size:1.5rem;
+  margin-bottom:3px;
+}
+
+.footer-logo span{
+  font-size:13px;
+  color:rgba(255,255,255,0.7);
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+.footer-column h4{
+  margin-bottom:22px;
+  font-size:1.08rem;
+  position:relative;
+}
+
+.footer-column h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:45px;
+  height:2px;
+  background:var(--gold);
+}
+
+.footer-column ul{
+  list-style:none;
+}
+
+.footer-column ul li{
+  margin-bottom:15px;
+}
+
+.footer-column ul li a{
+  text-decoration:none;
+  color:rgba(255,255,255,0.75);
+  transition:0.3s;
+  font-size:15px;
+}
+
+.footer-column ul li a:hover{
+  color:var(--gold);
+  padding-left:5px;
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:24px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+  max-width:1400px;
+  margin:auto;
+}
+
+.footer-bottom p{
+  color:rgba(255,255,255,0.65);
+  font-size:14px;
+}
+
+.footer-bottom-links{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom-links a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.footer-bottom-links a:hover{
+  color:var(--gold);
+}
+
+@media(max-width:1100px){
+  .footer-main{
+    grid-template-columns:repeat(2,1fr);
+    gap:45px;
+  }
+}
+
+@media(max-width:768px){
+  .footer-top-content{
+    padding:60px 20px;
+    text-align:center;
+  }
+  .footer-top-content h2{
+    font-size:2rem;
+    line-height:1.3;
+  }
+  .footer-top-content p{
+    font-size:0.95rem;
+  }
+  .footer-top-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+  .footer-btn{
+    width:100%;
+    max-width:320px;
+  }
+  .footer-main{
+    grid-template-columns:1fr;
+    padding:60px 24px;
+    gap:45px;
+    text-align:center;
+  }
+  .footer-column{
+    text-align:center;
+  }
+  .footer-brand{
+    padding-right:0;
+  }
+  .footer-logo{
+    justify-content:center;
+  }
+  .footer-brand p{
+    text-align:center;
+  }
+  .footer-column h4::after{
+    left:50%;
+    transform:translateX(-50%);
+  }
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    padding:24px;
+  }
+  .footer-bottom-links{
+    justify-content:center;
+  }
+}
+
+@media(max-width:480px){
+  .footer-top-content h2{
+    font-size:1.6rem;
+  }
+  .footer-logo img{
+    width:150px;
+    height:150px;
+  }
+  .footer-main{
+    padding:50px 18px;
+  }
+  .footer-column ul li a,
+  .footer-brand p {
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="sohif.jpg" alt="SOHIF Logo">
+      <span>SOHIF</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-layer-group"></i> Programs</a>
+        <div class="dropdown">
+          <a href="programs.html#stabilization"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+          <a href="programs.html#recovery"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+          <a href="programs.html#rehabilitation"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+          <a href="programs.html#restoration"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+        <div class="dropdown">
+          <a href="disaster.html#flood"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+          <a href="disaster.html#wildfire"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+          <a href="disaster.html#hurricane"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+          <a href="disaster.html#shelter"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="login.html"><i class="fa-solid fa-user-shield"></i> Grant Portal</a>
+      </div>
+      <div class="nav-item">
+        <a href="applicationstatus.html"><i class="fa-solid fa-file-circle-check"></i> Application Status</a>
+      </div>
+      <div class="nav-item">
+        <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+      </div>
+      <div class="nav-item">
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </div>
+      <a href="apply.html" class="apply-btn"><i class="fa-solid fa-circle-exclamation"></i> Apply Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="slide slide1 active">
+    <div class="hero-content">
+      <h1>Emergency Housing Relief For Disaster-Affected Families</h1>
+      <p>Providing structured housing assistance, emergency recovery support, and humanitarian aid for vulnerable households nationwide.</p>
+      <div class="hero-buttons">
+        <a href="apply.html" class="btn-primary">Apply For Assistance</a>
+        <a href="apply.html#eligibility" class="btn-secondary">Check Eligibility</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide2">
+    <div class="hero-content">
+      <h1>Rebuilding Communities With Safe Housing Support</h1>
+      <p>Delivering recovery-focused housing initiatives for families, seniors, veterans, and disaster survivors.</p>
+      <div class="hero-buttons">
+        <a href="disaster.html" class="btn-primary">Disaster Recovery</a>
+        <a href="about.html" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide3">
+    <div class="hero-content">
+      <h1>Structured Relief. Secure Assistance. Trusted Support.</h1>
+      <p>Supporting long-term housing restoration through transparent disaster assistance programs and recovery services.</p>
+      <div class="hero-buttons">
+        <a href="applicationstatus.html" class="btn-primary">Track Application</a>
+        <a href="resources.html" class="btn-secondary">Housing Resources</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="indicators">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================ -->
+<!-- DISASTER RECOVERY SECTION                                    -->
+<!-- ============================================================ -->
+
+<!-- SECTION HERO BANNER -->
+<section class="dr-hero" id="disaster-recovery">
+  <div class="dr-hero-inner">
+
+    <div class="dr-hero-badge">
+      <i class="fa-solid fa-cloud-bolt"></i>
+      Silver Oak Housing Initiative Fund
+    </div>
+
+    <h1>Disaster Recovery <span>Programs</span></h1>
+
+    <p>
+      When catastrophe strikes, Silver Oak Housing Initiative Fund (SOHIF) stands at the front line of response — deploying structured financial assistance, emergency housing grants, and long-term recovery services to families and communities devastated by natural disasters. Our four core disaster recovery programs are purpose-built to address the distinct challenges posed by floods, wildfires, hurricanes, and displacement crises. We operate with the speed of emergency response and the accountability of a federally aligned assistance framework, ensuring every dollar reaches those who need it most.
+    </p>
+
+    <div class="dr-hero-stats">
+      <div class="dr-stat">
+        <strong>$2.4B+</strong>
+        <span>Assistance Disbursed</span>
+      </div>
+      <div class="dr-stat">
+        <strong>148,000+</strong>
+        <span>Households Served</span>
+      </div>
+      <div class="dr-stat">
+        <strong>38</strong>
+        <span>States Covered</span>
+      </div>
+      <div class="dr-stat">
+        <strong>96hrs</strong>
+        <span>Average Response Time</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION INTRO -->
+<div class="dr-intro">
+  <div class="dr-intro-inner">
+    <div class="section-label">Our Programs</div>
+    <h2>Comprehensive Recovery for Every Disaster Type</h2>
+    <p>
+      Natural disasters do not discriminate — they disrupt lives regardless of income, geography, or circumstance. SOHIF's Disaster Recovery Division maintains four specialized programs tailored to the unique damage profiles, health hazards, and rebuilding timelines associated with each major disaster category. Select a program below to learn about eligibility, available services, and how to begin your application.
+    </p>
+  </div>
+</div>
+
+<!-- PROGRAM TABS -->
+<div class="dr-tabs" id="drTabs">
+  <a href="#" class="dr-tab active" data-panel="flood">
+    <i class="fa-solid fa-water"></i> Flood Recovery
+  </a>
+  <a href="apply.html" class="dr-tab" data-panel="wildfire">
+    <i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance
+  </a>
+  <a href="#" class="dr-tab" data-panel="hurricane">
+    <i class="fa-solid fa-wind"></i> Hurricane Support
+  </a>
+  <a href="#" class="dr-tab" data-panel="shelter">
+    <i class="fa-solid fa-house-circle-check"></i> Emergency Shelter
+  </a>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 1 — FLOOD RECOVERY      -->
+<!-- ============================= -->
+<div class="dr-panel active" id="panel-flood">
+
+  <div class="panel-hero flood-bg">
+    <div class="panel-hero-content">
+      <div class="badge"><i class="fa-solid fa-water"></i> Flood Recovery Program</div>
+      <h2>Restoring Homes and Lives After Floodwaters Recede</h2>
+      <p>Delivering immediate financial relief and long-term structural support to households submerged, damaged, or displaced by riverine, coastal, and flash-flood events.</p>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <!-- OVERVIEW -->
+    <div class="panel-overview">
+      <div class="panel-overview-text">
+        <h3>Program Overview: SOHIF Flood Recovery Initiative</h3>
+        <p>
+          Flooding is the single most prevalent and costly natural disaster in the United States, accounting for more than 40 percent of all federally declared disaster events over the past two decades. When floodwaters invade a home, they do not merely damage walls and flooring — they saturate structural framing, destroy electrical systems, contaminate potable water sources, and generate toxic mold colonies that persist for months after the water recedes. The consequences for low-to-moderate income families are often permanent: displaced without adequate insurance, unable to afford professional remediation, and left to navigate a fragmented network of government programs that frequently fails to close the gap between need and assistance.
+        </p>
+        <p>
+          SOHIF's Flood Recovery Initiative was established precisely to bridge that gap. We combine direct grant assistance with hands-on case management, connecting survivors with licensed remediation contractors, temporary housing subsidies, and navigational support through state and federal aid applications. Our Flood Recovery specialists are embedded in high-risk communities well before disaster strikes, enabling us to mobilize within 72 hours of a federal disaster declaration and reach survivors before secondary hazards — mold, structural collapse, contaminated groundwater — compound the original damage.
+        </p>
+        <p>
+          Grant awards under the Flood Recovery Initiative range from $2,500 in emergency stabilization funding to $85,000 for comprehensive structural restoration, with determinations made based on documented damage assessments, household income, insurance coverage gaps, and the presence of vulnerable household members including children under 18, adults over 65, and individuals living with disabilities.
+        </p>
+      </div>
+      <div class="highlight-box">
+        <h4><i class="fa-solid fa-circle-check"></i> What Flood Recovery Covers</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Emergency water extraction and structural drying services to prevent secondary mold colonization</li>
+          <li><i class="fa-solid fa-check"></i> Mold assessment, professional remediation, and post-treatment air quality certification</li>
+          <li><i class="fa-solid fa-check"></i> Replacement of contaminated insulation, drywall, flooring, and cabinetry</li>
+          <li><i class="fa-solid fa-check"></i> Electrical system inspection and rewiring where floodwater infiltration compromised wiring</li>
+          <li><i class="fa-solid fa-check"></i> HVAC system cleaning, decontamination, or full replacement as warranted</li>
+          <li><i class="fa-solid fa-check"></i> Foundation waterproofing and sump pump installation to mitigate repeat flood exposure</li>
+          <li><i class="fa-solid fa-check"></i> Temporary rental assistance for households unable to safely occupy damaged properties</li>
+          <li><i class="fa-solid fa-check"></i> Household goods replacement grants for essential furniture, appliances, and personal items</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services-label">
+      <h3>Core Services Delivered</h3>
+      <p>Our Flood Recovery team coordinates a full continuum of services, from the moment floodwaters recede through the completion of permanent repairs and re-occupancy.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h4>Rapid Damage Assessment</h4>
+        <p>Certified inspectors conduct same-week structural, mechanical, and environmental assessments to establish documented damage baselines that support grant calculations and contractor bids.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-house-flood-water"></i></div>
+        <h4>Emergency Stabilization Grants</h4>
+        <p>Immediate awards of up to $12,500 disbursed within five business days of approval to fund urgent remediation, temporary lodging, and essential living supplies during the acute recovery phase.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-hammer"></i></div>
+        <h4>Structural Restoration Funding</h4>
+        <p>Long-term reconstruction grants covering framing, roofing, mechanical systems, and interior finishes, administered in milestone-based disbursements tied to verified contractor completion reports.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-person-shelter"></i></div>
+        <h4>Temporary Housing Subsidy</h4>
+        <p>Monthly rental assistance payments made directly to landlords on behalf of displaced households for up to 18 months while primary residences undergo federally certified rehabilitation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+        <h4>Mold Remediation Program</h4>
+        <p>Fully funded mold testing, professional abatement, and post-remediation verification for households where income limitations make private remediation financially inaccessible.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-file-shield"></i></div>
+        <h4>NFIP Navigation Assistance</h4>
+        <p>Dedicated case managers guide uninsured and underinsured applicants through National Flood Insurance Program claims, FEMA Individual Assistance appeals, and SBA disaster loan applications.</p>
+      </div>
+    </div>
+
+    <!-- ELIGIBILITY -->
+    <div class="eligibility-block">
+      <h3>Eligibility Requirements</h3>
+      <p>The SOHIF Flood Recovery Initiative serves owner-occupants and renter households in federally declared flood disaster areas. The following criteria apply to all applicants.</p>
+      <div class="eligibility-grid">
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-location-dot" style="color:var(--gold);margin-right:8px"></i> Residency & Occupancy</h5>
+          <p>Applicants must demonstrate primary occupancy of the damaged dwelling for a minimum of 90 consecutive days immediately preceding the disaster event. Seasonal and investment properties are ineligible.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-dollar-sign" style="color:var(--gold);margin-right:8px"></i> Income Qualification</h5>
+          <p>Household income must not exceed 120% of the Area Median Income (AMI) for the applicant's county. Priority consideration is extended to households at or below 80% AMI, with dedicated grant pools reserved for this tier.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-certificate" style="color:var(--gold);margin-right:8px"></i> Disaster Declaration</h5>
+          <p>The property must be located within a county included in a Presidential Major Disaster Declaration authorizing Individual Assistance. SOHIF supplements — and does not replace — FEMA IA and SBA disaster lending programs.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-file-lines" style="color:var(--gold);margin-right:8px"></i> Documentation</h5>
+          <p>Applicants must submit proof of identity, occupancy documentation, income verification, and either a FEMA inspection report or independent damage assessment completed by a licensed professional engineer or contractor.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="process-block">
+      <h3>Application & Recovery Timeline</h3>
+      <p>Our streamlined four-stage process is designed to move eligible households from application to funded recovery as efficiently as possible.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <h5>Apply Online or In Person</h5>
+          <p>Submit your application through our Grant Portal, by phone, or at a SOHIF Disaster Recovery Center. Bilingual staff are available at all locations.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <h5>Intake & Damage Review</h5>
+          <p>A SOHIF case manager reviews your documentation and coordinates an on-site or virtual damage assessment within 5–10 business days of application receipt.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <h5>Award Determination</h5>
+          <p>The Recovery Review Board issues a formal award determination letter specifying grant amounts, funding tiers, and any conditions within 15 business days of a complete application.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <h5>Disbursement & Case Close</h5>
+          <p>Approved funds are disbursed directly to licensed contractors or via ACH to the household account. Case managers monitor project milestones through final inspection and occupancy clearance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="panel-cta">
+      <div class="panel-cta-text">
+        <h3>Ready to Begin Your Flood Recovery Application?</h3>
+        <p>Our case managers are standing by to help you navigate every step — from initial intake through final disbursement. Apply today or call our Disaster Hotline to speak with a specialist within the hour.</p>
+      </div>
+      <div class="panel-cta-buttons">
+        <a href="apply.html" class="cta-btn-primary"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="resources.html" class="cta-btn-secondary"><i class="fa-solid fa-phone"></i> Call Hotline</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 2 — WILDFIRE ASSISTANCE -->
+<!-- ============================= -->
+<div class="dr-panel" id="panel-wildfire">
+
+  <div class="panel-hero fire-bg">
+    <div class="panel-hero-content">
+      <div class="badge"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance Program</div>
+      <h2>Rebuilding What Fire Took — With Dignity and Speed</h2>
+      <p>Comprehensive recovery grants, air quality remediation support, and long-term housing assistance for families whose homes and communities have been consumed by wildfire.</p>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <div class="panel-overview">
+      <div class="panel-overview-text">
+        <h3>Program Overview: SOHIF Wildfire Assistance Initiative</h3>
+        <p>
+          Wildfires have undergone a dramatic and alarming transformation over the past decade. What once were seasonal, geographically contained events confined largely to remote forest land have become year-round catastrophes that routinely penetrate suburban and urban communities, incinerating entire neighborhoods within hours. The 2018 Camp Fire, the 2021 Marshall Fire, and the 2023 Maui disaster collectively displaced over 120,000 households and caused destruction that private insurance — riddled with policy exclusions and claims disputes — could only partially offset. For low-income homeowners and renters caught without adequate coverage, the financial consequences are existential.
+        </p>
+        <p>
+          SOHIF's Wildfire Assistance Initiative provides layered financial support designed to address wildfire's uniquely complex recovery environment. Unlike floods or storms, wildfires generate airborne toxins — benzene, formaldehyde, polycyclic aromatic hydrocarbons, and heavy metals from synthetic materials — that infiltrate neighboring structures through HVAC systems and porous building materials even when a structure is not directly burned. Our program covers not only total-loss reconstruction assistance but also smoke and ash remediation for partially affected structures, replacement of contaminated HVAC systems, and indoor air quality certification before re-occupancy is authorized.
+        </p>
+        <p>
+          For households with total structural losses, SOHIF administers Construction Assistance Grants of up to $125,000 to bridge the gap between insurance settlements and actual rebuilding costs — a gap that in high-cost Western markets routinely exceeds $200,000. We partner with state rebuilding programs in California, Oregon, Colorado, New Mexico, and Hawaii to ensure our grants are coordinated, not duplicative, and that survivors receive the maximum available assistance across all funding streams.
+        </p>
+      </div>
+      <div class="highlight-box">
+        <h4><i class="fa-solid fa-circle-check"></i> What Wildfire Assistance Covers</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Total structural loss reconstruction grants bridging insurance coverage gaps</li>
+          <li><i class="fa-solid fa-check"></i> Smoke, soot, and toxic ash remediation for partially damaged or neighboring structures</li>
+          <li><i class="fa-solid fa-check"></i> HVAC system decontamination or replacement due to smoke infiltration</li>
+          <li><i class="fa-solid fa-check"></i> Indoor air quality testing and post-remediation occupancy certification</li>
+          <li><i class="fa-solid fa-check"></i> Landscaping and erosion control for properties at post-fire landslide risk</li>
+          <li><i class="fa-solid fa-check"></i> Extended temporary housing subsidies for communities with limited rental stock</li>
+          <li><i class="fa-solid fa-check"></i> Mental health and trauma-informed case management services</li>
+          <li><i class="fa-solid fa-check"></i> Insurance claims advocacy and dispute resolution support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-label">
+      <h3>Core Services Delivered</h3>
+      <p>Wildfire recovery demands a multi-disciplinary approach. SOHIF coordinates environmental specialists, licensed contractors, mental health professionals, and legal advocates under one case management umbrella.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-wind"></i></div>
+        <h4>Air Quality & Toxic Ash Remediation</h4>
+        <p>Certified industrial hygienists test structures for wildfire-derived toxins. Positive results trigger full-funded remediation including HEPA vacuuming, ozone treatment, and surface decontamination protocols approved by state health departments.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-building-circle-xmark"></i></div>
+        <h4>Total Loss Reconstruction Grants</h4>
+        <p>For households with complete structural losses, SOHIF issues phased construction grants that activate upon permits being pulled, with milestone disbursements tied to verified framing, rough-in, and final inspections.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h4>Insurance Dispute Advocacy</h4>
+        <p>Wildfire insurance claims are among the most frequently disputed in the industry. SOHIF provides licensed public adjusters and legal navigators to support survivors in challenging undervalued settlements and denial decisions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-brain"></i></div>
+        <h4>Trauma-Informed Case Management</h4>
+        <p>Every wildfire survivor assigned to SOHIF receives a dedicated case manager trained in trauma-informed care — ensuring that the bureaucratic demands of recovery do not compound the psychological toll of sudden, total loss.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-tree"></i></div>
+        <h4>Erosion Control & Land Stabilization</h4>
+        <p>Fire-denuded slopes present life-threatening landslide risk during subsequent rain events. SOHIF funds emergency erosion control measures including hydromulching, silt fencing, and revegetation for at-risk parcels.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4>Fire-Hardening Retrofit Grants</h4>
+        <p>For survivors rebuilding or returning to fire-prone zones, SOHIF offers supplemental retrofit grants covering Class A roofing, ember-resistant venting, dual-pane tempered glazing, and non-combustible deck materials.</p>
+      </div>
+    </div>
+
+    <div class="eligibility-block">
+      <h3>Eligibility Requirements</h3>
+      <p>Wildfire Assistance grants are available to owner-occupants and qualifying renters in state or federally declared wildfire disaster areas.</p>
+      <div class="eligibility-grid">
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-fire" style="color:var(--gold);margin-right:8px"></i> Disaster Area Location</h5>
+          <p>The affected property must be within a wildfire perimeter or confirmed smoke/ash impact zone associated with a declared disaster or a SOHIF-designated community wildfire event.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-dollar-sign" style="color:var(--gold);margin-right:8px"></i> Income & Insurance Gap</h5>
+          <p>Applicants at or below 150% AMI with documented insurance coverage shortfalls are prioritized. Households without any insurance coverage receive additional grant-tier consideration through our Uninsured Survivor Fund.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-house-fire" style="color:var(--gold);margin-right:8px"></i> Damage Classification</h5>
+          <p>SOHIF accepts total loss, major damage (greater than 50% destruction), and minor/smoke-impact classifications. Each tier corresponds to a distinct grant product with its own application track and award ceiling.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-id-card" style="color:var(--gold);margin-right:8px"></i> Documentation Required</h5>
+          <p>Applicants must submit proof of ownership or tenancy, government-issued photo ID, income documentation, and either a FEMA inspection letter, insurance company damage report, or a SOHIF-commissioned independent assessment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-block">
+      <h3>Application & Recovery Timeline</h3>
+      <p>We streamline the recovery process so survivors can focus on healing rather than paperwork.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <h5>Register & Apply</h5>
+          <p>Register through the SOHIF Disaster Portal or call our 24/7 Wildfire Hotline. Applications can be completed in under 30 minutes with a dedicated intake specialist.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <h5>Environmental Assessment</h5>
+          <p>A SOHIF-contracted environmental specialist and structural assessor visits the property within 7 days to document damage, test air quality, and establish the scope of remediation and reconstruction.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <h5>Recovery Plan & Award</h5>
+          <p>A personalized Recovery Action Plan is developed with the survivor and presented alongside the formal grant award notification. Survivors may accept, request modification, or appeal determinations within 30 days.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <h5>Construction & Close-Out</h5>
+          <p>Funds are disbursed in construction milestones verified by SOHIF inspectors. Case managers remain active through final occupancy certification and a 90-day post-occupancy follow-up.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-cta">
+      <div class="panel-cta-text">
+        <h3>Start Your Wildfire Assistance Application Today</h3>
+        <p>Wildfire recovery is a long road. SOHIF walks it with you — from the first assessment through the day you return home. Our specialists are ready to help you access every dollar of assistance available to you.</p>
+      </div>
+      <div class="panel-cta-buttons">
+        <a href="apply.html" class="cta-btn-primary"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="resources.html" class="cta-btn-secondary"><i class="fa-solid fa-phone"></i> Wildfire Hotline</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 3 — HURRICANE SUPPORT   -->
+<!-- ============================= -->
+<div class="dr-panel" id="panel-hurricane">
+
+  <div class="panel-hero hurricane-bg">
+    <div class="panel-hero-content">
+      <div class="badge"><i class="fa-solid fa-wind"></i> Hurricane Support Program</div>
+      <h2>Comprehensive Recovery for Coastal Communities Hit Hardest</h2>
+      <p>Multi-phase hurricane recovery assistance addressing structural damage, storm surge destruction, wind loss, and long-term displacement for families along the Atlantic and Gulf coasts.</p>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <div class="panel-overview">
+      <div class="panel-overview-text">
+        <h3>Program Overview: SOHIF Hurricane Support Initiative</h3>
+        <p>
+          Major Atlantic and Gulf Coast hurricanes rank among the most expensive natural disasters in recorded history. Hurricanes Harvey, Irma, Maria, Ian, and Helene collectively caused over $500 billion in combined economic losses — losses disproportionately concentrated in communities of color, rural coastal counties, and households with incomes below the area median. The compounding nature of hurricane damage — wind destruction, storm surge inundation, tornado-spawn events, and prolonged power outages — creates a multi-layered recovery crisis that no single assistance program can fully address. SOHIF's Hurricane Support Initiative was architected to fill the space between FEMA Individual Assistance, private insurance settlements, and state recovery programs.
+        </p>
+        <p>
+          Our Hurricane Support grants address the full spectrum of damage categories: from roof-only losses sustained during Category 1 and 2 events to catastrophic total losses caused by Category 4 and 5 landfalls. We operate Recovery Coordination Centers in the highest-impact communities within weeks of a major hurricane landfall, staffed with bilingual case managers, licensed contractors, and financial counselors who work directly with survivors to establish damage-specific recovery plans and ensure grant awards are calibrated to documented need.
+        </p>
+        <p>
+          A distinctive feature of SOHIF's hurricane program is our Long-Term Recovery Group (LTRG) partnership model. We embed SOHIF case managers within local LTRG coalitions — networks of nonprofit, government, and faith-based organizations that coordinate voluntary agency activity in disaster-impacted communities — ensuring that our grant-making is coordinated with donated labor, construction materials programs, and other unmet needs assistance to maximize the impact of every award dollar.
+        </p>
+      </div>
+      <div class="highlight-box">
+        <h4><i class="fa-solid fa-circle-check"></i> What Hurricane Support Covers</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Emergency tarping, board-up, and roof stabilization to prevent further interior damage</li>
+          <li><i class="fa-solid fa-check"></i> Roof replacement and structural envelope restoration following wind and uplift damage</li>
+          <li><i class="fa-solid fa-check"></i> Interior repairs for storm surge and wind-driven rain water intrusion damage</li>
+          <li><i class="fa-solid fa-check"></i> Electrical, plumbing, and mechanical systems restoration</li>
+          <li><i class="fa-solid fa-check"></i> Septic system inspection, repair, or replacement after storm surge contamination</li>
+          <li><i class="fa-solid fa-check"></i> Temporary housing assistance during displacement periods of up to 24 months</li>
+          <li><i class="fa-solid fa-check"></i> Household vehicle replacement grants for flood-destroyed primary transportation</li>
+          <li><i class="fa-solid fa-check"></i> Small business interruption bridge grants for home-based income operations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-label">
+      <h3>Core Services Delivered</h3>
+      <p>SOHIF mobilizes a coordinated multi-agency response within days of landfall, providing continuous support through every phase of the hurricane recovery continuum.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+        <h4>72-Hour Emergency Stabilization</h4>
+        <p>SOHIF pre-positions response teams in projected landfall corridors before major storms. Within 72 hours of landfall, emergency stabilization grants are issued to households with confirmed wind or surge damage.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-roof"></i></div>
+        <h4>Roofing & Structural Repair Program</h4>
+        <p>Coordinating with SOHIF's licensed contractor network, we expedite structural assessments and issue repair grants for partial and full roof replacements, siding, windows, doors, and load-bearing wall systems.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h4>Recovery Coordination Centers</h4>
+        <p>Physical recovery hubs deployed in community centers, churches, and schools within the disaster footprint — providing in-person application assistance, document verification, and multi-agency referrals in one accessible location.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h4>Long-Term Recovery Group Integration</h4>
+        <p>SOHIF participates in and funds local LTRG coalitions, ensuring that grant awards are layered with donated labor, materials programs, and other unmet needs assistance from the full voluntary agency network.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-car"></i></div>
+        <h4>Transportation Replacement Grants</h4>
+        <p>For households whose primary vehicle was destroyed by storm surge or flooding, SOHIF offers vehicle replacement grants of up to $8,500 to restore mobility critical to employment, medical care, and school access.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h4>Economic Recovery Assistance</h4>
+        <p>Bridge grants and financial counseling for self-employed individuals, licensed home-based businesses, and small agricultural operations that sustained hurricane-related income interruption of 60 days or longer.</p>
+      </div>
+    </div>
+
+    <div class="eligibility-block">
+      <h3>Eligibility Requirements</h3>
+      <p>Hurricane Support grants serve owner-occupants, renters, and qualifying small business operators in Presidential Major Disaster Declaration counties following qualifying tropical weather events.</p>
+      <div class="eligibility-grid">
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-hurricane" style="color:var(--gold);margin-right:8px"></i> Qualifying Events</h5>
+          <p>Damage must result from a named tropical storm or hurricane that generates a Presidential Major Disaster Declaration. SOHIF also activates for Tropical Storm events that cause severe wind or flooding without formal hurricane classification.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-dollar-sign" style="color:var(--gold);margin-right:8px"></i> Income Thresholds</h5>
+          <p>General eligibility extends to households at or below 150% AMI. Expedited processing and reserved grant pools are available for households at or below 80% AMI and those receiving federal income assistance at the time of the disaster.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-house-crack" style="color:var(--gold);margin-right:8px"></i> Damage Thresholds</h5>
+          <p>Structural damage must meet or exceed a documented repair cost of $2,500 for the emergency stabilization tier. Major and comprehensive repair tiers require damage assessments documenting costs exceeding $15,000 and $50,000 respectively.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-file-contract" style="color:var(--gold);margin-right:8px"></i> Required Documentation</h5>
+          <p>Proof of occupancy, photo identification, income verification, insurance declarations page, and a completed FEMA registration (registration not required for non-FEMA-declaration events) are required for all applications.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-block">
+      <h3>Application & Recovery Timeline</h3>
+      <p>Our hurricane response is pre-staged before storms make landfall, enabling us to activate faster than any reactive program structure.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <h5>Pre-Landfall Registration</h5>
+          <p>Households in projected storm tracks can pre-register with SOHIF before landfall, dramatically accelerating post-storm intake and grant issuance once damage is confirmed.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <h5>Post-Storm Damage Intake</h5>
+          <p>Within 72 hours of safe access being restored, SOHIF inspectors conduct damage assessments and collect documentation at Recovery Coordination Centers or via mobile home visits for mobility-limited survivors.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <h5>Grant Award & Recovery Plan</h5>
+          <p>Award determinations are issued within 10 business days of a complete application. Each award is accompanied by a written Recovery Action Plan with milestone timelines and assigned contractor contacts.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <h5>Managed Recovery to Close-Out</h5>
+          <p>SOHIF case managers oversee all contractor work, conduct milestone inspections, and manage disbursements through project completion and a formal program close-out that includes a 6-month post-occupancy check-in.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-cta">
+      <div class="panel-cta-text">
+        <h3>Apply for Hurricane Recovery Assistance Now</h3>
+        <p>Whether the storm hit last week or last year, SOHIF's Hurricane Support program remains open to unmet needs survivors throughout the active recovery period. It's never too late to apply for assistance you may be entitled to receive.</p>
+      </div>
+      <div class="panel-cta-buttons">
+        <a href="apply.html" class="cta-btn-primary"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="resources.html" class="cta-btn-secondary"><i class="fa-solid fa-location-dot"></i> Find a Center</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 4 — EMERGENCY SHELTER   -->
+<!-- ============================= -->
+<div class="dr-panel" id="panel-shelter">
+
+  <div class="panel-hero shelter-bg">
+    <div class="panel-hero-content">
+      <div class="badge"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter Program</div>
+      <h2>Safe, Dignified Shelter When Disaster Leaves Nowhere to Go</h2>
+      <p>Immediate transitional housing solutions, emergency lodging assistance, and placement support for disaster-displaced households facing acute homelessness risk.</p>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <div class="panel-overview">
+      <div class="panel-overview-text">
+        <h3>Program Overview: SOHIF Emergency Shelter Initiative</h3>
+        <p>
+          In the immediate aftermath of a major disaster, tens of thousands of households find themselves without a safe place to sleep. Emergency shelters operated by voluntary agencies provide a critical first layer of protection, but their capacity is finite, their accommodations are communal, and their duration is time-limited. As formal mass care shelters close — typically within 14 to 30 days of a disaster — a significant segment of displaced households remain unable to return to damaged homes and unable to independently secure stable rental housing in markets where post-disaster demand spikes drive rents beyond reach.
+        </p>
+        <p>
+          SOHIF's Emergency Shelter Initiative addresses this critical gap through three integrated service tracks: emergency hotel and motel lodging assistance, transitional rental placement, and manufactured/modular temporary housing for communities where rental stock is insufficient to accommodate displaced populations. Our shelter specialists are deployed at mass care facilities during the acute response phase, identifying households with the most complex barriers to self-sufficiency — including those with disabilities, chronic health conditions, large family size, pets, or criminal justice history that limits housing access — and developing individualized shelter-to-stability plans before mass care shelter closures leave them without options.
+        </p>
+        <p>
+          SOHIF administers the Emergency Shelter Initiative in close coordination with state emergency management agencies, local homeless continuums of care, and FEMA's Transitional Sheltering Assistance (TSA) and Direct Housing programs — acting as a gap-filler and navigator to ensure that no eligible household falls through the administrative cracks between programs. Our goal is not merely to put a roof over survivors' heads temporarily, but to stabilize housing situations to a degree that allows families to function, children to remain in school, and adults to return to employment while their permanent housing recovery proceeds.
+        </p>
+      </div>
+      <div class="highlight-box">
+        <h4><i class="fa-solid fa-circle-check"></i> What Emergency Shelter Covers</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Emergency hotel and motel lodging for up to 30 days with direct payment to lodging providers</li>
+          <li><i class="fa-solid fa-check"></i> Transitional rental assistance for up to 18 months with utility deposit coverage</li>
+          <li><i class="fa-solid fa-check"></i> Security deposit and first/last month's rent grants for permanent housing placement</li>
+          <li><i class="fa-solid fa-check"></i> Manufactured and modular temporary housing for communities with insufficient rental stock</li>
+          <li><i class="fa-solid fa-check"></i> Pet-inclusive shelter placement for households with companion animals</li>
+          <li><i class="fa-solid fa-check"></i> ADA-compliant accessible housing placement coordination for households with mobility or sensory disabilities</li>
+          <li><i class="fa-solid fa-check"></i> School enrollment coordination and transportation assistance for displaced children</li>
+          <li><i class="fa-solid fa-check"></i> Essential household establishment kits including bedding, cookware, and personal hygiene supplies</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-label">
+      <h3>Core Services Delivered</h3>
+      <p>Emergency Shelter services span the full continuum from acute lodging placement through permanent housing stabilization — with case management support at every stage.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-hotel"></i></div>
+        <h4>Emergency Lodging Assistance</h4>
+        <p>Direct payments to hotels, motels, and extended-stay properties on behalf of displaced households who are unsafe or unable to return home, with accessibility accommodations arranged for households with special needs.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-key"></i></div>
+        <h4>Transitional Rental Placement</h4>
+        <p>Shelter specialists identify available rental units within school district boundaries of the family's pre-disaster home where possible, negotiate move-in costs, and provide monthly rental subsidy through SOHIF's rental assistance program.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-caravan"></i></div>
+        <h4>Manufactured Housing Units</h4>
+        <p>For communities where rental vacancy rates make private placement impossible, SOHIF coordinates manufactured and modular temporary housing unit installation on private lots, community sites, or government land with utility connections.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+        <h4>Vulnerable Population Prioritization</h4>
+        <p>Dedicated intake tracks for seniors, individuals with disabilities, single-parent households, households with infants, and disaster survivors with active medical or mental health needs ensure the most vulnerable are housed first.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h4>School Continuity Services</h4>
+        <p>SOHIF collaborates with local education agencies to facilitate displaced students' immediate enrollment at schools near their temporary housing placements, with transportation vouchers to minimize educational disruption.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+        <h4>Permanent Housing Transition Support</h4>
+        <p>Security deposit grants, landlord negotiation assistance, and one-time furniture and household goods grants support the transition from temporary shelter into stable permanent housing when primary residence rehabilitation is complete.</p>
+      </div>
+    </div>
+
+    <div class="eligibility-block">
+      <h3>Eligibility Requirements</h3>
+      <p>Emergency Shelter assistance is available to any household displaced by a declared disaster who cannot safely return to their primary residence, regardless of homeownership status.</p>
+      <div class="eligibility-grid">
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-house-circle-xmark" style="color:var(--gold);margin-right:8px"></i> Displacement Requirement</h5>
+          <p>Applicants must demonstrate they cannot safely return to or occupy their pre-disaster primary residence due to structural damage, condemnation, uninhabitable utility outage, or mandatory evacuation order still in effect.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-dollar-sign" style="color:var(--gold);margin-right:8px"></i> Income & Resource Limits</h5>
+          <p>Households at or below 120% AMI are generally eligible. Households with the financial resources to independently secure alternative housing do not qualify for subsidized assistance but may access SOHIF navigation services at no cost.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-users" style="color:var(--gold);margin-right:8px"></i> Priority Populations</h5>
+          <p>Expedited processing is available for households with children under 6, pregnant household members, individuals with life-sustaining medical equipment needs, survivors of domestic violence, and households at imminent risk of disaster-induced homelessness.</p>
+        </div>
+        <div class="elig-card">
+          <h5><i class="fa-solid fa-file-lines" style="color:var(--gold);margin-right:8px"></i> Documentation</h5>
+          <p>Identity, pre-disaster address, and evidence of displacement are required. SOHIF's Emergency Shelter program maintains a reduced-documentation track for survivors who have lost all personal documents in the disaster event.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-block">
+      <h3>Application & Placement Timeline</h3>
+      <p>Emergency Shelter intake is designed to be completed in under two hours with same-day lodging placement for qualifying households whenever possible.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <h5>Walk In or Call In</h5>
+          <p>Displaced households can access Emergency Shelter services at any SOHIF Recovery Coordination Center, by calling our 24/7 Disaster Helpline, or through a partnering mass care shelter referral.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <h5>Same-Day Needs Assessment</h5>
+          <p>A shelter specialist conducts a structured needs assessment covering household composition, accessibility requirements, medical needs, school-age children, pet status, and any barriers to standard rental market placement.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <h5>Shelter Placement</h5>
+          <p>Emergency lodging or transitional rental placements are confirmed within 24–72 hours of intake. SOHIF pays providers directly, eliminating the need for upfront cash outlay from survivors.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <h5>Stability & Transition</h5>
+          <p>Case managers conduct monthly check-ins throughout the assistance period, connecting households with employment services, childcare, healthcare navigation, and permanent housing planning support.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-cta">
+      <div class="panel-cta-text">
+        <h3>Need Emergency Shelter Assistance Right Now?</h3>
+        <p>If you or your family has been displaced by a disaster and has nowhere safe to go tonight, call our 24-hour Emergency Shelter Hotline immediately. No displaced family should sleep in a vehicle or damaged structure when SOHIF assistance is available.</p>
+      </div>
+      <div class="panel-cta-buttons">
+        <a href="tel:18007643435" class="cta-btn-primary"><i class="fa-solid fa-phone"></i> 24/7 Shelter Hotline</a>
+        <a href="resources.html#centers" class="cta-btn-secondary"><i class="fa-solid fa-location-dot"></i> Nearest Center</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- END DISASTER RECOVERY SECTION                                -->
+<!-- ============================================================ -->
+
+<script>
+
+/* ELEMENTS */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+function closeMenu(){
+  hamburger.classList.remove("active");
+  navLinks.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+overlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", (e) => {
+    if(window.innerWidth <= 992){
+      const dropdown = item.querySelector(".dropdown");
+      if(dropdown && dropdown.contains(e.target)) return;
+      item.classList.toggle("open");
+    }
+  });
+});
+
+window.addEventListener("resize", () => {
+  if(window.innerWidth > 992){ closeMenu(); }
+});
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let currentSlide = 0;
+
+function showSlide(index){
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+}
+
+function nextSlide(){
+  currentSlide++;
+  if(currentSlide >= slides.length){ currentSlide = 0; }
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 3000);
+
+dots.forEach((dot,index) => {
+  dot.addEventListener("click", () => {
+    currentSlide = index;
+    showSlide(currentSlide);
+  });
+});
+
+/* DISASTER RECOVERY TABS */
+
+const drTabs = document.querySelectorAll(".dr-tab");
+const drPanels = {
+  flood:    document.getElementById("panel-flood"),
+  wildfire: document.getElementById("panel-wildfire"),
+  hurricane:document.getElementById("panel-hurricane"),
+  shelter:  document.getElementById("panel-shelter"),
+};
+
+drTabs.forEach(tab => {
+  tab.addEventListener("click", e => {
+    e.preventDefault();
+    const target = tab.getAttribute("data-panel");
+
+    drTabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    Object.values(drPanels).forEach(p => p.classList.remove("active"));
+    if(drPanels[target]){ drPanels[target].classList.add("active"); }
+
+    // Scroll to the panel top (below sticky tabs)
+    document.getElementById("drTabs").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+});
+
+</script>
+
+<!-- ========================= -->
+<!-- ELITE FEMA-STYLE FOOTER -->
+<!-- ========================= -->
+
+<footer class="elite-footer">
+  <div class="footer-top">
+    <div class="footer-top-content">
+      <h2>Need Emergency Housing Assistance?</h2>
+      <p>Apply for structured disaster housing support, recovery grants, and humanitarian assistance programs — serving both US and European applicants under bilateral grant authority.</p>
+      <div class="footer-top-buttons">
+        <a href="apply.html" class="footer-btn primary-btn"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="index.html" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="sohif.jpg" alt="SOHIF Logo">
+        <div>
+          <h3 style="color:white;font-size:1.1rem;margin-bottom:3px;">SOHIF</h3>
+          <span>US&#x2013;European Bilateral Grant Authority</span>
+        </div>
+      </div>
+      <p>Silver Oak Housing Initiative Fund operates as a US&#x2013;European bilateral housing grant authority under both US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+). Supporting disaster-affected families through structured housing assistance and long-term recovery programs.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#stabilization">Emergency Stabilization</a></li>
+        <li><a href="programs.html#recovery">Housing Recovery Support</a></li>
+        <li><a href="programs.html#rehabilitation">Structural Rehabilitation</a></li>
+        <li><a href="programs.html#restoration">Full Restoration Grants</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="disaster.html">Disaster Recovery</a></li>
+        <li><a href="resources.html#counseling">Housing Counseling</a></li>
+        <li><a href="disaster.html#shelter">Emergency Shelters</a></li>
+        <li><a href="resources.html#community">Community Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="non-discrimination.html">Non-Discrimination</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Silver Oak Housing Initiative Fund (SOHIF) &middot; US&#x2013;European Bilateral Grant Authority. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#','');
+  if(hash){
+    const tab = document.querySelector(`.dr-tab[data-panel="${hash}"]`);
+    if(tab) tab.click();
+  }
+});
+
+/* Same-page dropdown navigation for Disaster Recovery */
+document.querySelectorAll('.dropdown a[href^="disaster.html#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const hash = this.getAttribute('href').split('#')[1];
+    const tab = document.querySelector(`.dr-tab[data-panel="${hash}"]`);
+    if(tab) tab.click();
+    history.pushState(null, '', '#' + hash);
+  });
+});
+</script>
+</body>
+</html>

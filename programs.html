@@ -1,0 +1,2136 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<title>SOHIF | Grant Programs | US-European Bilateral Housing Authority</title>
+
+<style>
+
+:root{
+  --primary:#0b2e4f;
+  --secondary:#133b63;
+  --gold:#d4a64f;
+  --white:#ffffff;
+  --light:#f5f7fa;
+  --text:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#fff;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1200;
+  background:rgba(11,46,79,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.nav-item > a{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-item > a:hover{
+  color:var(--gold);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:38px;
+  left:0;
+  background:white;
+  min-width:240px;
+  border-radius:8px;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s ease;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.2s;
+}
+
+.dropdown a:hover{
+  background:#f3f4f6;
+  color:var(--primary);
+}
+
+/* APPLY BUTTON */
+
+.apply-btn{
+  background:var(--gold);
+  color:white;
+  padding:12px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.apply-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HAMBURGER */
+
+.hamburger{
+  display:none;
+  width:30px;
+  height:22px;
+  position:relative;
+  cursor:pointer;
+  z-index:1300;
+}
+
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:white;
+  border-radius:20px;
+  transition:0.35s ease;
+}
+
+.hamburger span:nth-child(1){
+  top:0;
+}
+
+.hamburger span:nth-child(2){
+  top:9px;
+}
+
+.hamburger span:nth-child(3){
+  top:18px;
+}
+
+/* ACTIVE HAMBURGER */
+
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  visibility:hidden;
+  transition:0.35s ease;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+
+  /* PREVENT CONTENT HIDING UNDER NAVBAR */
+  margin-top:78px;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:1s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+/* IMAGES */
+
+.slide1{
+  background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267');
+}
+
+.slide2{
+  background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+}
+
+.slide3{
+  background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858');
+}
+
+.nav-item > a i,
+.dropdown a i,
+.apply-btn i{
+  margin-right:10px;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.apply-btn i{
+  margin-right:10px;
+  color:white;
+  font-size:24px;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* optional polish */
+.nav-item > a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* circular image */
+.logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+}
+
+.logo img{
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  max-width:900px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:white;
+}
+
+.btn-secondary{
+  background:white;
+  color:var(--primary);
+}
+
+.hero-buttons a:hover{
+  transform:translateY(-2px);
+}
+
+/* INDICATORS */
+
+.indicators{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:110px 30px 40px;
+    gap:25px;
+    transition:0.4s ease;
+    z-index:1100;
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .dropdown{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    background:transparent;
+    display:none;
+    margin-top:10px;
+  }
+
+  .dropdown a{
+    color:white;
+    padding:10px 0;
+  }
+
+  .nav-item.open .dropdown{
+    display:block;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    margin-top:72px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:110px 30px 80px;
+
+    -webkit-overflow-scrolling:touch;
+  }
+
+}
+@media(max-width:992px){
+  .nav-links{
+    scrollbar-width:thin;
+    scrollbar-color:rgba(212,166,79,0.6) transparent;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    width:6px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb{
+    background:rgba(212,166,79,0.6);
+    border-radius:10px;
+  }
+}
+
+/* ========================= */
+/* ELITE FEMA FOOTER */
+/* ========================= */
+
+.elite-footer{
+  background:#071c31;
+  color:white;
+  margin-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ========================= */
+/* TOP CTA SECTION */
+/* ========================= */
+
+.footer-top{
+  background:linear-gradient(
+    135deg,
+    rgba(212,166,79,0.12),
+    rgba(255,255,255,0.03)
+  );
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-top-content{
+  max-width:1400px;
+  margin:auto;
+  padding:70px 24px;
+  text-align:center;
+}
+
+.footer-top-content h2{
+  font-size:2.7rem;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+.footer-top-content p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+  font-size:1rem;
+}
+
+.footer-top-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.footer-btn{
+  padding:15px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.primary-btn{
+  background:var(--gold);
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:var(--primary);
+}
+
+.footer-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ========================= */
+/* MAIN FOOTER */
+/* ========================= */
+
+.footer-main{
+  max-width:1400px;
+  margin:auto;
+
+  padding:80px 40px;
+
+  display:grid;
+
+  grid-template-columns:
+  1.5fr
+  1fr
+  1fr
+  1fr
+  1.3fr;
+
+  gap:50px;
+
+  align-items:flex-start;
+}
+
+/* ========================= */
+/* FOOTER COLUMNS */
+/* ========================= */
+
+.footer-column{
+  width:100%;
+  text-align:left;
+}
+
+/* ========================= */
+/* BRAND */
+/* ========================= */
+
+.footer-brand{
+  padding-right:20px;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.footer-logo img{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+}
+
+.footer-logo h3{
+  font-size:1.5rem;
+  margin-bottom:3px;
+}
+
+.footer-logo span{
+  font-size:13px;
+  color:rgba(255,255,255,0.7);
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+/* ========================= */
+/* HEADINGS */
+/* ========================= */
+
+.footer-column h4{
+  margin-bottom:22px;
+  font-size:1.08rem;
+  position:relative;
+}
+
+.footer-column h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:45px;
+  height:2px;
+  background:var(--gold);
+}
+
+/* ========================= */
+/* LINKS */
+/* ========================= */
+
+.footer-column ul{
+  list-style:none;
+}
+
+.footer-column ul li{
+  margin-bottom:15px;
+}
+
+.footer-column ul li a{
+  text-decoration:none;
+  color:rgba(255,255,255,0.75);
+  transition:0.3s;
+  font-size:15px;
+}
+
+.footer-column ul li a:hover{
+  color:var(--gold);
+  padding-left:5px;
+}
+
+
+
+/* ========================= */
+/* FOOTER BOTTOM */
+/* ========================= */
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+
+  padding:24px 40px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+
+  max-width:1400px;
+  margin:auto;
+}
+
+.footer-bottom p{
+  color:rgba(255,255,255,0.65);
+  font-size:14px;
+}
+
+.footer-bottom-links{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom-links a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.footer-bottom-links a:hover{
+  color:var(--gold);
+}
+
+/* ========================= */
+/* TABLET RESPONSIVE */
+/* ========================= */
+
+@media(max-width:1100px){
+
+  .footer-main{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:45px;
+  }
+
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .footer-top-content{
+    padding:60px 20px;
+    text-align:center;
+  }
+
+  .footer-top-content h2{
+    font-size:2rem;
+    line-height:1.3;
+  }
+
+  .footer-top-content p{
+    font-size:0.95rem;
+  }
+
+  .footer-top-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .footer-btn{
+    width:100%;
+    max-width:320px;
+  }
+
+  .footer-main{
+
+    grid-template-columns:1fr;
+
+    padding:60px 24px;
+
+    gap:45px;
+
+    text-align:center;
+  }
+
+  .footer-column{
+    text-align:center;
+  }
+
+  .footer-brand{
+    padding-right:0;
+  }
+
+  .footer-logo{
+    justify-content:center;
+  }
+
+  .footer-brand p{
+    text-align:center;
+  }
+
+  .footer-column h4::after{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    padding:24px;
+  }
+
+  .footer-bottom-links{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .footer-top-content h2{
+    font-size:1.6rem;
+  }
+
+  .footer-logo img{
+    width:150px;
+    height:150px;
+    align: center;
+  }
+
+  .footer-main{
+    padding:50px 18px;
+  }
+
+  .footer-column ul li a,
+  .footer-brand p {
+    font-size:14px;
+  }
+
+}
+
+/* ============================================================ */
+/*  PROGRAMS SECTION — NEW ADDITION                             */
+/* ============================================================ */
+
+/* ── Section wrapper ── */
+.programs-section {
+  font-family: 'Outfit', sans-serif;
+  background: #f7f5f0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle topographic line background */
+.programs-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      rgba(11,46,79,0.04) 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(11,46,79,0.04) 60px
+    );
+  pointer-events: none;
+}
+
+/* ── Section intro ── */
+.programs-intro {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 110px 48px 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+.programs-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.programs-label::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.programs-intro-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.programs-intro-left h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.programs-intro-right {
+  padding-bottom: 6px;
+}
+
+.programs-intro-right p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #4a5568;
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.programs-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #7a8a99;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* ── Tab navigation ── */
+.programs-tabs-wrap {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.programs-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid rgba(11,46,79,0.1);
+  position: relative;
+}
+
+.prog-tab {
+  position: relative;
+  padding: 18px 36px 18px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #8a9bb0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s ease;
+  background: none;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  white-space: nowrap;
+}
+
+.prog-tab i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(11,46,79,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #8a9bb0;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.prog-tab.active {
+  color: var(--primary);
+}
+
+.prog-tab.active i {
+  background: var(--gold);
+  color: white;
+}
+
+.prog-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.prog-tab.active::after {
+  width: calc(100% - 36px);
+}
+
+.tab-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+/* ── Tab panels ── */
+.programs-panels {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px 110px;
+}
+
+.prog-panel {
+  display: none;
+  padding-top: 72px;
+}
+
+.prog-panel.active {
+  display: block;
+  animation: panelIn 0.5s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Panel layout ── */
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Left column */
+.panel-left {}
+
+.panel-program-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,166,79,0.1);
+  border: 1px solid rgba(212,166,79,0.25);
+  color: #a07c2d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 100px;
+  margin-bottom: 26px;
+}
+
+.panel-left h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.12;
+  letter-spacing: -0.3px;
+  margin-bottom: 22px;
+}
+
+.panel-left h3 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.panel-lead {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #3d4f63;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.panel-body {
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: #5a6878;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+/* Eligibility list */
+.eligibility-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 16px;
+  margin-top: 32px;
+}
+
+.eligibility-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 38px;
+}
+
+.eligibility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: #3d4f63;
+  line-height: 1.6;
+}
+
+.eligibility-list li::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #b8932d);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+  background-color: var(--gold);
+}
+
+.panel-cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pcta-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, #b8932d 100%);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 6px 24px rgba(212,166,79,0.35);
+  transition: all 0.3s ease;
+}
+
+.pcta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212,166,79,0.5);
+}
+
+.pcta-secondary {
+  background: transparent;
+  color: var(--primary);
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1.5px solid rgba(11,46,79,0.2);
+  transition: all 0.3s ease;
+}
+
+.pcta-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Right column */
+.panel-right {}
+
+/* Feature image card */
+.panel-image-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 340px;
+  margin-bottom: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+}
+
+.panel-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.panel-image-card:hover img {
+  transform: scale(1.04);
+}
+
+.panel-image-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, transparent 50%, rgba(11,46,79,0.6) 100%);
+}
+
+.panel-image-label {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  z-index: 2;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Coverage cards */
+.coverage-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.coverage-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px 20px;
+  border: 1px solid rgba(11,46,79,0.07);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.coverage-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), rgba(212,166,79,0.3));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.coverage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+}
+
+.coverage-card:hover::before {
+  transform: scaleX(1);
+}
+
+.coverage-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(212,166,79,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.coverage-card h5 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.coverage-card p {
+  font-size: 12.5px;
+  color: #6b7a8d;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* Timeline / process strip */
+.process-strip {
+  background: var(--primary);
+  padding: 55px 48px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.process-strip::before {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.03);
+}
+
+.process-strip-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.process-strip-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.process-strip-header p {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.process-strip-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: white;
+  font-weight: 600;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* Connector line */
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 24px);
+  right: calc(12.5% + 24px);
+  height: 1px;
+  background: rgba(212,166,79,0.25);
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+}
+
+.step-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(212,166,79,0.1);
+  border: 1.5px solid rgba(212,166,79,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.process-step:hover .step-circle {
+  background: var(--gold);
+  color: white;
+  border-color: var(--gold);
+}
+
+.step-num {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process-step h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+.process-step p {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── Responsive programs ── */
+@media(max-width:1100px) {
+  .programs-intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 80px 36px 50px;
+  }
+  .panel-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .process-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .process-steps::before { display: none; }
+}
+
+@media(max-width:768px) {
+  .programs-intro { padding: 70px 24px 44px; }
+  .programs-tabs-wrap { padding: 0 24px; }
+  .programs-panels { padding: 0 24px 80px; }
+  .prog-tab { padding: 14px 22px 14px 0; font-size: 12px; }
+  .prog-tab i { width: 26px; height: 26px; font-size: 11px; }
+  .coverage-cards { grid-template-columns: 1fr; }
+  .process-strip { padding: 50px 24px; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .panel-image-card { height: 250px; }
+}
+
+@media(max-width:560px) {
+  .programs-tabs { flex-wrap: wrap; gap: 4px; }
+  .prog-tab { padding: 10px 16px 10px 0; font-size: 11.5px; }
+  .tab-num { display: none; }
+  .programs-stats { gap: 28px; }
+  .process-steps { grid-template-columns: 1fr; }
+  .panel-cta-row { flex-direction: column; }
+  .pcta-primary, .pcta-secondary { justify-content: center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="sohif.jpg" alt="SOHIF Logo">
+      <span>SOHIF</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-layer-group"></i> Programs</a>
+        <div class="dropdown">
+          <a href="programs.html#stabilization"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+          <a href="programs.html#recovery"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+          <a href="programs.html#rehabilitation"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+          <a href="programs.html#restoration"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+        <div class="dropdown">
+          <a href="disaster.html#flood"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+          <a href="disaster.html#wildfire"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+          <a href="disaster.html#hurricane"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+          <a href="disaster.html#shelter"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="login.html"><i class="fa-solid fa-user-shield"></i> Grant Portal</a>
+      </div>
+      <div class="nav-item">
+        <a href="applicationstatus.html"><i class="fa-solid fa-file-circle-check"></i> Application Status</a>
+      </div>
+      <div class="nav-item">
+        <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+      </div>
+      <div class="nav-item">
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </div>
+      <a href="apply.html" class="apply-btn"><i class="fa-solid fa-circle-exclamation"></i> Apply Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- SLIDE 1 -->
+  <div class="slide slide1 active">
+    <div class="hero-content">
+      <h1>Emergency Housing Relief For Disaster-Affected Families</h1>
+      <p>Providing structured housing assistance, emergency recovery support, and humanitarian aid for vulnerable households nationwide.</p>
+      <div class="hero-buttons">
+        <a href="apply.html" class="btn-primary">Apply For Assistance</a>
+        <a href="apply.html#eligibility" class="btn-secondary">Check Eligibility</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide slide2">
+    <div class="hero-content">
+      <h1>Rebuilding Communities With Safe Housing Support</h1>
+      <p>Delivering recovery-focused housing initiatives for families, seniors, veterans, and disaster survivors.</p>
+      <div class="hero-buttons">
+        <a href="disaster.html" class="btn-primary">Disaster Recovery</a>
+        <a href="about.html" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide slide3">
+    <div class="hero-content">
+      <h1>Structured Relief. Secure Assistance. Trusted Support.</h1>
+      <p>Supporting long-term housing restoration through transparent disaster assistance programs and recovery services.</p>
+      <div class="hero-buttons">
+        <a href="applicationstatus.html" class="btn-primary">Track Application</a>
+        <a href="resources.html" class="btn-secondary">Housing Resources</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDICATORS -->
+  <div class="indicators">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!--  PROGRAMS SECTION — Silver Oak Housing Initiative Fund       -->
+<!-- ============================================================ -->
+<section class="programs-section" id="programs">
+
+  <!-- Intro header -->
+  <div class="programs-intro">
+    <div class="programs-intro-left">
+      <div class="programs-label">SOHIF Programs</div>
+      <h2>Structured Assistance.<br><em>Real Recovery.</em><br>Lasting Stability.</h2>
+    </div>
+    <div class="programs-intro-right">
+      <p>The Silver Oak Housing Initiative Fund administers four distinct, federally aligned housing assistance programs designed to meet disaster-affected families at every stage of their recovery journey — from the first hours of displacement through full structural restoration. Each program operates under a rigorous, case-managed framework to ensure equitable, transparent, and needs-based distribution of assistance funds.</p>
+      <div class="programs-stats">
+        <div class="stat-item">
+          <span class="stat-number">48,000+</span>
+          <span class="stat-label">Families Served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">$2.4B</span>
+          <span class="stat-label">Disbursed</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">312</span>
+          <span class="stat-label">Counties Covered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="programs-tabs-wrap">
+    <div class="programs-tabs" role="tablist">
+      <button class="prog-tab active" data-panel="stabilization" role="tab">
+        <i class="fa-solid fa-shield-heart"></i>
+        <span class="tab-num">01</span> Emergency Stabilization
+      </button>
+      <button class="prog-tab" data-panel="recovery" role="tab">
+        <i class="fa-solid fa-house-medical"></i>
+        <span class="tab-num">02</span> Recovery Housing Support
+      </button>
+      <button class="prog-tab" data-panel="rehabilitation" role="tab">
+        <i class="fa-solid fa-hammer"></i>
+        <span class="tab-num">03</span> Housing Rehabilitation
+      </button>
+      <button class="prog-tab" data-panel="restoration" role="tab">
+        <i class="fa-solid fa-building-circle-check"></i>
+        <span class="tab-num">04</span> Full Restoration Grant
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ PANELS ═══ -->
+  <div class="programs-panels">
+
+    <!-- ── Panel 1: Emergency Stabilization ── -->
+    <div class="prog-panel active" id="stabilization">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <div class="panel-program-badge"><i class="fa-solid fa-shield-heart"></i> Program 01</div>
+          <h3>Emergency<br><em>Stabilization</em></h3>
+          <p class="panel-lead">When disaster strikes, the first 72 hours are critical. SOHIF's Emergency Stabilization Program provides immediate, no-barrier-to-entry housing assistance to households that have been displaced, rendered homeless, or left in structurally compromised dwellings as a direct result of a federally declared or state-recognized disaster event.</p>
+          <p class="panel-body">The program deploys a rapid-response case management team that can be on the ground within 24 hours of a disaster declaration. Assistance is delivered in the form of emergency lodging vouchers, direct hotel and motel placement, subsidized transitional shelter costs, and short-term rental assistance while longer-term solutions are arranged. SOHIF coordinates directly with FEMA's Transitional Sheltering Assistance (TSA) program and state emergency management agencies to prevent duplication of benefits while maximizing coverage gaps for underserved households.</p>
+          <p class="panel-body">Recipients are assessed using SOHIF's proprietary Vulnerability Index Score (VIS), which accounts for household composition, pre-existing income level, physical disability status, presence of dependent minors or elderly members, and prior housing tenure. This data-driven triage ensures that the most vulnerable survivors receive priority placement within the first operational hour.</p>
+
+          <div class="eligibility-title">Who Qualifies</div>
+          <ul class="eligibility-list">
+            <li>Households displaced from a primary residence due to a presidentially or governor-declared disaster</li>
+            <li>Renters and homeowners with documented proof of disaster-caused uninhabitability</li>
+            <li>Individuals experiencing first-episode homelessness caused directly by the disaster event</li>
+            <li>Households with gross income at or below 80% of the Area Median Income (AMI)</li>
+            <li>Families with dependent children under 18, seniors aged 62+, or members with documented disabilities</li>
+            <li>Survivors not currently receiving FEMA Individuals and Households Program (IHP) lodging assistance</li>
+          </ul>
+
+          <div class="panel-cta-row">
+            <a href="apply.html" class="pcta-primary"><i class="fa-solid fa-file-signature"></i> Apply for Stabilization</a>
+            <a href="#guide.pdf" class="pcta-secondary"><i class="fa-solid fa-download"></i> Program Guide</a>
+          </div>
+        </div>
+        <div class="panel-right">
+          <div class="panel-image-card">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80" alt="Emergency Stabilization">
+            <span class="panel-image-label">Rapid Response · 24/7 Deployment</span>
+          </div>
+          <div class="coverage-cards">
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-bed"></i></div>
+              <h5>Emergency Lodging</h5>
+              <p>Direct hotel and motel placement with covered costs for up to 30 nights while permanent housing is arranged.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+              <h5>Rental Assistance</h5>
+              <p>Short-term rental subsidy covering first and last month's rent plus security deposit for qualifying survivors.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-people-roof"></i></div>
+              <h5>Shelter Coordination</h5>
+              <p>Direct placement into managed shelter facilities with case worker support for families unable to secure private lodging.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-box-open"></i></div>
+              <h5>Essential Supplies</h5>
+              <p>Immediate provision of emergency supply kits including hygiene items, bedding, clothing, and food assistance referrals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Panel 2: Recovery Housing Support ── -->
+    <div class="prog-panel" id="recovery">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <div class="panel-program-badge"><i class="fa-solid fa-house-medical"></i> Program 02</div>
+          <h3>Recovery<br><em>Housing Support</em></h3>
+          <p class="panel-lead">Disaster recovery is not a single event — it is a sustained process that can unfold over months or years. SOHIF's Recovery Housing Support program bridges the critical gap between emergency displacement and permanent rehousing by providing medium-term, stable, dignified housing options for disaster survivors whose path to permanent stability requires structured, ongoing support.</p>
+          <p class="panel-body">Unlike traditional emergency shelter programs that operate on rigid timelines, the Recovery Housing Support program operates on a flexible, need-based duration model. Participants enter a structured housing stability plan co-developed with a dedicated SOHIF housing counselor, which outlines specific milestones — including income restoration, credit stabilization, landlord engagement, and community reintegration — designed to result in permanent housing placement within a 6- to 18-month window.</p>
+          <p class="panel-body">The program manages a portfolio of pre-negotiated transitional housing units in partnership with local housing authorities, nonprofit operators, faith-based organizations, and private landlord networks. Participants are placed into furnished or semi-furnished units with utilities included, allowing families to redirect limited financial resources toward personal recovery. Children in participating households receive priority enrollment coordination with local school districts under the McKinney-Vento Homeless Assistance Act provisions, ensuring no interruption to educational continuity during the recovery period.</p>
+
+          <div class="eligibility-title">Who Qualifies</div>
+          <ul class="eligibility-list">
+            <li>Households that have exhausted initial emergency shelter assistance and remain unable to return to their original residence</li>
+            <li>Survivors with active FEMA case numbers who have been denied or underfunded for Individuals and Households Program benefits</li>
+            <li>Families with school-age children facing enrollment disruption due to displacement</li>
+            <li>Households with one or more members undergoing medical treatment related to disaster-caused injury or illness</li>
+            <li>Individuals transitioning from disaster-related domestic violence situations requiring confidential relocation</li>
+            <li>Seniors and persons with disabilities requiring accessible or ADA-compliant transitional housing</li>
+          </ul>
+
+          <div class="panel-cta-row">
+            <a href="apply.html" class="pcta-primary"><i class="fa-solid fa-file-signature"></i> Apply for Housing Support</a>
+            <a href="#guide.pdf" class="pcta-secondary"><i class="fa-solid fa-download"></i> Program Guide</a>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div class="panel-image-card">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Recovery Housing">
+            <span class="panel-image-label">Medium-Term · Needs-Based Duration</span>
+          </div>
+          <div class="coverage-cards">
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-house-user"></i></div>
+              <h5>Transitional Units</h5>
+              <p>Furnished or semi-furnished housing units with utilities and basic services included for the duration of the recovery plan.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <h5>Case Management</h5>
+              <p>Dedicated housing counselor assigned to each household to develop and track a personalized housing stability plan.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <h5>School Continuity</h5>
+              <p>Priority coordination with local districts to maintain uninterrupted school enrollment under McKinney-Vento protections.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <h5>Employment Linkage</h5>
+              <p>Referrals to workforce development partners and job placement programs to accelerate income restoration for adults in the household.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Panel 3: Housing Rehabilitation ── -->
+    <div class="prog-panel" id="rehabilitation">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <div class="panel-program-badge"><i class="fa-solid fa-hammer"></i> Program 03</div>
+          <h3>Housing<br><em>Rehabilitation</em></h3>
+          <p class="panel-lead">For the tens of thousands of homeowners whose properties sustained significant but repairable disaster damage, the path back to safe, habitable living conditions requires expert coordination, contractor management, and targeted financial assistance. SOHIF's Housing Rehabilitation Program provides exactly that — a structured, end-to-end rehabilitation process that restores damaged homes to safe, code-compliant, and livable conditions.</p>
+          <p class="panel-body">The program begins with a comprehensive property damage assessment conducted by SOHIF-certified structural engineers and licensed building inspectors, independent of any assessments conducted by insurance carriers or FEMA. This independent assessment forms the foundation of a detailed Scope of Work (SOW) document, which outlines all required repairs, estimated costs, material specifications, and construction timelines. Homeowners receive a copy of the SOW and retain the right to review and request amendments before any rehabilitation work commences.</p>
+          <p class="panel-body">SOHIF manages a pre-screened, licensed, and insured contractor network that has been vetted for pricing integrity, workmanship standards, and compliance with applicable building codes. All rehabilitation contracts are executed directly between SOHIF and the contractor, with payment disbursements tied to verified completion milestones, eliminating the risk of contractor fraud — one of the most pervasive post-disaster exploitation issues facing homeowners. All rehabilitated properties are subject to a final inspection by a third-party code compliance officer before the project is marked complete and formally closed.</p>
+
+          <div class="eligibility-title">Who Qualifies</div>
+          <ul class="eligibility-list">
+            <li>Owner-occupants of a primary residence that sustained verifiable disaster-related structural or systems damage</li>
+            <li>Homeowners with household income at or below 120% of the Area Median Income (AMI)</li>
+            <li>Properties with documented damage not fully covered by existing homeowner's insurance, NFIP flood insurance, or FEMA IHP grants</li>
+            <li>Structures determined to be repairable by SOHIF assessment — not meeting the threshold for full reconstruction</li>
+            <li>Owners who hold clear and marketable title to the property, free of unresolved ownership disputes</li>
+            <li>Applicants who have not previously received SOHIF Rehabilitation assistance for the same property in the same disaster event</li>
+          </ul>
+
+          <div class="panel-cta-row">
+            <a href="apply.html" class="pcta-primary"><i class="fa-solid fa-file-signature"></i> Apply for Rehabilitation</a>
+            <a href="#guide.pdf" class="pcta-secondary"><i class="fa-solid fa-download"></i> Program Guide</a>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div class="panel-image-card">
+            <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80" alt="Housing Rehabilitation">
+            <span class="panel-image-label">Structural Repair · Code Compliant</span>
+          </div>
+          <div class="coverage-cards">
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+              <h5>Independent Assessment</h5>
+              <p>SOHIF-certified engineers conduct a full structural inspection independent of insurance carrier findings to establish true damage scope.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-hard-hat"></i></div>
+              <h5>Vetted Contractors</h5>
+              <p>Pre-screened, licensed, and insured contractor network with milestone-based payment to prevent fraud and guarantee quality.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h5>Systems Restoration</h5>
+              <p>Coverage for electrical, plumbing, HVAC, and roofing systems damaged by the disaster event, including code upgrade requirements.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <h5>Third-Party Inspection</h5>
+              <p>All completed rehabilitation work is inspected by an independent code compliance officer before the project is formally closed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Panel 4: Full Restoration Grant ── -->
+    <div class="prog-panel" id="restoration">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <div class="panel-program-badge"><i class="fa-solid fa-building-circle-check"></i> Program 04</div>
+          <h3>Full Restoration<br><em>Grant</em></h3>
+          <p class="panel-lead">For homeowners whose properties sustained catastrophic, irreparable damage — or whose structures were completely destroyed by a disaster event — SOHIF's Full Restoration Grant represents the most comprehensive form of housing assistance available through our programs. This flagship grant initiative provides substantial financial awards to fund the complete reconstruction, replacement, or acquisition of a primary residence, giving qualifying survivors a genuine path to permanent, disaster-resilient homeownership.</p>
+          <p class="panel-body">Grant awards under the Full Restoration program range from $35,000 to $250,000 per household, determined through a comprehensive needs assessment that accounts for pre-disaster property value, verified replacement cost estimates, available insurance proceeds, FEMA awards already received, and household financial capacity. The program is explicitly designed to fill the "unmet need" gap — the difference between what a survivor has received from all other sources and what is required to return them to a safe, permanent housing situation of equivalent or greater disaster resilience.</p>
+          <p class="panel-body">All reconstruction projects funded through the Full Restoration Grant must incorporate current International Residential Code (IRC) standards at minimum, with hazard-specific mitigation measures required based on the nature of the disaster — including FEMA flood zone elevation requirements, wind-resistant construction standards in hurricane-prone areas, and fire-resistant material specifications in wildland-urban interface zones. This forward-looking resilience requirement ensures that SOHIF investments create housing that is not only restored, but fortified against future events. SOHIF employs a Resilience Design Consultant on every project to advise on cost-effective mitigation measures that align with the household's long-term occupancy plans.</p>
+
+          <div class="eligibility-title">Who Qualifies</div>
+          <ul class="eligibility-list">
+            <li>Owner-occupants whose primary residence was destroyed, made permanently uninhabitable, or assessed as a total loss by SOHIF inspectors</li>
+            <li>Households with a documented unmet need after accounting for insurance settlements, FEMA IHP grants, SBA disaster loans, and all other assistance sources</li>
+            <li>Applicants with household income at or below 150% of the Area Median Income (AMI) for their county</li>
+            <li>Properties located within a federally declared major disaster area with an Individual Assistance designation</li>
+            <li>Owners able to demonstrate legal ownership of the land upon which reconstruction will occur, or who have identified an alternative eligible property for acquisition</li>
+            <li>Applicants willing to execute a 5-year primary occupancy covenant and a forgivable loan agreement as conditions of the grant award</li>
+          </ul>
+
+          <div class="panel-cta-row">
+            <a href="apply.html" class="pcta-primary"><i class="fa-solid fa-file-signature"></i> Apply for Restoration Grant</a>
+            <a href="#guide.pdf" class="pcta-secondary"><i class="fa-solid fa-download"></i> Program Guide</a>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div class="panel-image-card">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80" alt="Full Restoration Grant">
+            <span class="panel-image-label">Full Reconstruction · Resilience Design</span>
+          </div>
+          <div class="coverage-cards">
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+              <h5>Grant Awards</h5>
+              <p>Awards ranging from $50,000 to $20,000,000 per household based on verified unmet need and property replacement cost analysis.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+              <h5>Resilience Standards</h5>
+              <p>All reconstructed homes must meet current IRC codes plus hazard-specific mitigation requirements for future disaster resistance.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-handshake"></i></div>
+              <h5>Forgivable Structure</h5>
+              <p>Grant structured as a forgivable loan forgiven over a 5-year primary occupancy period, requiring no repayment if terms are met.</p>
+            </div>
+            <div class="coverage-card">
+              <div class="coverage-icon"><i class="fa-solid fa-drafting-compass"></i></div>
+              <h5>Design Consultation</h5>
+              <p>Dedicated Resilience Design Consultant advises each household on cost-effective hazard mitigation integrated into reconstruction plans.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panels -->
+
+  <!-- Application process strip -->
+  <div class="process-strip">
+    <div class="process-strip-inner">
+      <div class="process-strip-header">
+        <p>How It Works</p>
+        <h3>The SOHIF Application Process</h3>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-circle">
+            <i class="fa-solid fa-file-pen"></i>
+            <span class="step-num">1</span>
+          </div>
+          <h4>Submit Application</h4>
+          <p>Complete your online application through the SOHIF Grant Portal. Applications are accepted 24/7 and can be submitted in English or Spanish.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <span class="step-num">2</span>
+          </div>
+          <h4>Needs Assessment</h4>
+          <p>A SOHIF case manager contacts you within 48 hours to conduct a comprehensive household needs and damage assessment.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <i class="fa-solid fa-gear"></i>
+            <span class="step-num">3</span>
+          </div>
+          <h4>Program Placement</h4>
+          <p>Based on your assessment, you are matched to the appropriate SOHIF program and a personalized recovery plan is developed.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <i class="fa-solid fa-house-circle-check"></i>
+            <span class="step-num">4</span>
+          </div>
+          <h4>Assistance Delivered</h4>
+          <p>Benefits, housing placements, or construction work begin within program-specific timelines under full SOHIF case management oversight.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- /programs-section -->
+
+<!-- FOOTER -->
+<footer class="elite-footer">
+  <div class="footer-top">
+    <div class="footer-top-content">
+      <h2>Need Emergency Housing Assistance?</h2>
+      <p>Apply for structured disaster housing support, recovery grants, and humanitarian assistance programs — serving both US and European applicants under bilateral grant authority.</p>
+      <div class="footer-top-buttons">
+        <a href="apply.html" class="footer-btn primary-btn"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="index.html" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="sohif.jpg" alt="SOHIF Logo">
+        <div>
+          <h3 style="color:white;font-size:1.1rem;margin-bottom:3px;">SOHIF</h3>
+          <span>US&#x2013;European Bilateral Grant Authority</span>
+        </div>
+      </div>
+      <p>Silver Oak Housing Initiative Fund operates as a US&#x2013;European bilateral housing grant authority under both US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+). Supporting disaster-affected families through structured housing assistance and long-term recovery programs.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#stabilization">Emergency Stabilization</a></li>
+        <li><a href="programs.html#recovery">Housing Recovery Support</a></li>
+        <li><a href="programs.html#rehabilitation">Structural Rehabilitation</a></li>
+        <li><a href="programs.html#restoration">Full Restoration Grants</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="disaster.html">Disaster Recovery</a></li>
+        <li><a href="resources.html#counseling">Housing Counseling</a></li>
+        <li><a href="disaster.html#shelter">Emergency Shelters</a></li>
+        <li><a href="resources.html#community">Community Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="non-discrimination.html">Non-Discrimination</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Silver Oak Housing Initiative Fund (SOHIF) &middot; US&#x2013;European Bilateral Grant Authority. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+/* ELEMENTS */
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+/* TOGGLE MENU */
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+/* CLOSE MENU */
+function closeMenu(){
+  hamburger.classList.remove("active");
+  navLinks.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+/* CLOSE ON OVERLAY CLICK */
+overlay.addEventListener("click", closeMenu);
+
+/* MOBILE DROPDOWN */
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", (e) => {
+    if(window.innerWidth <= 992){
+      const dropdown = item.querySelector(".dropdown");
+      if(dropdown && dropdown.contains(e.target)) return;
+      item.classList.toggle("open");
+    }
+  });
+});
+
+/* CLOSE ON RESIZE */
+window.addEventListener("resize", () => {
+  if(window.innerWidth > 992){
+    closeMenu();
+  }
+});
+
+/* HERO SLIDER */
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let currentSlide = 0;
+
+function showSlide(index){
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+}
+
+function nextSlide(){
+  currentSlide++;
+  if(currentSlide >= slides.length){ currentSlide = 0; }
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 3000);
+
+dots.forEach((dot,index) => {
+  dot.addEventListener("click", () => {
+    currentSlide = index;
+    showSlide(currentSlide);
+  });
+});
+
+/* PROGRAMS TAB SWITCHER */
+const tabs = document.querySelectorAll('.prog-tab');
+const panels = document.querySelectorAll('.prog-panel');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.panel;
+
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+
+    tab.classList.add('active');
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+/* SCROLL-REVEAL for coverage cards */
+const revealEls = document.querySelectorAll('.coverage-card, .process-step, .stat-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if(entry.isIntersecting){
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  observer.observe(el);
+});
+
+</script>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#','');
+  if(hash){
+    const tab = document.querySelector(`.prog-tab[data-panel="${hash}"]`);
+    if(tab) tab.click();
+    const el = document.getElementById(hash);
+    if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+});
+
+/* Same-page dropdown navigation for Programs */
+document.querySelectorAll('.dropdown a[href^="programs.html#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const hash = this.getAttribute('href').split('#')[1];
+    const tab = document.querySelector(`.prog-tab[data-panel="${hash}"]`);
+    if(tab) tab.click();
+    const el = document.getElementById(hash);
+    if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    history.pushState(null, '', '#' + hash);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<title>SOHIF - FEMA Style Navbar & Carousel</title>
+
+<style>
+
+:root{
+  --primary:#0b2e4f;
+  --secondary:#133b63;
+  --gold:#d4a64f;
+  --white:#ffffff;
+  --light:#f5f7fa;
+  --text:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#fff;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1200;
+  background:rgba(11,46,79,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.nav-item > a{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-item > a:hover{
+  color:var(--gold);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:38px;
+  left:0;
+  background:white;
+  min-width:240px;
+  border-radius:8px;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s ease;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.2s;
+}
+
+.dropdown a:hover{
+  background:#f3f4f6;
+  color:var(--primary);
+}
+
+/* APPLY BUTTON */
+
+.apply-btn{
+  background:var(--gold);
+  color:white;
+  padding:12px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.apply-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HAMBURGER */
+
+.hamburger{
+  display:none;
+  width:30px;
+  height:22px;
+  position:relative;
+  cursor:pointer;
+  z-index:1300;
+}
+
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:white;
+  border-radius:20px;
+  transition:0.35s ease;
+}
+
+.hamburger span:nth-child(1){
+  top:0;
+}
+
+.hamburger span:nth-child(2){
+  top:9px;
+}
+
+.hamburger span:nth-child(3){
+  top:18px;
+}
+
+/* ACTIVE HAMBURGER */
+
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  visibility:hidden;
+  transition:0.35s ease;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+
+  /* PREVENT CONTENT HIDING UNDER NAVBAR */
+  margin-top:78px;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:1s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+/* IMAGES */
+
+.slide1{
+  background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267');
+}
+
+.slide2{
+  background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+}
+
+.slide3{
+  background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858');
+}
+
+.nav-item > a i,
+.dropdown a i,
+.apply-btn i{
+  margin-right:10px;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.apply-btn i{
+  margin-right:10px;
+  color:white;
+  font-size:24px;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* optional polish */
+.nav-item > a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* circular image */
+.logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+}
+
+.logo img{
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  max-width:900px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:white;
+}
+
+.btn-secondary{
+  background:white;
+  color:var(--primary);
+}
+
+.hero-buttons a:hover{
+  transform:translateY(-2px);
+}
+
+/* INDICATORS */
+
+.indicators{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:110px 30px 40px;
+    gap:25px;
+    transition:0.4s ease;
+    z-index:1100;
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .dropdown{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    background:transparent;
+    display:none;
+    margin-top:10px;
+  }
+
+  .dropdown a{
+    color:white;
+    padding:10px 0;
+  }
+
+  .nav-item.open .dropdown{
+    display:block;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    margin-top:72px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+
+    overflow-y:auto;   /* ✅ THIS IS THE KEY FIX */
+    overflow-x:hidden;
+
+    padding:110px 30px 80px; /* extra bottom space for scroll comfort */
+
+    -webkit-overflow-scrolling:touch; /* smooth iOS scroll */
+  }
+
+}
+@media(max-width:992px){
+  .nav-links{
+    scrollbar-width:thin;
+    scrollbar-color:rgba(212,166,79,0.6) transparent;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    width:6px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb{
+    background:rgba(212,166,79,0.6);
+    border-radius:10px;
+  }
+}
+/* ========================= */
+/* ELITE FEMA FOOTER */
+/* ========================= */
+
+.elite-footer{
+  background:#071c31;
+  color:white;
+  margin-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ========================= */
+/* TOP CTA SECTION */
+/* ========================= */
+
+.footer-top{
+  background:linear-gradient(
+    135deg,
+    rgba(212,166,79,0.12),
+    rgba(255,255,255,0.03)
+  );
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-top-content{
+  max-width:1400px;
+  margin:auto;
+  padding:70px 24px;
+  text-align:center;
+}
+
+.footer-top-content h2{
+  font-size:2.7rem;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+.footer-top-content p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+  font-size:1rem;
+}
+
+.footer-top-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.footer-btn{
+  padding:15px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.primary-btn{
+  background:var(--gold);
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:var(--primary);
+}
+
+.footer-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ========================= */
+/* MAIN FOOTER */
+/* ========================= */
+
+.footer-main{
+  max-width:1400px;
+  margin:auto;
+
+  padding:80px 40px;
+
+  display:grid;
+
+  grid-template-columns:
+  1.5fr
+  1fr
+  1fr
+  1fr
+  1.3fr;
+
+  gap:50px;
+
+  align-items:flex-start;
+}
+
+/* ========================= */
+/* FOOTER COLUMNS */
+/* ========================= */
+
+.footer-column{
+  width:100%;
+  text-align:left;
+}
+
+/* ========================= */
+/* BRAND */
+/* ========================= */
+
+.footer-brand{
+  padding-right:20px;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.footer-logo img{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+}
+
+.footer-logo h3{
+  font-size:1.5rem;
+  margin-bottom:3px;
+}
+
+.footer-logo span{
+  font-size:13px;
+  color:rgba(255,255,255,0.7);
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+/* ========================= */
+/* HEADINGS */
+/* ========================= */
+
+.footer-column h4{
+  margin-bottom:22px;
+  font-size:1.08rem;
+  position:relative;
+}
+
+.footer-column h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:45px;
+  height:2px;
+  background:var(--gold);
+}
+
+/* ========================= */
+/* LINKS */
+/* ========================= */
+
+.footer-column ul{
+  list-style:none;
+}
+
+.footer-column ul li{
+  margin-bottom:15px;
+}
+
+.footer-column ul li a{
+  text-decoration:none;
+  color:rgba(255,255,255,0.75);
+  transition:0.3s;
+  font-size:15px;
+}
+
+.footer-column ul li a:hover{
+  color:var(--gold);
+  padding-left:5px;
+}
+
+
+
+/* ========================= */
+/* FOOTER BOTTOM */
+/* ========================= */
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+
+  padding:24px 40px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+
+  max-width:1400px;
+  margin:auto;
+}
+
+.footer-bottom p{
+  color:rgba(255,255,255,0.65);
+  font-size:14px;
+}
+
+.footer-bottom-links{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom-links a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.footer-bottom-links a:hover{
+  color:var(--gold);
+}
+
+/* ========================= */
+/* TABLET RESPONSIVE */
+/* ========================= */
+
+@media(max-width:1100px){
+
+  .footer-main{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:45px;
+  }
+
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  /* TOP CTA */
+
+  .footer-top-content{
+    padding:60px 20px;
+    text-align:center;
+  }
+
+  .footer-top-content h2{
+    font-size:2rem;
+    line-height:1.3;
+  }
+
+  .footer-top-content p{
+    font-size:0.95rem;
+  }
+
+  .footer-top-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .footer-btn{
+    width:100%;
+    max-width:320px;
+  }
+
+  /* MAIN FOOTER */
+
+  .footer-main{
+
+    grid-template-columns:1fr;
+
+    padding:60px 24px;
+
+    gap:45px;
+
+    text-align:center;
+  }
+
+  .footer-column{
+    text-align:center;
+  }
+
+  .footer-brand{
+    padding-right:0;
+  }
+
+  .footer-logo{
+    justify-content:center;
+  }
+
+  .footer-brand p{
+    text-align:center;
+  }
+
+ 
+  .footer-column h4::after{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  
+  /* FOOTER BOTTOM */
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    padding:24px;
+  }
+
+  .footer-bottom-links{
+    justify-content:center;
+  }
+
+}
+
+/* ========================= */
+/* EXTRA SMALL DEVICES */
+/* ========================= */
+
+@media(max-width:480px){
+
+  .footer-top-content h2{
+    font-size:1.6rem;
+  }
+
+  .footer-logo img{
+    width:150px;
+    height:150px;
+    align: center;
+  }
+
+  .footer-main{
+    padding:50px 18px;
+  }
+
+  .footer-column ul li a,
+  .footer-brand p {
+    font-size:14px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+  <div class="nav-container">
+
+   <div class="logo">
+  <img src="sohif.jpg" alt="SOHIF Logo">
+  <span>SOHIF</span>
+</div>
+
+    <!-- NAV LINKS -->
+
+   <div class="nav-links" id="navLinks">
+
+  <div class="nav-item">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  </div>
+
+  <div class="nav-item">
+    <a href="#"><i class="fa-solid fa-layer-group"></i> Programs</a>
+
+    <div class="dropdown">
+      <a href="#"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+      <a href="#"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+      <a href="#"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+      <a href="#"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+
+    <div class="dropdown">
+      <a href="#"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+      <a href="#"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+      <a href="#"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+      <a href="#"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+    </div>
+  </div>
+<div class="nav-item">
+  <a href="portal.html">
+    <i class="fa-solid fa-user-shield"></i> Grant Portal
+  </a>
+</div>
+<div class="nav-item">
+  <a href="applicationstatus.html">
+    <i class="fa-solid fa-file-circle-check"></i>
+    Application Status
+  </a>
+</div>
+  <div class="nav-item">
+    <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+  </div>
+
+  <div class="nav-item">
+    <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+  </div>
+
+  <a href="#" class="apply-btn">
+    <i class="fa-solid fa-circle-exclamation"></i> Apply Now
+  </a>
+
+</div>
+    <!-- HAMBURGER -->
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- SLIDE 1 -->
+
+  <div class="slide slide1 active">
+
+    <div class="hero-content">
+
+      <h1>
+        Emergency Housing Relief For Disaster-Affected Families
+      </h1>
+
+      <p>
+        Providing structured housing assistance, emergency recovery support,
+        and humanitarian aid for vulnerable households nationwide.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Apply For Assistance</a>
+        <a href="#" class="btn-secondary">Check Eligibility</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 2 -->
+
+  <div class="slide slide2">
+
+    <div class="hero-content">
+
+      <h1>
+        Rebuilding Communities With Safe Housing Support
+      </h1>
+
+      <p>
+        Delivering recovery-focused housing initiatives for families,
+        seniors, veterans, and disaster survivors.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Disaster Recovery</a>
+        <a href="#" class="btn-secondary">Learn More</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 3 -->
+
+  <div class="slide slide3">
+
+    <div class="hero-content">
+
+      <h1>
+        Structured Relief. Secure Assistance. Trusted Support.
+      </h1>
+
+      <p>
+        Supporting long-term housing restoration through transparent
+        disaster assistance programs and recovery services.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Track Application</a>
+        <a href="#" class="btn-secondary">Housing Resources</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INDICATORS -->
+
+  <div class="indicators">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</section>
+
+<script>
+
+/* ELEMENTS */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+/* TOGGLE MENU */
+
+hamburger.addEventListener("click", () => {
+
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+  overlay.classList.toggle("active");
+
+});
+
+/* CLOSE MENU */
+
+function closeMenu(){
+
+  hamburger.classList.remove("active");
+  navLinks.classList.remove("active");
+  overlay.classList.remove("active");
+
+}
+
+/* CLOSE ON OVERLAY CLICK */
+
+overlay.addEventListener("click", closeMenu);
+
+/* MOBILE DROPDOWN */
+
+document.querySelectorAll(".nav-item").forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    if(window.innerWidth <= 992){
+
+      item.classList.toggle("open");
+
+    }
+
+  });
+
+});
+
+/* CLOSE ON RESIZE */
+
+window.addEventListener("resize", () => {
+
+  if(window.innerWidth > 992){
+
+    closeMenu();
+
+  }
+
+});
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+function showSlide(index){
+
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+
+}
+
+function nextSlide(){
+
+  currentSlide++;
+
+  if(currentSlide >= slides.length){
+
+    currentSlide = 0;
+
+  }
+
+  showSlide(currentSlide);
+
+}
+
+/* AUTO SLIDE */
+
+setInterval(nextSlide, 3000);
+
+/* DOT NAVIGATION */
+
+dots.forEach((dot,index) => {
+
+  dot.addEventListener("click", () => {
+
+    currentSlide = index;
+    showSlide(currentSlide);
+
+  });
+
+});
+
+</script>
+<!-- ========================= -->
+<!-- ELITE FEMA-STYLE FOOTER -->
+<!-- ========================= -->
+
+<footer class="elite-footer">
+
+  <!-- TOP CTA SECTION -->
+
+  <div class="footer-top">
+
+    <div class="footer-top-content">
+
+      <h2>Need Emergency Housing Assistance?</h2>
+
+      <p>
+        Apply for structured disaster housing support, recovery grants,
+        and humanitarian assistance programs nationwide.
+      </p>
+
+      <div class="footer-top-buttons">
+        <a href="#" class="footer-btn primary-btn">
+          <i class="fa-solid fa-file-signature"></i>
+          Apply Now
+        </a>
+
+        <a href="#" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND
+          
+          <br>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN FOOTER -->
+
+  <div class="footer-main">
+
+    <!-- BRAND COLUMN -->
+
+    <div class="footer-column footer-brand">
+
+      <div class="footer-logo">
+
+        <img src="sohif.jpg" alt="SOHIF Logo">
+
+        <div>         
+        </div>
+
+      </div>
+
+      <p>
+        Supporting disaster-affected families through structured housing
+        assistance, emergency stabilization, and long-term recovery programs.
+      </p>
+
+     
+
+    </div>
+
+    <!-- PROGRAMS -->
+
+    <div class="footer-column">
+
+      <h4>Programs</h4>
+
+      <ul>
+        <li><a href="#">Emergency Stabilization</a></li>
+        <li><a href="#">Housing Recovery Support</a></li>
+        <li><a href="#">Structural Rehabilitation</a></li>
+        <li><a href="#">Full Restoration Grants</a></li>
+      </ul>
+
+    </div>
+
+    <!-- RESOURCES -->
+
+    <div class="footer-column">
+
+      <h4>Resources</h4>
+
+      <ul>
+        <li><a href="#">Disaster Recovery</a></li>
+        <li><a href="#">Housing Counseling</a></li>
+        <li><a href="#">Emergency Shelters</a></li>
+        <li><a href="#">Community Assistance</a></li>
+      </ul>
+
+    </div>
+
+    <!-- LEGAL -->
+
+    <div class="footer-column">
+
+      <h4>Legal</h4>
+
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms Of Service</a></li>
+       <li><a href="#">Terms Of Service</a></li>
+        <li><a href="#">Accessibility Statement</a></li>
+        
+      </ul>
+
+    </div>
+
+   
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 Silver Oak Housing Initiative Fund (SOHIF).
+      All Rights Reserved.
+    </p>
+
+    <div class="footer-bottom-links">
+
+      <a href="#">Disaster Notice</a>
+      <a href="#">Compliance</a>
+      <a href="#">Accessibility</a>
+
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<title>SOHIF | FAQ | US-European Bilateral Housing Authority</title>
+
+<style>
+
+:root{
+  --primary:#0b2e4f;
+  --secondary:#133b63;
+  --gold:#d4a64f;
+  --white:#ffffff;
+  --light:#f5f7fa;
+  --text:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#fff;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1200;
+  background:rgba(11,46,79,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.nav-item > a{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-item > a:hover{
+  color:var(--gold);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:38px;
+  left:0;
+  background:white;
+  min-width:240px;
+  border-radius:8px;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s ease;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.2s;
+}
+
+.dropdown a:hover{
+  background:#f3f4f6;
+  color:var(--primary);
+}
+
+/* APPLY BUTTON */
+
+.apply-btn{
+  background:var(--gold);
+  color:white;
+  padding:12px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.apply-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HAMBURGER */
+
+.hamburger{
+  display:none;
+  width:30px;
+  height:22px;
+  position:relative;
+  cursor:pointer;
+  z-index:1300;
+}
+
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:white;
+  border-radius:20px;
+  transition:0.35s ease;
+}
+
+.hamburger span:nth-child(1){
+  top:0;
+}
+
+.hamburger span:nth-child(2){
+  top:9px;
+}
+
+.hamburger span:nth-child(3){
+  top:18px;
+}
+
+/* ACTIVE HAMBURGER */
+
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  visibility:hidden;
+  transition:0.35s ease;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+
+  /* PREVENT CONTENT HIDING UNDER NAVBAR */
+  margin-top:78px;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:1s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+/* IMAGES */
+
+.slide1{
+  background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267');
+}
+
+.slide2{
+  background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+}
+
+.slide3{
+  background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858');
+}
+
+.nav-item > a i,
+.dropdown a i,
+.apply-btn i{
+  margin-right:10px;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.apply-btn i{
+  margin-right:10px;
+  color:white;
+  font-size:24px;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* optional polish */
+.nav-item > a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* circular image */
+.logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+}
+
+.logo img{
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  max-width:900px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:white;
+}
+
+.btn-secondary{
+  background:white;
+  color:var(--primary);
+}
+
+.hero-buttons a:hover{
+  transform:translateY(-2px);
+}
+
+/* INDICATORS */
+
+.indicators{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:110px 30px 40px;
+    gap:25px;
+    transition:0.4s ease;
+    z-index:1100;
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .dropdown{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    background:transparent;
+    display:none;
+    margin-top:10px;
+  }
+
+  .dropdown a{
+    color:white;
+    padding:10px 0;
+  }
+
+  .nav-item.open .dropdown{
+    display:block;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    margin-top:72px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+
+    overflow-y:auto;   /* ✅ THIS IS THE KEY FIX */
+    overflow-x:hidden;
+
+    padding:110px 30px 80px; /* extra bottom space for scroll comfort */
+
+    -webkit-overflow-scrolling:touch; /* smooth iOS scroll */
+  }
+
+}
+@media(max-width:992px){
+  .nav-links{
+    scrollbar-width:thin;
+    scrollbar-color:rgba(212,166,79,0.6) transparent;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    width:6px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb{
+    background:rgba(212,166,79,0.6);
+    border-radius:10px;
+  }
+}
+/* ========================= */
+/* ELITE FEMA FOOTER */
+/* ========================= */
+
+.elite-footer{
+  background:#071c31;
+  color:white;
+  margin-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ========================= */
+/* TOP CTA SECTION */
+/* ========================= */
+
+.footer-top{
+  background:linear-gradient(
+    135deg,
+    rgba(212,166,79,0.12),
+    rgba(255,255,255,0.03)
+  );
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-top-content{
+  max-width:1400px;
+  margin:auto;
+  padding:70px 24px;
+  text-align:center;
+}
+
+.footer-top-content h2{
+  font-size:2.7rem;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+.footer-top-content p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+  font-size:1rem;
+}
+
+.footer-top-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.footer-btn{
+  padding:15px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.primary-btn{
+  background:var(--gold);
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:var(--primary);
+}
+
+.footer-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ========================= */
+/* MAIN FOOTER */
+/* ========================= */
+
+.footer-main{
+  max-width:1400px;
+  margin:auto;
+
+  padding:80px 40px;
+
+  display:grid;
+
+  grid-template-columns:
+  1.5fr
+  1fr
+  1fr
+  1fr
+  1.3fr;
+
+  gap:50px;
+
+  align-items:flex-start;
+}
+
+/* ========================= */
+/* FOOTER COLUMNS */
+/* ========================= */
+
+.footer-column{
+  width:100%;
+  text-align:left;
+}
+
+/* ========================= */
+/* BRAND */
+/* ========================= */
+
+.footer-brand{
+  padding-right:20px;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.footer-logo img{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+}
+
+.footer-logo h3{
+  font-size:1.5rem;
+  margin-bottom:3px;
+}
+
+.footer-logo span{
+  font-size:13px;
+  color:rgba(255,255,255,0.7);
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+/* ========================= */
+/* HEADINGS */
+/* ========================= */
+
+.footer-column h4{
+  margin-bottom:22px;
+  font-size:1.08rem;
+  position:relative;
+}
+
+.footer-column h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:45px;
+  height:2px;
+  background:var(--gold);
+}
+
+/* ========================= */
+/* LINKS */
+/* ========================= */
+
+.footer-column ul{
+  list-style:none;
+}
+
+.footer-column ul li{
+  margin-bottom:15px;
+}
+
+.footer-column ul li a{
+  text-decoration:none;
+  color:rgba(255,255,255,0.75);
+  transition:0.3s;
+  font-size:15px;
+}
+
+.footer-column ul li a:hover{
+  color:var(--gold);
+  padding-left:5px;
+}
+
+
+
+/* ========================= */
+/* FOOTER BOTTOM */
+/* ========================= */
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+
+  padding:24px 40px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+
+  max-width:1400px;
+  margin:auto;
+}
+
+.footer-bottom p{
+  color:rgba(255,255,255,0.65);
+  font-size:14px;
+}
+
+.footer-bottom-links{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom-links a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.footer-bottom-links a:hover{
+  color:var(--gold);
+}
+
+/* ========================= */
+/* TABLET RESPONSIVE */
+/* ========================= */
+
+@media(max-width:1100px){
+
+  .footer-main{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:45px;
+  }
+
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  /* TOP CTA */
+
+  .footer-top-content{
+    padding:60px 20px;
+    text-align:center;
+  }
+
+  .footer-top-content h2{
+    font-size:2rem;
+    line-height:1.3;
+  }
+
+  .footer-top-content p{
+    font-size:0.95rem;
+  }
+
+  .footer-top-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .footer-btn{
+    width:100%;
+    max-width:320px;
+  }
+
+  /* MAIN FOOTER */
+
+  .footer-main{
+
+    grid-template-columns:1fr;
+
+    padding:60px 24px;
+
+    gap:45px;
+
+    text-align:center;
+  }
+
+  .footer-column{
+    text-align:center;
+  }
+
+  .footer-brand{
+    padding-right:0;
+  }
+
+  .footer-logo{
+    justify-content:center;
+  }
+
+  .footer-brand p{
+    text-align:center;
+  }
+
+ 
+  .footer-column h4::after{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  
+  /* FOOTER BOTTOM */
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    padding:24px;
+  }
+
+  .footer-bottom-links{
+    justify-content:center;
+  }
+
+}
+
+/* ========================= */
+/* EXTRA SMALL DEVICES */
+/* ========================= */
+
+@media(max-width:480px){
+
+  .footer-top-content h2{
+    font-size:1.6rem;
+  }
+
+  .footer-logo img{
+    width:150px;
+    height:150px;
+    align: center;
+  }
+
+  .footer-main{
+    padding:50px 18px;
+  }
+
+  .footer-column ul li a,
+  .footer-brand p {
+    font-size:14px;
+  }
+
+}
+
+/* ========================= */
+/* FAQ SECTION STYLES        */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+.faq-section {
+  background: linear-gradient(180deg, #f5f7fa 0%, #edf0f7 50%, #f5f7fa 100%);
+  padding: 110px 0 130px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decorative elements */
+.faq-section::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212,166,79,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.faq-section::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(11,46,79,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Floating geometric shapes */
+.faq-shape {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.faq-shape-1 {
+  top: 8%;
+  left: 3%;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: floatShape 8s ease-in-out infinite;
+}
+
+.faq-shape-2 {
+  top: 35%;
+  right: 4%;
+  width: 80px;
+  height: 80px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  animation: floatShape 10s ease-in-out infinite reverse;
+}
+
+.faq-shape-3 {
+  bottom: 20%;
+  left: 6%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--gold);
+  animation: floatShape 12s ease-in-out infinite;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.faq-shape-2 {
+  animation: floatShape2 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatShape2 {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-15px) rotate(55deg); }
+}
+
+/* FAQ Header */
+.faq-header {
+  text-align: center;
+  margin-bottom: 80px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.faq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(212,166,79,0.12);
+  border: 1px solid rgba(212,166,79,0.3);
+  color: #b8891f;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 8px 22px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  animation: fadeSlideDown 0.7s ease both;
+}
+
+.faq-eyebrow i {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.faq-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.15;
+  margin-bottom: 20px;
+  animation: fadeSlideDown 0.8s 0.1s ease both;
+}
+
+.faq-title span {
+  color: var(--gold);
+  position: relative;
+}
+
+.faq-title span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  opacity: 0.35;
+}
+
+.faq-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  color: #4b5a6e;
+  max-width: 620px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+  animation: fadeSlideDown 0.8s 0.2s ease both;
+}
+
+/* Category Filter Tabs */
+.faq-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+  padding: 0 24px;
+  animation: fadeSlideDown 0.8s 0.3s ease both;
+  position: relative;
+  z-index: 2;
+}
+
+.faq-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(11,46,79,0.15);
+  background: white;
+  color: #4b5a6e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.faq-tab i {
+  font-size: 13px;
+}
+
+.faq-tab:hover,
+.faq-tab.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(11,46,79,0.2);
+}
+
+.faq-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+/* FAQ Container */
+.faq-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* FAQ Counter Badge */
+.faq-count-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding: 0 4px;
+  animation: fadeSlideDown 0.8s 0.4s ease both;
+}
+
+.faq-count-badge span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  color: #6b7a8d;
+  font-weight: 500;
+}
+
+.faq-count-badge strong {
+  color: var(--primary);
+}
+
+/* Search Box */
+.faq-search {
+  position: relative;
+  margin-bottom: 40px;
+  animation: fadeSlideDown 0.8s 0.35s ease both;
+}
+
+.faq-search input {
+  width: 100%;
+  padding: 16px 24px 16px 52px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(11,46,79,0.12);
+  background: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.faq-search input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 4px 24px rgba(212,166,79,0.15);
+}
+
+.faq-search input::placeholder {
+  color: #a0adb8;
+}
+
+.faq-search i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0adb8;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.faq-search input:focus ~ i {
+  color: var(--gold);
+}
+
+/* Individual FAQ Item */
+.faq-item {
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  border: 1.5px solid rgba(11,46,79,0.07);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: transform, opacity;
+}
+
+.faq-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-item:hover {
+  box-shadow: 0 8px 32px rgba(11,46,79,0.1);
+  border-color: rgba(212,166,79,0.25);
+  transform: translateY(-2px);
+}
+
+.faq-item.faq-open {
+  border-color: rgba(212,166,79,0.4);
+  box-shadow: 0 12px 40px rgba(212,166,79,0.12);
+  transform: translateY(0);
+}
+
+/* FAQ Question Button */
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.faq-question:hover {
+  background: rgba(245,247,250,0.7);
+}
+
+.faq-open .faq-question {
+  background: linear-gradient(135deg, rgba(11,46,79,0.03), rgba(212,166,79,0.04));
+}
+
+/* Question Number */
+.faq-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 1.5px solid rgba(11,46,79,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7a8d;
+  transition: all 0.3s ease;
+}
+
+.faq-open .faq-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Category Icon */
+.faq-cat-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(212,166,79,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--gold);
+  transition: all 0.3s ease;
+}
+
+.faq-open .faq-cat-icon {
+  background: rgba(212,166,79,0.2);
+}
+
+/* Question Text */
+.faq-q-text {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.45;
+}
+
+/* Toggle Icon */
+.faq-toggle {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 1.5px solid rgba(11,46,79,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7a8d;
+  font-size: 14px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-open .faq-toggle {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+  transform: rotate(45deg);
+}
+
+/* FAQ Answer */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-answer-inner {
+  padding: 0 28px 26px 120px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #4b5a6e;
+  line-height: 1.85;
+  border-top: 1px solid rgba(11,46,79,0.06);
+  padding-top: 20px;
+  margin-top: -1px;
+}
+
+.faq-answer-inner a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.faq-answer-inner a:hover {
+  color: #b8891f;
+}
+
+/* Category badge inside answer */
+.faq-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(11,46,79,0.06);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+/* No results */
+.faq-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  display: none;
+}
+
+.faq-no-results i {
+  font-size: 3rem;
+  color: #d1d9e0;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.faq-no-results p {
+  font-family: 'DM Sans', sans-serif;
+  color: #8a9ab0;
+  font-size: 16px;
+}
+
+/* Bottom CTA strip */
+.faq-bottom-cta {
+  max-width: 960px;
+  margin: 60px auto 0;
+  padding: 0 24px;
+  animation: fadeSlideUp 0.8s 0.5s ease both;
+}
+
+.faq-cta-card {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a4a75 100%);
+  border-radius: 20px;
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-cta-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: rgba(212,166,79,0.12);
+  border-radius: 50%;
+}
+
+.faq-cta-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 30%;
+  width: 140px;
+  height: 140px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.faq-cta-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.faq-cta-text p {
+  font-family: 'DM Sans', sans-serif;
+  color: rgba(255,255,255,0.72);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.faq-cta-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.faq-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.faq-cta-btn.gold {
+  background: var(--gold);
+  color: white;
+}
+
+.faq-cta-btn.outline {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(4px);
+}
+
+.faq-cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+}
+
+/* Progress indicator */
+.faq-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), #f0c060);
+  z-index: 9999;
+  transition: width 0.1s linear;
+  width: 0%;
+}
+
+/* Keyframes */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Transition for filtered items */
+.faq-item.hidden {
+  display: none;
+}
+
+/* Responsive FAQ */
+@media(max-width: 768px) {
+  .faq-answer-inner {
+    padding-left: 28px;
+  }
+  .faq-question {
+    padding: 20px 20px;
+    gap: 12px;
+  }
+  .faq-num { display: none; }
+  .faq-cta-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 36px 28px;
+  }
+  .faq-cta-actions {
+    justify-content: center;
+  }
+  .faq-title {
+    font-size: 2rem;
+  }
+}
+
+@media(max-width: 480px) {
+  .faq-tab span { display: none; }
+  .faq-tab { padding: 10px 16px; }
+  .faq-q-text { font-size: 14.5px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="faq-progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="sohif.jpg" alt="SOHIF Logo">
+      <span>SOHIF</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-layer-group"></i> Programs</a>
+        <div class="dropdown">
+          <a href="programs.html#stabilization"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+          <a href="programs.html#recovery"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+          <a href="programs.html#rehabilitation"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+          <a href="programs.html#restoration"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+        <div class="dropdown">
+          <a href="disaster.html#flood"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+          <a href="disaster.html#wildfire"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+          <a href="disaster.html#hurricane"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+          <a href="disaster.html#shelter"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="login.html"><i class="fa-solid fa-user-shield"></i> Grant Portal</a>
+      </div>
+      <div class="nav-item">
+        <a href="applicationstatus.html"><i class="fa-solid fa-file-circle-check"></i> Application Status</a>
+      </div>
+      <div class="nav-item">
+        <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+      </div>
+      <div class="nav-item">
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </div>
+      <a href="apply.html" class="apply-btn"><i class="fa-solid fa-circle-exclamation"></i> Apply Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- SLIDE 1 -->
+
+  <div class="slide slide1 active">
+
+    <div class="hero-content">
+
+      <h1>
+        Emergency Housing Relief For Disaster-Affected Families
+      </h1>
+
+      <p>
+        Providing structured housing assistance, emergency recovery support,
+        and humanitarian aid for vulnerable households nationwide.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="apply.html" class="btn-primary">Apply For Assistance</a>
+        <a href="apply.html#eligibility" class="btn-secondary">Check Eligibility</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 2 -->
+
+  <div class="slide slide2">
+
+    <div class="hero-content">
+
+      <h1>
+        Rebuilding Communities With Safe Housing Support
+      </h1>
+
+      <p>
+        Delivering recovery-focused housing initiatives for families,
+        seniors, veterans, and disaster survivors.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="disaster.html" class="btn-primary">Disaster Recovery</a>
+        <a href="about.html" class="btn-secondary">Learn More</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 3 -->
+
+  <div class="slide slide3">
+
+    <div class="hero-content">
+
+      <h1>
+        Structured Relief. Secure Assistance. Trusted Support.
+      </h1>
+
+      <p>
+        Supporting long-term housing restoration through transparent
+        disaster assistance programs and recovery services.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="applicationstatus.html" class="btn-primary">Track Application</a>
+        <a href="resources.html" class="btn-secondary">Housing Resources</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INDICATORS -->
+
+  <div class="indicators">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- FAQ SECTION               -->
+<!-- ========================= -->
+
+<section class="faq-section" id="faq">
+
+  <!-- Decorative shapes -->
+  <div class="faq-shape faq-shape-1"></div>
+  <div class="faq-shape faq-shape-2"></div>
+  <div class="faq-shape faq-shape-3"></div>
+
+  <!-- Header -->
+  <div class="faq-header">
+    <div class="faq-eyebrow">
+      <i class="fa-solid fa-circle-question"></i>
+      Frequently Asked Questions
+    </div>
+    <h2 class="faq-title">Everything You Need to Know<br>About <span>SOHIF</span></h2>
+    <p class="faq-subtitle">
+      Get clear, direct answers to the most common questions about our programs,
+      eligibility, applications, and disaster housing assistance.
+    </p>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="faq-tabs" id="faqTabs">
+    <button class="faq-tab active" data-cat="all">
+      <i class="fa-solid fa-border-all"></i> <span>All Questions</span>
+    </button>
+    <button class="faq-tab" data-cat="eligibility">
+      <i class="fa-solid fa-user-check"></i> <span>Eligibility</span>
+    </button>
+    <button class="faq-tab" data-cat="application">
+      <i class="fa-solid fa-file-signature"></i> <span>Application</span>
+    </button>
+    <button class="faq-tab" data-cat="funding">
+      <i class="fa-solid fa-sack-dollar"></i> <span>Funding & Grants</span>
+    </button>
+    <button class="faq-tab" data-cat="programs">
+      <i class="fa-solid fa-layer-group"></i> <span>Programs</span>
+    </button>
+    <button class="faq-tab" data-cat="process">
+      <i class="fa-solid fa-gears"></i> <span>Process & Timeline</span>
+    </button>
+  </div>
+
+  <!-- FAQ Container -->
+  <div class="faq-container">
+
+    <!-- Search -->
+    <div class="faq-search">
+      <input type="text" id="faqSearch" placeholder="Search questions…" autocomplete="off">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <!-- Count Badge -->
+    <div class="faq-count-badge">
+      <span>Showing <strong id="visibleCount">30</strong> of <strong>30</strong> questions</span>
+      <span id="activeCategory" style="color:var(--gold);font-weight:600;font-size:13px;"></span>
+    </div>
+
+    <!-- No Results -->
+    <div class="faq-no-results" id="noResults">
+      <i class="fa-solid fa-face-frown-open"></i>
+      <p>No questions match your search. Try different keywords.</p>
+    </div>
+
+    <!-- ======= FAQ ITEMS ======= -->
+
+    <div id="faqList">
+
+      <!-- 1 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">01</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">Who is eligible to receive assistance from SOHIF?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>SOHIF serves low-to-moderate income households that have been directly impacted by a federally declared disaster. Eligible applicants include homeowners, renters, seniors, veterans, individuals with disabilities, and families with minor children. Your primary residence must have been damaged or made uninhabitable by the disaster event, and you must not have received a duplicate benefit from another federal program for the same loss.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">02</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">Do I need to be a U.S. citizen to apply?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>U.S. citizenship is not required for all of our programs. Certain assistance tiers are available to lawful permanent residents, refugees, and qualifying non-citizens. However, applicants for federally funded grant components must meet federal citizenship requirements. We encourage everyone affected by a disaster to apply — our intake team will determine which specific programs you qualify for based on your documentation and household status.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">03</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">Can renters apply, or is SOHIF only for homeowners?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>Renters are absolutely eligible to apply. While some programs — such as Housing Rehabilitation and Full Restoration Grants — are specifically designed for property owners, renters can access Emergency Stabilization funds, Recovery Housing Support (temporary housing assistance), and relocation assistance if their rental unit was damaged or condemned following a disaster. You will need documentation of your lease agreement and proof of residency at the affected address.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">04</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">Is there an income limit to qualify for SOHIF assistance?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>Most SOHIF programs target households at or below 80% of the Area Median Income (AMI), with priority given to those at or below 50% AMI. Income thresholds vary by county and household size. Some emergency stabilization programs do not have a strict income cap and are available to all disaster-affected residents while resources last. Income documentation will be required at the time of application, including recent tax returns or proof of public benefits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">05</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">How do I apply for SOHIF assistance?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>You can apply directly through our online Grant Portal at <a href="portal.html">sohif.org/portal</a>. The application is mobile-friendly and takes approximately 20–35 minutes to complete. You will need to upload documentation of your disaster damage, proof of identity, proof of residency, and income verification. If you do not have internet access, you may call our support line or visit a SOHIF community intake center to complete a paper application with assistance from our staff.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">06</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">What documents do I need to submit with my application?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>Required documents include: government-issued photo ID, Social Security Number or Individual Taxpayer Identification Number (ITIN), proof of residency at the affected address (utility bill, lease, or mortgage statement), proof of disaster damage (photos, contractor estimates, insurance denial letter, or government inspection report), and most recent federal tax return or proof of income. Additional documentation may be requested depending on the specific program you are applying for.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">07</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">Can I apply for multiple SOHIF programs at once?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>Yes. A single application allows you to be considered for all programs you may qualify for. Our intake specialists conduct a comprehensive needs assessment and will automatically screen your application against all available SOHIF programs. You do not need to submit separate applications for each program. However, receiving assistance from one program may affect your eligibility amount for another, and we are required by law to prevent duplication of benefits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">08</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">My application was denied. Can I appeal the decision?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>Yes. All applicants have the right to appeal a denial within 60 days of receiving the decision letter. To appeal, you must submit a written request explaining why you believe the decision was incorrect, along with any additional documentation that supports your claim. Appeals are reviewed by a separate team that was not involved in the initial determination. You will receive a written response within 30 days of the appeal being received. You may also request a free review by a housing counselor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">09</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">How long does it take to get a decision after applying?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>Initial review of your application is typically completed within 10–21 business days from the date all required documentation is received. Emergency Stabilization requests are prioritized and can receive a decision within 3–5 business days in active disaster zones. Larger programs such as Full Restoration Grants may take 45–90 days due to required property inspections, environmental reviews, and funding availability. You can check your status at any time through our <a href="applicationstatus.html">Application Status Portal</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">10</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">How do I check the status of my application?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>You can track the real-time status of your application 24/7 through the <a href="applicationstatus.html">Application Status page</a> on our website. You will need your application reference number and the email or phone number used during registration. Status updates are also sent automatically via email and SMS at each major stage of the review process. If you have not received any updates after 15 business days, contact our support team directly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">11</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">Is SOHIF assistance a grant or a loan?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>SOHIF assistance is provided as a grant — not a loan — meaning recipients are not required to repay the funds as long as the assistance is used for its intended purpose (housing repair, temporary housing, or disaster recovery) and program terms are met. Grants may have occupancy or deed restrictions for a set period. If you sell or vacate the property within the restriction period, partial repayment may be required. There are no interest charges or repayment schedules attached to SOHIF housing grants.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">12</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">How much money can I receive from SOHIF?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>Grant amounts vary by program and the severity of your housing damage. Emergency Stabilization grants typically range from $2,500 to $15,000. Recovery Housing Support covers up to 18 months of rental assistance based on your area's fair market rent. Housing Rehabilitation grants can reach up to $50,000 for moderate damage. Full Restoration Grants cover up to $150,000 for substantial or complete housing loss. The actual amount is determined by a verified damage assessment and your household's documented unmet need.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">13</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">If I already received FEMA assistance, can I still apply to SOHIF?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>Yes. SOHIF frequently serves as a secondary or gap-filling resource for households whose needs exceed what FEMA's Individual Assistance program could cover. However, SOHIF cannot duplicate benefits for the exact same eligible cost that FEMA already paid for. When you apply, you must disclose all disaster-related assistance received from any source. Our team will calculate your remaining unmet need and structure your SOHIF award accordingly. Having received FEMA assistance does not disqualify you.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">14</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">Does having homeowner's insurance affect my SOHIF grant amount?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>Yes. SOHIF is designed to address unmet needs — meaning costs that your insurance did not cover. If you have homeowner's insurance, you will be required to file a claim and provide documentation of the insurance payout (or denial) before SOHIF funds can be applied. SOHIF may cover your insurance deductible, gaps in coverage, or losses specifically excluded by your policy. Applicants with flood damage who did not carry flood insurance may face restrictions on specific repair categories under federal program rules.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="faq-item" data-cat="programs">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">15</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="faq-q-text">What is the Emergency Stabilization program and who is it for?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-layer-group"></i> Programs</span>
+            <p>The Emergency Stabilization program provides rapid funding to make a disaster-damaged home safe, sanitary, and functional for short-term habitation. It covers critical repairs such as roof tarping, broken window boarding, emergency HVAC repair, septic or plumbing failures, and electrical hazard fixes. It is designed for households whose homes are damaged but not completely destroyed, and who cannot afford emergency repairs out-of-pocket. This is our fastest-deploying program, with funds disbursed in as little as 3 business days in active disaster areas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16 -->
+      <div class="faq-item" data-cat="programs">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">16</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="faq-q-text">What does the Recovery Housing Support program provide?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-layer-group"></i> Programs</span>
+            <p>Recovery Housing Support provides temporary rental assistance for households who cannot live in their primary residence due to disaster damage. This includes monthly rent payments, security deposit assistance, and utility deposits for a temporary unit while your damaged home is being repaired or rebuilt. Assistance is available for up to 18 months and is paid directly to the landlord on your behalf. Participants must actively cooperate with the repair or rebuilding process and maintain contact with their assigned case manager.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 17 -->
+      <div class="faq-item" data-cat="programs">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">17</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="faq-q-text">What repairs does the Housing Rehabilitation program cover?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-layer-group"></i> Programs</span>
+            <p>The Housing Rehabilitation program funds major structural repairs to restore a disaster-damaged home to safe, livable condition. Covered repairs include roof replacement, foundation repair, siding, windows, doors, flooring, electrical system replacement, plumbing, HVAC systems, mold remediation, and accessibility modifications for disabled household members. Cosmetic improvements not related to health and safety are generally not covered. All contractors must be licensed, insured, and approved through SOHIF's contractor registry before work can begin.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18 -->
+      <div class="faq-item" data-cat="programs">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">18</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="faq-q-text">What is the Full Restoration Grant and how is it different from other programs?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-layer-group"></i> Programs</span>
+            <p>The Full Restoration Grant is for households whose primary residence was substantially damaged (typically defined as 50% or more of the home's pre-disaster value) or completely destroyed by a disaster. It provides the highest grant amounts (up to $150,000) and can fund complete reconstruction, replacement housing acquisition, or a combination of both. It includes case management services, a dedicated housing specialist, construction oversight, and a quality inspection at completion. This program has the most extensive documentation and inspection requirements due to its grant size.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19 -->
+      <div class="faq-item" data-cat="programs">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">19</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="faq-q-text">Does SOHIF assist with hurricane, flood, and wildfire damage specifically?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-layer-group"></i> Programs</span>
+            <p>Yes. SOHIF operates disaster-type-specific response tracks for hurricanes, floods, wildfires, tornadoes, and other major disaster categories. Each track has specialized intake procedures, damage assessment checklists, and contractor guidance appropriate to that disaster type. For example, wildfire track applications include air quality and debris removal considerations, while flood track applications include mold remediation and elevation requirement reviews. Your application will be automatically routed to the correct track based on the declared disaster you experienced.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">20</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">Will someone inspect my home as part of the process?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>For programs beyond Emergency Stabilization, a certified housing inspector will be scheduled to visit your property to verify and document the extent of disaster-related damage. This inspection is free of charge and typically takes 1–3 hours. The inspection report is used to determine your eligibility tier, calculate the scope of work, and establish the grant amount. You must be present during the inspection. For inaccessible or dangerous properties, remote damage documentation using photos and third-party reports may be accepted in limited circumstances.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 21 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">21</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">Can I choose my own contractor for repairs?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>Yes, in most cases you may select your own contractor, but the contractor must be licensed in your state, carry general liability and workers' compensation insurance, and be registered in SOHIF's contractor database before work begins. We cannot allow contractors with outstanding complaints, revoked licenses, or who are on the federal debarment list. SOHIF provides a searchable directory of pre-vetted local contractors as a convenience. Funds are paid directly to the contractor upon SOHIF's verification of completed work milestones — not as upfront cash to the homeowner.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 22 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">22</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">How will I receive my grant funds?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>For repair programs, funds are disbursed directly to licensed contractors as work is completed and inspected — this protects you from contractor fraud and ensures funds are used appropriately. For rental and temporary housing assistance, payments are made directly to your landlord each month. For Emergency Stabilization covering small immediate needs, a direct disbursement to the applicant via ACH bank transfer or prepaid debit card may be issued within 5 business days of approval. SOHIF will never ask you to pay fees to receive your grant.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 23 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">23</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">Are veterans given priority in the application process?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>Yes. Veterans, active-duty military households, and surviving military spouses receive priority processing under SOHIF's Veterans Housing Priority designation. This means your application moves to the front of the review queue, you are assigned a dedicated veteran services case manager, and in situations where funding is limited, veterans are given first consideration. Military discharge papers (DD-214 or equivalent) must be uploaded with your application to activate priority status. We also partner with the VA and state veterans' affairs offices to coordinate with any VA housing benefits you may be entitled to.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24 -->
+      <div class="faq-item" data-cat="eligibility">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">24</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="faq-q-text">What if I have no documentation because I lost everything in the disaster?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+            <p>We understand that disasters can destroy personal records and documents. SOHIF has a Document Reconstruction Assistance process to help you obtain replacement documents. We can assist with requesting duplicate Social Security cards, birth certificates, tax transcripts from the IRS, and other vital records at no cost to you. In the meantime, sworn self-certifications may be accepted for certain documentation categories during the initial application phase. Do not delay applying — document replacement can happen in parallel with your application review.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 25 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">25</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">Is there a deadline to apply after a disaster?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>Yes. Application deadlines vary by disaster and program funding. Most SOHIF programs require applications to be submitted within 18 months of the federal disaster declaration date. Emergency Stabilization programs may have shorter deadlines (as little as 90 days from the disaster event) due to their immediate-need nature. Application deadlines are posted on each disaster's program page and are strictly enforced because of federal funding timelines. We strongly recommend applying as early as possible — early applicants have access to the full pool of available funds.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 26 -->
+      <div class="faq-item" data-cat="application">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">26</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-file-signature"></i></span>
+          <span class="faq-q-text">Can someone help me fill out the application?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-file-signature"></i> Application</span>
+            <p>Absolutely. SOHIF offers free application assistance through our network of HUD-approved housing counselors and community intake partners. You can schedule a one-on-one appointment in person, by phone, or via video call. Assistance is available in English, Spanish, Haitian Creole, Vietnamese, Somali, and several other languages. Disaster Recovery Centers set up in affected communities also offer walk-in application help. Beware of anyone charging you a fee to complete a SOHIF application — our assistance is always free.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 27 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">27</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">Are SOHIF grants taxable income?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>Generally, qualified disaster relief payments — including SOHIF housing grants used for home repair, temporary housing, and essential personal property — are excluded from gross income under Section 139 of the Internal Revenue Code and are not taxable. However, tax laws can be complex and individual circumstances vary. SOHIF will provide you with a grant award letter detailing the amount and purpose of funds received. We recommend consulting a tax professional or free IRS Volunteer Income Tax Assistance (VITA) service for guidance specific to your situation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 28 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">28</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">What happens if my repair costs end up being more than my grant award?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>If verified repair costs exceed your initial grant award, you may request a supplemental review. You will need to submit updated contractor estimates and documentation explaining the cost difference. Supplemental awards are subject to program maximum limits and funding availability. SOHIF will also connect you with complementary resources such as SBA Disaster Loans, state housing repair programs, and nonprofit construction assistance organizations to help bridge any remaining gap. We will not leave you without options if your legitimate needs exceed a single program's cap.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 29 -->
+      <div class="faq-item" data-cat="process">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">29</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-gears"></i></span>
+          <span class="faq-q-text">Is my personal information kept confidential?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-gears"></i> Process & Timeline</span>
+            <p>Yes. All personal information submitted to SOHIF is protected under federal privacy law (including the Privacy Act of 1974) and SOHIF's data security policies. Your information is used solely for the purpose of processing your application and connecting you with assistance. It is not sold, shared with immigration enforcement agencies, or disclosed to any third party without your written consent, except as required by law or to prevent fraud. Our systems use 256-bit SSL encryption and comply with NIST cybersecurity standards. You may request access to your own file at any time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30 -->
+      <div class="faq-item" data-cat="funding">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-num">30</span>
+          <span class="faq-cat-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+          <span class="faq-q-text">Where does SOHIF's funding come from?</span>
+          <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span class="faq-cat-tag"><i class="fa-solid fa-sack-dollar"></i> Funding & Grants</span>
+            <p>SOHIF receives funding from a combination of federal appropriations (including HUD's Community Development Block Grant – Disaster Recovery program), state disaster recovery allocations, private philanthropy, and corporate partnerships. Federal funds are awarded through competitive grant processes following presidentially declared disasters. All SOHIF expenditures are subject to federal audit requirements, and annual financial reports are publicly available. SOHIF is a registered 501(c)(3) nonprofit organization and is committed to full fiscal transparency regarding the use of all funds entrusted to us by our grantors and donors.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end #faqList -->
+
+    <!-- Bottom CTA -->
+    <div class="faq-bottom-cta">
+      <div class="faq-cta-card">
+        <div class="faq-cta-text">
+          <h3>Still Have Questions?</h3>
+          <p>Our housing specialists are available Monday–Friday, 8 AM–6 PM to assist you.</p>
+        </div>
+        <div class="faq-cta-actions">
+          <a href="apply.html" class="faq-cta-btn gold">
+            <i class="fa-solid fa-file-signature"></i> Apply Now
+          </a>
+          <a href="#" class="faq-cta-btn outline">
+            <i class="fa-solid fa-user-shield"></i> Grant Portal
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .faq-container -->
+
+</section>
+
+
+<!-- ========================= -->
+<!-- ELITE FEMA-STYLE FOOTER -->
+<!-- ========================= -->
+
+<footer class="elite-footer">
+  <div class="footer-top">
+    <div class="footer-top-content">
+      <h2>Need Emergency Housing Assistance?</h2>
+      <p>Apply for structured disaster housing support, recovery grants, and humanitarian assistance programs — serving both US and European applicants under bilateral grant authority.</p>
+      <div class="footer-top-buttons">
+        <a href="apply.html" class="footer-btn primary-btn"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="index.html" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="sohif.jpg" alt="SOHIF Logo">
+        <div>
+          <h3 style="color:white;font-size:1.1rem;margin-bottom:3px;">SOHIF</h3>
+          <span>US&#x2013;European Bilateral Grant Authority</span>
+        </div>
+      </div>
+      <p>Silver Oak Housing Initiative Fund operates as a US&#x2013;European bilateral housing grant authority under both US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+). Supporting disaster-affected families through structured housing assistance and long-term recovery programs.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#stabilization">Emergency Stabilization</a></li>
+        <li><a href="programs.html#recovery">Housing Recovery Support</a></li>
+        <li><a href="programs.html#rehabilitation">Structural Rehabilitation</a></li>
+        <li><a href="programs.html#restoration">Full Restoration Grants</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="disaster.html">Disaster Recovery</a></li>
+        <li><a href="resources.html#counseling">Housing Counseling</a></li>
+        <li><a href="disaster.html#shelter">Emergency Shelters</a></li>
+        <li><a href="resources.html#community">Community Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="non-discrimination.html">Non-Discrimination</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Silver Oak Housing Initiative Fund (SOHIF) &middot; US&#x2013;European Bilateral Grant Authority. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+/* ========================= */
+/* NAVBAR SCRIPTS (original) */
+/* ========================= */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+function closeMenu(){
+  hamburger.classList.remove("active");
+  navLinks.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+overlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", (e) => {
+    if(window.innerWidth <= 992){
+      const dropdown = item.querySelector(".dropdown");
+      if(dropdown && dropdown.contains(e.target)) return;
+      item.classList.toggle("open");
+    }
+  });
+});
+
+window.addEventListener("resize", () => {
+  if(window.innerWidth > 992){ closeMenu(); }
+});
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let currentSlide = 0;
+
+function showSlide(index){
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+}
+
+function nextSlide(){
+  currentSlide++;
+  if(currentSlide >= slides.length){ currentSlide = 0; }
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 3000);
+
+dots.forEach((dot,index) => {
+  dot.addEventListener("click", () => {
+    currentSlide = index;
+    showSlide(currentSlide);
+  });
+});
+
+
+/* ========================= */
+/* FAQ SCRIPTS                */
+/* ========================= */
+
+// Scroll progress bar
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+});
+
+// Accordion toggle
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+  const btn = item.querySelector('.faq-question');
+  const answer = item.querySelector('.faq-answer');
+
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('faq-open');
+
+    // Close all others
+    faqItems.forEach(other => {
+      other.classList.remove('faq-open');
+      other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      other.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    // Toggle current
+    if (!isOpen) {
+      item.classList.add('faq-open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// Scroll-triggered visibility animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 60 * Array.from(faqItems).indexOf(entry.target) % 6);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+faqItems.forEach((item, i) => {
+  item.style.transitionDelay = (i % 5) * 55 + 'ms';
+  observer.observe(item);
+});
+
+// Category filtering
+const tabs = document.querySelectorAll('.faq-tab');
+const activeCategory = document.getElementById('activeCategory');
+const visibleCount = document.getElementById('visibleCount');
+const noResults = document.getElementById('noResults');
+
+function filterByCategory(cat) {
+  let count = 0;
+  faqItems.forEach(item => {
+    const itemCat = item.dataset.cat;
+    if (cat === 'all' || itemCat === cat) {
+      item.classList.remove('hidden');
+      count++;
+    } else {
+      item.classList.add('hidden');
+      // Close if open
+      item.classList.remove('faq-open');
+      item.querySelector('.faq-answer').style.maxHeight = '0';
+    }
+  });
+  visibleCount.textContent = count;
+  activeCategory.textContent = cat === 'all' ? '' : cat.charAt(0).toUpperCase() + cat.slice(1);
+  noResults.style.display = count === 0 ? 'block' : 'none';
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    filterByCategory(cat);
+    // Re-apply search filter
+    applySearch();
+  });
+});
+
+// Search filtering
+const searchInput = document.getElementById('faqSearch');
+
+function applySearch() {
+  const query = searchInput.value.toLowerCase().trim();
+  const activeCat = document.querySelector('.faq-tab.active').dataset.cat;
+  let count = 0;
+
+  faqItems.forEach(item => {
+    const catMatch = activeCat === 'all' || item.dataset.cat === activeCat;
+    const text = item.querySelector('.faq-q-text').textContent.toLowerCase()
+                + item.querySelector('.faq-answer-inner').textContent.toLowerCase();
+    const searchMatch = query === '' || text.includes(query);
+
+    if (catMatch && searchMatch) {
+      item.classList.remove('hidden');
+      count++;
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+
+  visibleCount.textContent = count;
+  noResults.style.display = count === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', applySearch);
+
+// Fix icon direction in search (add after input)
+searchInput.addEventListener('focus', () => {
+  document.querySelector('.faq-search i').style.color = 'var(--gold)';
+});
+searchInput.addEventListener('blur', () => {
+  document.querySelector('.faq-search i').style.color = '#a0adb8';
+});
+
+</script>
+</body>
+</html>

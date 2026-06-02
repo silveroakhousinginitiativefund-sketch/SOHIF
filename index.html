@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- AOS + FONT AWESOME (put in <head> once) -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<title>SOHIF | US-European Bilateral Housing Grant Authority</title>
+
+<style>
+
+:root{
+  --primary:#0b2e4f;
+  --secondary:#133b63;
+  --gold:#d4a64f;
+  --white:#ffffff;
+  --light:#f5f7fa;
+  --text:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#fff;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1200;
+  background:rgba(11,46,79,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.nav-item > a{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-item > a:hover{
+  color:var(--gold);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:38px;
+  left:0;
+  background:white;
+  min-width:240px;
+  border-radius:8px;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s ease;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 18px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.2s;
+}
+
+.dropdown a:hover{
+  background:#f3f4f6;
+  color:var(--primary);
+}
+
+/* APPLY BUTTON */
+
+.apply-btn{
+  background:var(--gold);
+  color:white;
+  padding:12px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.apply-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HAMBURGER */
+
+.hamburger{
+  display:none;
+  width:30px;
+  height:22px;
+  position:relative;
+  cursor:pointer;
+  z-index:1300;
+}
+
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:white;
+  border-radius:20px;
+  transition:0.35s ease;
+}
+
+.hamburger span:nth-child(1){
+  top:0;
+}
+
+.hamburger span:nth-child(2){
+  top:9px;
+}
+
+.hamburger span:nth-child(3){
+  top:18px;
+}
+
+/* ACTIVE HAMBURGER */
+
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  visibility:hidden;
+  transition:0.35s ease;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+
+  /* PREVENT CONTENT HIDING UNDER NAVBAR */
+  margin-top:78px;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:1s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+/* IMAGES */
+
+.slide1{
+  background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267');
+}
+
+.slide2{
+  background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+}
+
+.slide3{
+  background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858');
+}
+
+.nav-item > a i,
+.dropdown a i,
+.apply-btn i{
+  margin-right:10px;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.apply-btn i{
+  margin-right:10px;
+  color:white;
+  font-size:24px;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* optional polish */
+.nav-item > a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* circular image */
+.logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+}
+
+.logo img{
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  max-width:900px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:white;
+}
+
+.btn-secondary{
+  background:white;
+  color:var(--primary);
+}
+
+.hero-buttons a:hover{
+  transform:translateY(-2px);
+}
+
+/* INDICATORS */
+
+.indicators{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:110px 30px 40px;
+    gap:25px;
+    transition:0.4s ease;
+    z-index:1100;
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .dropdown{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    background:transparent;
+    display:none;
+    margin-top:10px;
+  }
+
+  .dropdown a{
+    color:white;
+    padding:10px 0;
+  }
+
+  .nav-item.open .dropdown{
+    display:block;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    margin-top:72px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+
+    overflow-y:auto;   /* ✅ THIS IS THE KEY FIX */
+    overflow-x:hidden;
+
+    padding:110px 30px 80px; /* extra bottom space for scroll comfort */
+
+    -webkit-overflow-scrolling:touch; /* smooth iOS scroll */
+  }
+
+}
+@media(max-width:992px){
+  .nav-links{
+    scrollbar-width:thin;
+    scrollbar-color:rgba(212,166,79,0.6) transparent;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    width:6px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb{
+    background:rgba(212,166,79,0.6);
+    border-radius:10px;
+  }
+}
+/* ========================= */
+/* ELITE FEMA FOOTER */
+/* ========================= */
+
+/* ========================= */
+/* QUICK ACTION CARDS */
+/* ========================= */
+
+.quick-actions{
+  margin-top:70px;
+  padding:0 20px;
+  position:relative;
+  z-index:10;
+}
+
+.quick-actions-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.action-card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  padding:30px 25px;
+  text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  transition:0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.action-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+
+/* HOVER */
+.action-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 18px 45px rgba(0,0,0,0.15);
+}
+
+/* ICON */
+.action-icon{
+  width:65px;
+  height:65px;
+  background:rgba(212,166,79,0.15);
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+}
+
+.action-icon i{
+  font-size:26px;
+  color:#d4a64f;
+}
+
+/* TEXT */
+.action-card h3{
+  color:#0b2e4f;
+  margin-bottom:12px;
+  font-size:1.2rem;
+}
+
+.action-card p{
+  color:#555;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+/* LINK */
+.action-card span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#0b2e4f;
+  font-weight:600;
+  font-size:14px;
+}
+
+.action-card:hover span{
+  color:#d4a64f;
+}
+
+.action-card span i{
+  transition:0.3s;
+}
+
+.action-card:hover span i{
+  transform:translateX(5px);
+}
+
+.elite-footer{
+  background:#071c31;
+  color:white;
+  margin-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ========================= */
+/* TOP CTA SECTION */
+/* ========================= */
+
+.footer-top{
+  background:linear-gradient(
+    135deg,
+    rgba(212,166,79,0.12),
+    rgba(255,255,255,0.03)
+  );
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-top-content{
+  max-width:1400px;
+  margin:auto;
+  padding:70px 24px;
+  text-align:center;
+}
+
+.footer-top-content h2{
+  font-size:2.7rem;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+.footer-top-content p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+  font-size:1rem;
+}
+
+.footer-top-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.footer-btn{
+  padding:15px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.primary-btn{
+  background:var(--gold);
+  color:white;
+}
+
+.secondary-btn{
+  background:white;
+  color:var(--primary);
+}
+
+.footer-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ========================= */
+/* MAIN FOOTER */
+/* ========================= */
+
+.footer-main{
+  max-width:1400px;
+  margin:auto;
+
+  padding:80px 40px;
+
+  display:grid;
+
+  grid-template-columns:
+  1.5fr
+  1fr
+  1fr
+  1fr
+  1.3fr;
+
+  gap:50px;
+
+  align-items:flex-start;
+}
+
+/* ========================= */
+/* FOOTER COLUMNS */
+/* ========================= */
+
+.footer-column{
+  width:100%;
+  text-align:left;
+}
+
+/* ========================= */
+/* BRAND */
+/* ========================= */
+
+.footer-brand{
+  padding-right:20px;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.footer-logo img{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+}
+
+.footer-logo h3{
+  font-size:1.5rem;
+  margin-bottom:3px;
+}
+
+.footer-logo span{
+  font-size:13px;
+  color:rgba(255,255,255,0.7);
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+/* ========================= */
+/* HEADINGS */
+/* ========================= */
+
+.footer-column h4{
+  margin-bottom:22px;
+  font-size:1.08rem;
+  position:relative;
+}
+
+.footer-column h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:45px;
+  height:2px;
+  background:var(--gold);
+}
+
+/* ========================= */
+/* LINKS */
+/* ========================= */
+
+.footer-column ul{
+  list-style:none;
+}
+
+.footer-column ul li{
+  margin-bottom:15px;
+}
+
+.footer-column ul li a{
+  text-decoration:none;
+  color:rgba(255,255,255,0.75);
+  transition:0.3s;
+  font-size:15px;
+}
+
+.footer-column ul li a:hover{
+  color:var(--gold);
+  padding-left:5px;
+}
+
+
+
+/* ========================= */
+/* FOOTER BOTTOM */
+/* ========================= */
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+
+  padding:24px 40px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+
+  max-width:1400px;
+  margin:auto;
+}
+
+.footer-bottom p{
+  color:rgba(255,255,255,0.65);
+  font-size:14px;
+}
+
+.footer-bottom-links{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom-links a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.footer-bottom-links a:hover{
+  color:var(--gold);
+}
+
+/* ========================= */
+/* TABLET RESPONSIVE */
+/* ========================= */
+
+@media(max-width:1100px){
+
+  .footer-main{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:45px;
+  }
+
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  /* TOP CTA */
+
+  .footer-top-content{
+    padding:60px 20px;
+    text-align:center;
+  }
+
+  .footer-top-content h2{
+    font-size:2rem;
+    line-height:1.3;
+  }
+
+  .footer-top-content p{
+    font-size:0.95rem;
+  }
+
+  .footer-top-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .footer-btn{
+    width:100%;
+    max-width:320px;
+  }
+
+  /* MAIN FOOTER */
+
+  .footer-main{
+
+    grid-template-columns:1fr;
+
+    padding:60px 24px;
+
+    gap:45px;
+
+    text-align:center;
+  }
+
+  .footer-column{
+    text-align:center;
+  }
+
+  .footer-brand{
+    padding-right:0;
+  }
+
+  .footer-logo{
+    justify-content:center;
+  }
+
+  .footer-brand p{
+    text-align:center;
+  }
+
+ 
+  .footer-column h4::after{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  
+  /* FOOTER BOTTOM */
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    padding:24px;
+  }
+
+  .footer-bottom-links{
+    justify-content:center;
+  }
+
+}
+
+/* ========================= */
+/* EXTRA SMALL DEVICES */
+/* ========================= */
+
+@media(max-width:480px){
+
+  .footer-top-content h2{
+    font-size:1.6rem;
+  }
+
+  .footer-logo img{
+    width:150px;
+    height:150px;
+    align: center;
+  }
+
+  .footer-main{
+    padding:50px 18px;
+  }
+
+  .footer-column ul li a,
+  .footer-brand p {
+    font-size:14px;
+  }
+
+}
+.section{
+  padding:100px 20px;
+}
+
+/* HEADER */
+
+.section-header{
+  text-align:center;
+  max-width:750px;
+  margin:auto;
+}
+
+.section-header h2{
+  font-size:2.8rem;
+  
+}
+
+.section-header p{
+  margin-top:10px;
+  line-height:1.6;
+}
+
+/* ===================== */
+/* WHO WE HELP */
+/* ===================== */
+
+.grid{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.card{
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fcfaf6 55%,
+    #f7f2e8 100%
+  );
+
+  padding: 28px;
+  border-radius: 18px;
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 8px solid rgba(212, 166, 79, 0.14);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover{
+  transform: translateY(-10px) scale(1.01);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.10),
+    0 8px 20px rgba(212, 166, 79, 0.12);
+
+  border-color: rgba(212, 166, 79, 0.35);
+}
+.card::before{
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(212,166,79,0.10),
+    transparent 60%
+  );
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.card:hover::before{
+  opacity: 1;
+}
+.card i{
+  font-size:32px;
+  color:#d4a64f;
+  margin-bottom:12px;
+}
+
+/* ===================== */
+/* GRANT PROGRAMS */
+/* ===================== */
+
+.dark{
+  background:#0b2e4f;
+  color:white;
+}
+
+.program{
+  background:rgba(255,255,255,0.08);
+  padding:25px;
+  border-radius:16px;
+  transition:0.3s;
+}
+
+.program:hover{
+  transform:translateY(-8px);
+}
+
+.program h3{
+  margin-bottom:8px;
+}
+
+.program span{
+  color:#d4a64f;
+  font-weight:bold;
+}
+
+.tags{
+  margin-top:10px;
+}
+
+.tags span{
+  display:inline-block;
+  background:#d4a64f33;
+  padding:5px 10px;
+  border-radius:20px;
+  margin-right:5px;
+  font-size:12px;
+}
+
+.program button{
+  margin-top:15px;
+  padding:10px 15px;
+  border:none;
+  background:#d4a64f;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* ===================== */
+/* HOW IT WORKS */
+/* ===================== */
+
+.timeline{
+  margin-top:60px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  align-items:center;
+  position:relative;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  width:3px;
+  height:100%;
+  background:#d4a64f;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:0;
+}
+
+.step{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:white;
+  padding:15px 20px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.05);
+  z-index:1;
+  width:280px;
+}
+
+.circle{
+  width:40px;
+  height:40px;
+  background:#d4a64f;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+/* ===================== */
+/* STATS (IMPROVED) */
+/* ===================== */
+
+.stats{
+  position:relative;
+  background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover fixed;
+  padding:140px 20px;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* dark overlay */
+.stats::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0.6));
+}
+
+/* glow animation layer */
+.stats::after{
+  content:"";
+  position:absolute;
+  inset:-50px;
+  background:radial-gradient(circle at center, rgba(212,166,79,0.15), transparent 60%);
+  animation:glowMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+  from{ transform:translateY(-10px); }
+  to{ transform:translateY(10px); }
+}
+
+.stats-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:40px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.stat{
+  padding:20px;
+  border-radius:12px;
+  backdrop-filter:blur(36px);
+}
+
+.stat h3{
+  font-size:3rem;
+  color:#d4a64f;
+  font-weight:700;
+}
+
+.stat p{
+  margin-top:8px;
+  font-size:14px;
+  color:rgba(255,255,255,0.85);
+}
+/* =====================================================
+   SOHIF SECTIONS — FULLY NAMESPACED (.sohif-ns-*)
+   No class name below conflicts with external styles.
+   ===================================================== */
+
+.sohif-ns-root {
+  --sn-gold: #c9972a;
+  --sn-gold-light: #e6b84a;
+  --sn-gold-pale: #f7edce;
+  --sn-navy: #071828;
+  --sn-navy-mid: #0d2b45;
+  --sn-navy-light: #1a4a6e;
+  --sn-cream: #faf7f2;
+  --sn-cream-dark: #f0e8d5;
+  --sn-white: #ffffff;
+  --sn-text: #0d1f30;
+  --sn-muted: #5a7289;
+  --sn-faint: rgba(201,151,42,0.08);
+  --sn-r: 18px;
+  --sn-font-display: 'Cormorant Garamond', Georgia, serif;
+  --sn-font-body: 'DM Sans', Arial, sans-serif;
+}
+
+.sohif-ns-root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.sohif-ns-root {
+  font-family: var(--sn-font-body);
+  color: var(--sn-text);
+  background: var(--sn-cream);
+}
+
+/* ── SHARED TYPOGRAPHY ── */
+.sohif-ns-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sn-gold);
+  margin-bottom: 14px;
+}
+
+.sohif-ns-heading {
+  font-family: var(--sn-font-display);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--sn-navy);
+}
+
+.sohif-ns-heading em {
+  font-style: italic;
+  color: var(--sn-gold);
+}
+
+.sohif-ns-heading--white { color: #fff; }
+
+.sohif-ns-body {
+  font-size: 14.5px;
+  color: var(--sn-muted);
+  line-height: 1.8;
+}
+
+/* ── REVEAL ANIMATION ── */
+.sohif-ns-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+}
+.sohif-ns-reveal.sohif-ns-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sohif-ns-d1 { transition-delay: 0.08s; }
+.sohif-ns-d2 { transition-delay: 0.16s; }
+.sohif-ns-d3 { transition-delay: 0.24s; }
+.sohif-ns-d4 { transition-delay: 0.32s; }
+.sohif-ns-d5 { transition-delay: 0.40s; }
+.sohif-ns-d6 { transition-delay: 0.48s; }
+
+
+/* =====================================================
+   SECTION 1 — HOUSING ASSISTANCE SERVICES
+   ===================================================== */
+
+.sohif-ns-services {
+  padding: 120px 48px;
+  background: var(--sn-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.sohif-ns-services::before {
+  content: '';
+  position: absolute;
+  top: -180px; right: -180px;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,151,42,0.09), transparent 70%);
+  pointer-events: none;
+}
+
+.sohif-ns-services-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.sohif-ns-services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+
+.sohif-ns-services-header .sohif-ns-body {
+  max-width: 420px;
+  align-self: end;
+}
+
+/* Service Grid */
+.sohif-ns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+.sohif-ns-card {
+  background: var(--sn-white);
+  border: 1px solid rgba(201,151,42,0.12);
+  border-radius: var(--sn-r);
+  padding: 36px 30px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.4s,
+              border-color 0.3s;
+}
+
+.sohif-ns-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sn-r);
+  background: linear-gradient(135deg, rgba(201,151,42,0.04), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sohif-ns-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 70px rgba(7,24,40,0.1);
+  border-color: rgba(201,151,42,0.35);
+}
+
+.sohif-ns-card:hover::after { opacity: 1; }
+
+/* Card — Featured (spans 2 cols) */
+.sohif-ns-card--wide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--sn-navy);
+  border-color: transparent;
+}
+
+.sohif-ns-card--wide .sohif-ns-card-body { }
+
+.sohif-ns-card--wide .sohif-ns-card-title { color: #fff; }
+.sohif-ns-card--wide .sohif-ns-card-desc { color: rgba(255,255,255,0.6); }
+.sohif-ns-card--wide .sohif-ns-card-tag { background: rgba(201,151,42,0.15); color: var(--sn-gold-light); }
+
+/* Card — Accent (tall) */
+.sohif-ns-card--accent {
+  background: linear-gradient(160deg, var(--sn-navy-mid) 0%, var(--sn-navy) 100%);
+  border-color: transparent;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 320px;
+}
+
+.sohif-ns-card--accent .sohif-ns-card-title { color: #fff; margin-top: auto; }
+.sohif-ns-card--accent .sohif-ns-card-desc { color: rgba(255,255,255,0.65); }
+.sohif-ns-card--accent .sohif-ns-card-icon-wrap {
+  background: rgba(201,151,42,0.15);
+}
+.sohif-ns-card--accent .sohif-ns-card-icon { color: var(--sn-gold-light); }
+
+.sohif-ns-card-icon-wrap {
+  width: 58px; height: 58px;
+  border-radius: 16px;
+  background: var(--sn-cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.sohif-ns-card:hover .sohif-ns-card-icon-wrap { transform: scale(1.08) rotate(-3deg); }
+
+.sohif-ns-card-icon {
+  font-size: 22px;
+  color: var(--sn-gold);
+}
+
+.sohif-ns-card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--sn-gold-pale);
+  color: var(--sn-gold);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.sohif-ns-card-title {
+  font-family: var(--sn-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--sn-navy);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.sohif-ns-card-desc {
+  font-size: 13.5px;
+  color: var(--sn-muted);
+  line-height: 1.75;
+}
+
+.sohif-ns-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sn-gold);
+  margin-top: 18px;
+  letter-spacing: 0.5px;
+  transition: gap 0.2s;
+}
+
+.sohif-ns-card:hover .sohif-ns-card-arrow { gap: 10px; }
+
+/* =====================================================
+   SECTION 2 — RECOVERY STORIES / TESTIMONIALS
+   ===================================================== */
+
+.sohif-ns-testimonials {
+  padding: 130px 0;
+  background: var(--sn-navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.sohif-ns-testimonials::before {
+  content: '';
+  position: absolute;
+  bottom: -200px; left: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,151,42,0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.sohif-ns-testimonials-header {
+  max-width: 1220px;
+  margin: 0 auto 60px;
+  padding: 0 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.sohif-ns-testimonials-header .sohif-ns-label { color: var(--sn-gold-light); }
+
+.sohif-ns-tcarousel-track-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.sohif-ns-tcarousel-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  padding: 16px 48px 32px;
+  will-change: transform;
+}
+
+.sohif-ns-tcard {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 36px 32px;
+  min-width: 380px;
+  max-width: 380px;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.35s, background 0.35s, transform 0.35s;
+  backdrop-filter: blur(8px);
+}
+
+.sohif-ns-tcard:hover {
+  border-color: rgba(201,151,42,0.35);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-6px);
+}
+
+.sohif-ns-tcard-quote-mark {
+  font-family: var(--sn-font-display);
+  font-size: 80px;
+  line-height: 0.6;
+  color: rgba(201,151,42,0.25);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.sohif-ns-tcard-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.sohif-ns-tcard-stars i {
+  font-size: 12px;
+  color: var(--sn-gold);
+}
+
+.sohif-ns-tcard-text {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.85;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.sohif-ns-tcard-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 22px;
+}
+
+.sohif-ns-tcard-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sohif-ns-tcard-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(201,151,42,0.4);
+  flex-shrink: 0;
+  background: var(--sn-navy-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sn-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sn-gold-light);
+  overflow: hidden;
+}
+
+.sohif-ns-tcard-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sohif-ns-tcard-name {
+  font-family: var(--sn-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.sohif-ns-tcard-support {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sn-gold);
+}
+
+/* Carousel controls */
+.sohif-ns-tcarousel-controls {
+  max-width: 1220px;
+  margin: 40px auto 0;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.sohif-ns-tcarousel-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+
+.sohif-ns-tcarousel-btn:hover {
+  border-color: var(--sn-gold);
+  color: var(--sn-gold);
+  background: rgba(201,151,42,0.08);
+}
+
+.sohif-ns-tcarousel-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sohif-ns-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.sohif-ns-dot.sohif-ns-dot--active {
+  background: var(--sn-gold);
+  width: 22px;
+  border-radius: 3px;
+}
+
+.sohif-ns-tcarousel-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+}
+
+.sohif-ns-tcarousel-count strong {
+  color: var(--sn-gold-light);
+}
+
+
+/* =====================================================
+   SECTION 3 — TRUST & TRANSPARENCY
+   ===================================================== */
+
+.sohif-ns-trust {
+  padding: 130px 48px;
+  background: var(--sn-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.sohif-ns-trust::after {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 450px; height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,151,42,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.sohif-ns-trust-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.sohif-ns-trust-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.sohif-ns-trust-header .sohif-ns-body {
+  max-width: 560px;
+  margin: 16px auto 0;
+}
+
+/* Verification Banner */
+.sohif-ns-verify-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--sn-navy), var(--sn-navy-mid));
+  border-radius: 60px;
+  padding: 14px 32px;
+  margin: 0 auto 70px;
+  max-width: 640px;
+  border: 1px solid rgba(201,151,42,0.2);
+}
+
+.sohif-ns-verify-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.2);
+  animation: sohif-ns-blink 2s ease infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sohif-ns-blink {
+  0%,100%{opacity:1} 50%{opacity:0.4}
+}
+
+.sohif-ns-verify-text {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+
+.sohif-ns-verify-badge {
+  margin-left: 6px;
+  background: rgba(201,151,42,0.15);
+  border: 1px solid rgba(201,151,42,0.3);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--sn-gold-light);
+  text-transform: uppercase;
+}
+
+/* Trust pillars grid */
+.sohif-ns-trust-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.sohif-ns-pillar {
+  background: var(--sn-white);
+  border: 1px solid rgba(201,151,42,0.1);
+  border-radius: var(--sn-r);
+  padding: 36px 26px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sohif-ns-pillar::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sn-gold), var(--sn-gold-light));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+
+.sohif-ns-pillar:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(7,24,40,0.1);
+  border-color: rgba(201,151,42,0.3);
+}
+
+.sohif-ns-pillar:hover::before { transform: scaleX(1); }
+
+.sohif-ns-pillar-shield {
+  width: 72px; height: 72px;
+  margin: 0 auto 22px;
+  position: relative;
+}
+
+.sohif-ns-pillar-shield-bg {
+  width: 100%; height: 100%;
+  background: var(--sn-cream-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--sn-gold);
+  transition: transform 0.35s, background 0.35s;
+}
+
+.sohif-ns-pillar:hover .sohif-ns-pillar-shield-bg {
+  background: var(--sn-navy);
+  color: var(--sn-gold-light);
+  transform: scale(1.1);
+}
+
+.sohif-ns-pillar-badge {
+  position: absolute;
+  bottom: -2px; right: -2px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid var(--sn-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #fff;
+}
+
+.sohif-ns-pillar-title {
+  font-family: var(--sn-font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sn-navy);
+  margin-bottom: 10px;
+}
+
+.sohif-ns-pillar-desc {
+  font-size: 13px;
+  color: var(--sn-muted);
+  line-height: 1.75;
+}
+
+/* Trust Stats Row */
+.sohif-ns-trust-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.sohif-ns-tstat {
+  background: var(--sn-navy);
+  border-radius: var(--sn-r);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.sohif-ns-tstat-num {
+  font-family: var(--sn-font-display);
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--sn-gold-light);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.sohif-ns-tstat-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Certification Badges Row */
+.sohif-ns-certs {
+  background: var(--sn-white);
+  border: 1px solid rgba(201,151,42,0.12);
+  border-radius: var(--sn-r);
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.sohif-ns-certs-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+  flex-shrink: 0;
+}
+
+.sohif-ns-cert-badges {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sohif-ns-cert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(201,151,42,0.2);
+  border-radius: 40px;
+  padding: 8px 18px;
+  background: var(--sn-cream);
+  transition: all 0.25s;
+}
+
+.sohif-ns-cert-badge:hover {
+  border-color: var(--sn-gold);
+  background: var(--sn-gold-pale);
+}
+
+.sohif-ns-cert-badge i {
+  font-size: 14px;
+  color: var(--sn-gold);
+}
+
+.sohif-ns-cert-badge span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sn-navy);
+  letter-spacing: 0.3px;
+}
+
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .sohif-ns-grid { grid-template-columns: 1fr 1fr; }
+  .sohif-ns-card--accent { grid-row: span 1; min-height: auto; }
+  .sohif-ns-card--wide { grid-column: span 2; }
+  .sohif-ns-trust-pillars { grid-template-columns: 1fr 1fr; }
+  .sohif-ns-trust-stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sohif-ns-services,
+  .sohif-ns-trust { padding: 80px 24px; }
+  .sohif-ns-services-header { grid-template-columns: 1fr; }
+  .sohif-ns-grid { grid-template-columns: 1fr; }
+  .sohif-ns-card--wide { grid-template-columns: 1fr; gap: 20px; grid-column: span 1; }
+  .sohif-ns-card--accent { grid-row: span 1; }
+  .sohif-ns-tcard { min-width: 300px; max-width: 300px; }
+  .sohif-ns-testimonials-header,
+  .sohif-ns-tcarousel-controls { padding: 0 24px; }
+  .sohif-ns-tcarousel-track { padding: 16px 24px 32px; }
+  .sohif-ns-trust-pillars { grid-template-columns: 1fr; }
+  .sohif-ns-trust-stats { grid-template-columns: 1fr 1fr; }
+  .sohif-ns-certs { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="sohif.jpg" alt="SOHIF Logo">
+      <span>SOHIF</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-layer-group"></i> Programs</a>
+        <div class="dropdown">
+          <a href="programs.html#stabilization"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+          <a href="programs.html#recovery"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+          <a href="programs.html#rehabilitation"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+          <a href="programs.html#restoration"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+        <div class="dropdown">
+          <a href="disaster.html#flood"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+          <a href="disaster.html#wildfire"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+          <a href="disaster.html#hurricane"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+          <a href="disaster.html#shelter"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="login.html"><i class="fa-solid fa-user-shield"></i> Grant Portal</a>
+      </div>
+      <div class="nav-item">
+        <a href="applicationstatus.html"><i class="fa-solid fa-file-circle-check"></i> Application Status</a>
+      </div>
+      <div class="nav-item">
+        <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+      </div>
+      <div class="nav-item">
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </div>
+      <a href="apply.html" class="apply-btn"><i class="fa-solid fa-circle-exclamation"></i> Apply Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- SLIDE 1 -->
+
+  <div class="slide slide1 active">
+
+    <div class="hero-content">
+
+      <h1>
+        US&#x2013;European Bilateral Housing Grant Authority
+      </h1>
+
+      <p>
+        Operating under US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+) &#x2014; delivering structured housing assistance to disaster-affected families across both continents.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="apply.html" class="btn-primary">Apply For Assistance</a>
+        <a href="apply.html#eligibility" class="btn-secondary">Check Eligibility</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 2 -->
+
+  <div class="slide slide2">
+
+    <div class="hero-content">
+
+      <h1>
+        Rebuilding Communities Across the US &amp; Europe
+      </h1>
+
+      <p>
+        Delivering recovery-focused housing initiatives for families, seniors, veterans, and disaster survivors — aligned with both FEMA Transitional Sheltering Assistance and EU Cohesion Fund standards.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="disaster.html" class="btn-primary">Disaster Recovery</a>
+        <a href="about.html" class="btn-secondary">Learn More</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SLIDE 3 -->
+
+  <div class="slide slide3">
+
+    <div class="hero-content">
+
+      <h1>
+        GDPR Compliant. HUD Approved. Horizon Europe Partner.
+      </h1>
+
+      <p>
+        Supporting long-term housing restoration through transparent bilateral disaster assistance programs — certified under ISO 27001, SOC 2 Type II, and EU GDPR compliance frameworks.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="applicationstatus.html" class="btn-primary">Track Application</a>
+        <a href="resources.html" class="btn-secondary">Housing Resources</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INDICATORS -->
+
+  <div class="indicators">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</section>
+
+<script>
+
+/* ELEMENTS */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+/* TOGGLE MENU */
+
+hamburger.addEventListener("click", () => {
+
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+  overlay.classList.toggle("active");
+
+});
+
+/* CLOSE MENU */
+
+function closeMenu(){
+
+  hamburger.classList.remove("active");
+  navLinks.classList.remove("active");
+  overlay.classList.remove("active");
+
+}
+
+/* CLOSE ON OVERLAY CLICK */
+
+overlay.addEventListener("click", closeMenu);
+
+/* MOBILE DROPDOWN */
+
+document.querySelectorAll(".nav-item").forEach(item => {
+
+  item.addEventListener("click", (e) => {
+
+    if(window.innerWidth <= 992){
+
+      const dropdown = item.querySelector(".dropdown");
+
+      if(dropdown && dropdown.contains(e.target)) return;
+
+      item.classList.toggle("open");
+
+    }
+
+  });
+
+});
+
+/* CLOSE ON RESIZE */
+
+window.addEventListener("resize", () => {
+
+  if(window.innerWidth > 992){
+
+    closeMenu();
+
+  }
+
+});
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+function showSlide(index){
+
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+
+}
+
+function nextSlide(){
+
+  currentSlide++;
+
+  if(currentSlide >= slides.length){
+
+    currentSlide = 0;
+
+  }
+
+  showSlide(currentSlide);
+
+}
+
+/* AUTO SLIDE */
+
+setInterval(nextSlide, 3000);
+
+/* DOT NAVIGATION */
+
+dots.forEach((dot,index) => {
+
+  dot.addEventListener("click", () => {
+
+    currentSlide = index;
+    showSlide(currentSlide);
+
+  });
+
+});
+
+</script>
+<div> </div>
+<!-- QUICK ACTION CARDS -->
+
+<section class="quick-actions">
+
+  <div class="quick-actions-container">
+
+    <!-- CARD 1 -->
+    <a href="apply.html" class="action-card">
+      <div class="action-icon">
+        <i class="fa-solid fa-file-signature"></i>
+      </div>
+      <h3>Apply for Assistance</h3>
+      <p>Start your housing grant application through the official SOHIF portal.</p>
+      <span>Begin Application <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <!-- CARD 2 -->
+    <a href="apply.html#eligibility" class="action-card">
+      <div class="action-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Check Eligibility</h3>
+      <p>Review qualification requirements for emergency housing support.</p>
+      <span>Check Now <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <!-- CARD 3 -->
+    <a href="applicationstatus.html" class="action-card">
+      <div class="action-icon">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+      <h3>Track Application</h3>
+      <p>Monitor your application status in real-time updates.</p>
+      <span>Track Status <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <!-- CARD 4 -->
+    <a href="resources.html" class="action-card">
+      <div class="action-icon">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+      <h3>Housing Resources</h3>
+      <p>Access guides, support tools, and recovery information.</p>
+      <span>View Resources <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- WHO WE HELP -->
+<section class="section">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Who We Help</h2>
+    <p>Humanitarian housing support for vulnerable individuals and families.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-aos="fade-up"><i class="fa-solid fa-person-cane"></i><h3>Seniors</h3><p>Emergency housing assistance for elderly individuals.</p></div>
+    <div class="card" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-shield-halved"></i><h3>Veterans</h3><p>Support programs for military service members.</p></div>
+    <div class="card" data-aos="fade-up" data-aos-delay="200"><i class="fa-solid fa-hand-holding-dollar"></i><h3>Low-Income Families</h3><p>Financial housing recovery assistance.</p></div>
+    <div class="card" data-aos="fade-up" data-aos-delay="300"><i class="fa-solid fa-house-crack"></i><h3>Disaster Survivors</h3><p>Emergency relief for disaster-affected families.</p></div>
+    <div class="card" data-aos="fade-up" data-aos-delay="400"><i class="fa-solid fa-wheelchair"></i><h3>Disabled Individuals</h3><p>Accessible housing and rehabilitation support.</p></div>
+  </div>
+</section>
+
+<!-- GRANT PROGRAMS -->
+<section class="section dark">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Grant Programs</h2>
+    <p>Structured housing recovery funding programs.</p>
+  </div>
+
+  <div class="grid">
+    <div class="program" data-aos="zoom-in">
+      <h3>Emergency Stabilization</h3>
+      <span>$50,000 - $200,000</span>
+      <p>Immediate emergency housing support.</p>
+      <div class="tags"><span>Urgent</span><span>Short-Term</span></div>
+      <a href="programs.html" style="margin-top:15px;padding:10px 15px;display:inline-block;background:#d4a64f;color:white;border-radius:8px;text-decoration:none;font-size:14px;">Learn More</a>
+    </div>
+
+    <div class="program" data-aos="zoom-in" data-aos-delay="100">
+      <h3>Recovery Housing Support</h3>
+      <span>$200,000 - $800,000</span>
+      <p>Temporary housing relocation aid.</p>
+      <div class="tags"><span>Support</span><span>Verified</span></div>
+      <a href="programs.html" style="margin-top:15px;padding:10px 15px;display:inline-block;background:#d4a64f;color:white;border-radius:8px;text-decoration:none;font-size:14px;">Learn More</a>
+    </div>
+
+    <div class="program" data-aos="zoom-in" data-aos-delay="200">
+      <h3>Major Rehabilitation</h3>
+      <span>$800,000 - $4,000,000</span>
+      <p>Home repair and reconstruction support.</p>
+      <div class="tags"><span>Repair</span><span>Approved</span></div>
+      <a href="programs.html" style="margin-top:15px;padding:10px 15px;display:inline-block;background:#d4a64f;color:white;border-radius:8px;text-decoration:none;font-size:14px;">Learn More</a>
+    </div>
+
+    <div class="program" data-aos="zoom-in" data-aos-delay="300">
+      <h3>Full Restoration</h3>
+      <span>$4,000,000 - $20,000,000</span>
+      <p>Complete housing rebuilding assistance.</p>
+      <div class="tags"><span>Full Aid</span><span>Priority</span></div>
+      <a href="programs.html" style="margin-top:15px;padding:10px 15px;display:inline-block;background:#d4a64f;color:white;border-radius:8px;text-decoration:none;font-size:14px;">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-header" data-aos="fade-up">
+    <h2>How It Works</h2>
+    <p>Simple 5-step approval process.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="step" data-aos="fade-right"><div class="circle">1</div> Submit Application</div>
+    <div class="step" data-aos="fade-right"><div class="circle">2</div> Verification Review</div>
+    <div class="step" data-aos="fade-right"><div class="circle">3</div> Damage Assessment</div>
+    <div class="step" data-aos="fade-right"><div class="circle">4</div> Approval Decision</div>
+    <div class="step" data-aos="fade-right"><div class="circle">5</div> Assistance Distribution</div>
+  </div>
+</section>
+
+<div class="sohif-ns-root">
+
+<!-- =====================================================
+     SECTION 1: HOUSING ASSISTANCE SERVICES
+     ===================================================== -->
+
+<section class="sohif-ns-services" id="sohif-services">
+  <div class="sohif-ns-services-inner">
+
+    <div class="sohif-ns-services-header">
+      <div class="sohif-ns-reveal">
+        <span class="sohif-ns-label">What We Provide</span>
+        <h2 class="sohif-ns-heading">Housing <em>Assistance</em><br/>Services</h2>
+      </div>
+      <p class="sohif-ns-body sohif-ns-reveal sohif-ns-d1">
+        Our structured service framework delivers rapid housing recovery and long-term stability — tailored to the specific needs of each individual and family we serve.
+      </p>
+    </div>
+
+    <div class="sohif-ns-grid">
+
+      <!-- Card 1 -->
+      <div class="sohif-ns-card sohif-ns-reveal sohif-ns-d1">
+        <div class="sohif-ns-card-icon-wrap">
+          <i class="sohif-ns-card-icon fa-solid fa-house"></i>
+        </div>
+        <span class="sohif-ns-card-tag">Emergency</span>
+        <div class="sohif-ns-card-title">Temporary Housing</div>
+        <div class="sohif-ns-card-desc">
+          Safe, vetted transitional accommodations for displaced individuals and families — secured within 48 hours of intake approval.
+        </div>
+        <div class="sohif-ns-card-arrow">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="sohif-ns-card sohif-ns-reveal sohif-ns-d2">
+        <div class="sohif-ns-card-icon-wrap">
+          <i class="sohif-ns-card-icon fa-solid fa-hand-holding-dollar"></i>
+        </div>
+        <span class="sohif-ns-card-tag">Financial</span>
+        <div class="sohif-ns-card-title">Rental Assistance</div>
+        <div class="sohif-ns-card-desc">
+          Direct financial grants covering rent arrears, deposits, and ongoing costs to preserve housing continuity and prevent eviction.
+        </div>
+        <div class="sohif-ns-card-arrow">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Card 3 — Accent Tall -->
+      <div class="sohif-ns-card sohif-ns-card--accent sohif-ns-reveal sohif-ns-d3">
+        <div class="sohif-ns-card-icon-wrap">
+          <i class="sohif-ns-card-icon fa-solid fa-house-medical-circle-check"></i>
+        </div>
+        <span class="sohif-ns-card-tag" style="background:rgba(201,151,42,0.15);color:#e6b84a;">Lifeline</span>
+        <div class="sohif-ns-card-title">Emergency Shelter Support</div>
+        <div class="sohif-ns-card-desc">
+          Around-the-clock crisis shelter placement with food, safety, and case coordination for the most vulnerable applicants.
+        </div>
+        <div class="sohif-ns-card-arrow" style="color:var(--sn-gold-light)">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="sohif-ns-card sohif-ns-reveal sohif-ns-d2">
+        <div class="sohif-ns-card-icon-wrap">
+          <i class="sohif-ns-card-icon fa-solid fa-hammer"></i>
+        </div>
+        <span class="sohif-ns-card-tag">Reconstruction</span>
+        <div class="sohif-ns-card-title">Structural Repairs</div>
+        <div class="sohif-ns-card-desc">
+          Certified reconstruction of disaster-damaged or uninhabitable housing to safe, liveable standards.
+        </div>
+        <div class="sohif-ns-card-arrow">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Card 5 — Wide -->
+      <div class="sohif-ns-card sohif-ns-card--wide sohif-ns-reveal sohif-ns-d3">
+        <div>
+          <div class="sohif-ns-card-icon-wrap" style="background:rgba(201,151,42,0.15);">
+            <i class="sohif-ns-card-icon fa-solid fa-bolt" style="color:var(--sn-gold-light)"></i>
+          </div>
+        </div>
+        <div class="sohif-ns-card-body">
+          <span class="sohif-ns-card-tag">Infrastructure</span>
+          <div class="sohif-ns-card-title">Utility Restoration</div>
+          <div class="sohif-ns-card-desc">
+            Restoration of essential services including electricity, clean water, heating, and sanitation systems — prioritised for families with children, elderly, and medically vulnerable members.
+          </div>
+          <div class="sohif-ns-card-arrow" style="color:var(--sn-gold-light)">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </div>
+          <!-- Card 6 -->
+      <div class="sohif-ns-card sohif-ns-reveal sohif-ns-d4">
+        <div class="sohif-ns-card-icon-wrap">
+          <i class="sohif-ns-card-icon fa-solid fa-wheelchair"></i>
+        </div>
+        <span class="sohif-ns-card-tag">Inclusion</span>
+        <div class="sohif-ns-card-title">Accessibility Modifications</div>
+        <div class="sohif-ns-card-desc">
+          Funded structural adaptations — ramps, grab rails, widened doorways — for disabled and elderly recipients.
+        </div>
+        <div class="sohif-ns-card-arrow">Learn more <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     SECTION 2: RECOVERY STORIES / TESTIMONIALS
+     ===================================================== -->
+
+<section class="sohif-ns-testimonials" id="sohif-stories">
+
+  <div class="sohif-ns-testimonials-header">
+    <div class="sohif-ns-reveal">
+      <span class="sohif-ns-label">Recovery Stories</span>
+      <h2 class="sohif-ns-heading sohif-ns-heading--white">Real voices.<br/><em>Real change.</em></h2>
+    </div>
+    <p class="sohif-ns-body sohif-ns-reveal sohif-ns-d1" style="color:rgba(255,255,255,0.6);max-width:380px;text-align:right">
+      Every story is a testament to what structured humanitarian assistance can do when it reaches the right hands at the right time.
+    </p>
+  </div>
+
+  <div class="sohif-ns-tcarousel-track-wrap">
+    <div class="sohif-ns-tcarousel-track" id="sohif-track">
+
+      <!-- Testimonials 1–20 -->
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I had been sleeping in my car for six weeks after the fire. SOHIF placed me in safe housing within three days and covered the first three months of rent. I finally have an address again. I can apply for jobs. I can breathe.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#c9972a,#e6b84a)">DW</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Darnell W.</div>
+            <div class="sohif-ns-tcard-support">Rental Assistance Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">The flood destroyed our home's foundation and our electricity was completely cut off. Within two weeks, SOHIF had a contractor team at our door and the lights back on. My children didn't miss a single day of school because of their speed.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#1a4a6e,#2a6fa8)">AM</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Adaeze M.</div>
+            <div class="sohif-ns-tcard-support">Structural Repair & Utility Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I am 74 years old and my legs don't work as they used to. SOHIF installed a ramp at my front door and grab rails in my bathroom at no cost to me. I was beginning to think I would have to leave my home of 30 years. Now I do not have to.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#3d6b4f,#5a9e74)">RO</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Rosa O.</div>
+            <div class="sohif-ns-tcard-support">Accessibility Modification Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">My landlord evicted me after I lost my job. I had nowhere to go with my two daughters. SOHIF placed us in emergency shelter the same night I called and helped me find permanent housing within the month. I genuinely do not know what would have happened without them.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#8b3a3a,#c05757)">FC</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Fatou C.</div>
+            <div class="sohif-ns-tcard-support">Emergency Shelter Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">After the tornado, our roof was completely caved in. The insurance company kept delaying. SOHIF stepped in and had repairs completed before winter. I will spend the rest of my life grateful for what they did for my family in that season of despair.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#5b4285,#8a6dbf)">KB</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Kevin B.</div>
+            <div class="sohif-ns-tcard-support">Structural Repair Recipient</div>
+          </div>
+        </div>
+      </div>
+          <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I was a domestic violence survivor with nothing but a bag and my children. SOHIF gave me a safe place to stay, paid three months of rent upfront in a new apartment, and assigned me a caseworker who checked on us weekly. They treated me with total dignity.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#c9972a,#f0c060)">LN</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Lena N.</div>
+            <div class="sohif-ns-tcard-support">Temporary Housing Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">The pipe burst in January and flooded the whole downstairs. We had no heat, no water, and a newborn baby. I applied to SOHIF at 11pm and had a caseworker calling me by 8am. The repairs were done in ten days. My baby never went cold.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#2a5f8a,#4a8fbf)">TR</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Taiwo R.</div>
+            <div class="sohif-ns-tcard-support">Utility & Structural Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I became homeless at 61. I was embarrassed to ask for help but a social worker referred me. SOHIF found me a small apartment, covered the deposit, and even helped me set up my utilities. I have my independence back. That means everything at my age.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#3d5a3d,#6a9e6a)">GJ</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Gerald J.</div>
+            <div class="sohif-ns-tcard-support">Rental Assistance Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">We lost our home to fire three days before Christmas. SOHIF had my family in a furnished apartment before Christmas morning. My children woke up in a warm room on Christmas Day. I still cannot speak about it without crying — in gratitude.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#8a3d6a,#c06098)">SP</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Sandra P.</div>
+            <div class="sohif-ns-tcard-support">Emergency Shelter Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">My wheelchair couldn't fit through the bathroom door in my rented home. I had been managing with help from my daughter for two years. SOHIF coordinated with my landlord and paid for full accessibility upgrades. I can now use my own bathroom alone. That privacy is everything.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#5a4a20,#a08040)">MA</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Michael A.</div>
+            <div class="sohif-ns-tcard-support">Accessibility Modification Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I'm a veteran and I was ashamed of where I'd ended up. SOHIF's team never once made me feel like a burden. They helped me transition from temporary shelter to a stable apartment in six weeks. I feel like a human being again. That is not a small thing.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#1e3a5f,#3a6fa8)">JT</div>
+          <div>
+            <div class="sohif-ns-tcard-name">James T.</div>
+            <div class="sohif-ns-tcard-support">Temporary Housing Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">My mother has Alzheimer's and our house needed major repairs for her safety — broken flooring, no hot water, faulty wiring. SOHIF covered everything and sent qualified contractors. The care and attention they showed for an elderly woman they had never met brought me to tears.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#4a3060,#8a60a8)">NK</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Ngozi K.</div>
+            <div class="sohif-ns-tcard-support">Structural & Utility Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I was a single father with three boys and three months behind on rent. I thought we were going to lose everything. SOHIF cleared all of my arrears and helped me set up a repayment budget. We didn't lose our home. My boys didn't have to change schools. We stayed together.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#5a3020,#a06040)">EO</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Emmanuel O.</div>
+            <div class="sohif-ns-tcard-support">Rental Assistance Recipient</div>
+          </div>
+        </div>
+      </div>
+         <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">Hurricane season wiped out my small home. SOHIF came in with a full reconstruction plan, covered 100% of the cost, and had us back in our rebuilt home in eleven weeks. The quality of the work was better than the original. I didn't expect that. I expected bureaucracy. I got humanity.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#2a5f3a,#4a9f6a)">CR</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Carmelita R.</div>
+            <div class="sohif-ns-tcard-support">Structural Repair Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I have cerebral palsy and was on a waiting list for accessible housing for four years. SOHIF funded the modifications on my existing apartment so I didn't have to wait any longer. I can now cook my own meals and leave my apartment independently. Freedom is not a small word.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#3a3a8a,#6060c0)">PD</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Patricia D.</div>
+            <div class="sohif-ns-tcard-support">Accessibility Modification Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">My apartment was condemned after a mould investigation. I had nowhere to go with my teenage son. SOHIF placed us in temporary accommodation the same day, and two months later helped us sign a lease on a clean, safe unit. They followed up for months after. That aftercare matters more than people realise.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#6a2020,#b04040)">YF</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Yewande F.</div>
+            <div class="sohif-ns-tcard-support">Temporary Housing Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I applied at my lowest point — ashamed, broken, sleeping on a friend's sofa after losing my business. SOHIF gave me a furnished temporary unit and paid six months of my new rent. That six months was enough time to rebuild. I have a job now. I have a home now. I owe SOHIF more than I can say.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#2a4a6a,#4a7aaa)">BL</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Bernard L.</div>
+            <div class="sohif-ns-tcard-support">Rental Assistance Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">We went three weeks without hot water after our boiler was condemned. With two young children, that was unbearable. SOHIF replaced the entire system within ten days and covered all the costs. The man who came to install it shook my hand and said "every family deserves heat." I remembered that for a long time.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#4a6a2a,#8aaa5a)">HM</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Hannah M.</div>
+            <div class="sohif-ns-tcard-support">Utility Restoration Recipient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">I refugee status and I was placed in housing that was damp and structurally unsafe. SOHIF intervened with my housing provider, funded the urgent repairs, and appointed an advocate on my behalf. For the first time since arriving in this country, I felt that someone was actually fighting for me.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#3a2060,#7050b0)">AI</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Amira I.</div>
+            <div class="sohif-ns-tcard-support">Structural Repair Recipient</div>
+          </div>
+        </div>
+      </div>
+       <div class="sohif-ns-tcard">
+        <span class="sohif-ns-tcard-quote-mark">&ldquo;</span>
+        <div class="sohif-ns-tcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="sohif-ns-tcard-text">After my stroke I could no longer navigate stairs and my home had two flights. SOHIF arranged a ground-floor unit transfer, funded the move, and had the new place modified with the rails I needed before I even arrived. It was the most thoughtful, coordinated thing anyone had ever done for me. My recovery started the day I walked in.</p>
+        <div class="sohif-ns-tcard-divider"></div>
+        <div class="sohif-ns-tcard-profile">
+          <div class="sohif-ns-tcard-avatar" style="background:linear-gradient(135deg,#5a3a1a,#b07030)">OB</div>
+          <div>
+            <div class="sohif-ns-tcard-name">Oscar B.</div>
+            <div class="sohif-ns-tcard-support">Accessibility & Housing Recipient</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sohif-ns-tcarousel-controls">
+    <button class="sohif-ns-tcarousel-btn" id="sohif-prev" aria-label="Previous">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button class="sohif-ns-tcarousel-btn" id="sohif-next" aria-label="Next">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <div class="sohif-ns-tcarousel-dots" id="sohif-dots"></div>
+    <div class="sohif-ns-tcarousel-count">
+      <strong id="sohif-current">1</strong> of <strong>20</strong>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECTION 3: TRUST & TRANSPARENCY
+     ===================================================== -->
+
+<section class="sohif-ns-trust" id="sohif-trust">
+  <div class="sohif-ns-trust-inner">
+
+    <div class="sohif-ns-trust-header sohif-ns-reveal">
+      <span class="sohif-ns-label">Our Commitment</span>
+      <h2 class="sohif-ns-heading">Trust &amp; <em>Transparency</em></h2>
+      <p class="sohif-ns-body" style="margin:16px auto 0;max-width:580px;text-align:center">
+        Every application is handled with bank-grade security, multi-layer fraud protection, and independently verified review procedures. Our processes are open to scrutiny — because accountability is not optional.
+      </p>
+    </div>
+
+    <!-- Live Verification Banner -->
+    <div class="sohif-ns-verify-banner sohif-ns-reveal">
+      <div class="sohif-ns-verify-dot"></div>
+      <span class="sohif-ns-verify-text">All systems operational — Secure processing active</span>
+      <span class="sohif-ns-verify-badge">Verified</span>
+    </div>
+
+    <!-- Trust Pillars -->
+    <div class="sohif-ns-trust-pillars">
+
+      <div class="sohif-ns-pillar sohif-ns-reveal sohif-ns-d1">
+        <div class="sohif-ns-pillar-shield">
+          <div class="sohif-ns-pillar-shield-bg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="sohif-ns-pillar-badge"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="sohif-ns-pillar-title">Secure Application Processing</div>
+        <p class="sohif-ns-pillar-desc">256-bit encrypted end-to-end processing. All personal data is handled under certified data protection frameworks with zero third-party sharing.</p>
+      </div>
+      
+   <div class="sohif-ns-pillar sohif-ns-reveal sohif-ns-d2">
+        <div class="sohif-ns-pillar-shield">
+          <div class="sohif-ns-pillar-shield-bg">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="sohif-ns-pillar-badge"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="sohif-ns-pillar-title">Anti-Fraud Protection</div>
+        <p class="sohif-ns-pillar-desc">Multi-layer biometric identity verification and document authentication on every submission — protecting both applicants and programme integrity.</p>
+      </div>
+
+      <div class="sohif-ns-pillar sohif-ns-reveal sohif-ns-d3">
+        <div class="sohif-ns-pillar-shield">
+          <div class="sohif-ns-pillar-shield-bg">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <div class="sohif-ns-pillar-badge"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="sohif-ns-pillar-title">Independent Review Procedures</div>
+        <p class="sohif-ns-pillar-desc">All assessments are conducted by accredited third-party reviewers with no financial relationship to the programme — ensuring complete impartiality.</p>
+      </div>
+
+      <div class="sohif-ns-pillar sohif-ns-reveal sohif-ns-d4">
+        <div class="sohif-ns-pillar-shield">
+          <div class="sohif-ns-pillar-shield-bg">
+            <i class="fa-solid fa-badge-check" style="font-family:'Font Awesome 6 Free'"></i>
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="sohif-ns-pillar-badge"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="sohif-ns-pillar-title">Verified Assistance Programs</div>
+        <p class="sohif-ns-pillar-desc">Every assistance programme is independently audited quarterly. Recipients receive verification codes confirming the authenticity of their benefit package.</p>
+      </div>
+
+    </div>
+
+    <!-- Stats Row -->
+    <div class="sohif-ns-trust-stats sohif-ns-reveal">
+      <div class="sohif-ns-tstat">
+        <div class="sohif-ns-tstat-num">256-bit</div>
+        <div class="sohif-ns-tstat-label">Encryption Standard</div>
+      </div>
+      <div class="sohif-ns-tstat">
+        <div class="sohif-ns-tstat-num">0%</div>
+        <div class="sohif-ns-tstat-label">Data Sold to Third Parties</div>
+      </div>
+      <div class="sohif-ns-tstat">
+        <div class="sohif-ns-tstat-num">100%</div>
+        <div class="sohif-ns-tstat-label">Independently Reviewed</div>
+      </div>
+      <div class="sohif-ns-tstat">
+        <div class="sohif-ns-tstat-num">4× /yr</div>
+        <div class="sohif-ns-tstat-label">External Audit Frequency</div>
+      </div>
+    </div>
+
+    <!-- Certification Badges -->
+    <div class="sohif-ns-certs sohif-ns-reveal">
+      <span class="sohif-ns-certs-label">Certifications &amp; Standards</span>
+      <div class="sohif-ns-cert-badges">
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>ISO 27001 Certified</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-lock"></i>
+          <span>GDPR Compliant</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-file-shield"></i>
+          <span>SOC 2 Type II</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-star"></i>
+          <span>Charity Navigator Verified</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-handshake"></i>
+          <span>HUD Approved Partner</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-star-of-david"></i>
+          <span>EU GDPR Compliant</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-building"></i>
+          <span>EBA Regulated</span>
+        </div>
+        <div class="sohif-ns-cert-badge">
+          <i class="fa-solid fa-earth-europe"></i>
+          <span>Horizon Europe Partner</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- end .sohif-ns-root -->
+
+<!-- IMPACT STATISTICS -->
+<section class="stats" id="statsSection">
+  <div class="stats-grid">
+    <div class="stat"><h3 class="count" data-count="48000000">0</h3><p>Relief Distributed</p></div>
+    <div class="stat"><h3 class="count" data-count="14000">0</h3><p>Families Assisted</p></div>
+    <div class="stat"><h3 class="count" data-count="38">0</h3><p>US States &amp; EU Regions</p></div>
+    <div class="stat"><h3 class="count" data-count="96">0</h3><p>% Verified Processing</p></div>
+  </div>
+</section>
+<!-- ========================= -->
+<!-- ELITE FEMA-STYLE FOOTER -->
+<!-- ========================= -->
+
+
+
+<footer class="elite-footer">
+  <div class="footer-top">
+    <div class="footer-top-content">
+      <h2>Need Emergency Housing Assistance?</h2>
+      <p>Apply for structured disaster housing support, recovery grants, and humanitarian assistance programs — serving both US and European applicants under bilateral grant authority.</p>
+      <div class="footer-top-buttons">
+        <a href="apply.html" class="footer-btn primary-btn"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="index.html" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="sohif.jpg" alt="SOHIF Logo">
+        <div>
+          <h3 style="color:white;font-size:1.1rem;margin-bottom:3px;">SOHIF</h3>
+          <span>US&#x2013;European Bilateral Grant Authority</span>
+        </div>
+      </div>
+      <p>Silver Oak Housing Initiative Fund operates as a US&#x2013;European bilateral housing grant authority under both US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+). Supporting disaster-affected families through structured housing assistance and long-term recovery programs.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#stabilization">Emergency Stabilization</a></li>
+        <li><a href="programs.html#recovery">Housing Recovery Support</a></li>
+        <li><a href="programs.html#rehabilitation">Structural Rehabilitation</a></li>
+        <li><a href="programs.html#restoration">Full Restoration Grants</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="disaster.html">Disaster Recovery</a></li>
+        <li><a href="resources.html#counseling">Housing Counseling</a></li>
+        <li><a href="disaster.html#shelter">Emergency Shelters</a></li>
+        <li><a href="resources.html#community">Community Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="non-discrimination.html">Non-Discrimination</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Silver Oak Housing Initiative Fund (SOHIF) &middot; US&#x2013;European Bilateral Grant Authority. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+  </div>
+</footer>
+<script>
+    
+    AOS.init({ duration: 1000, once: true });
+
+const statsSection = document.getElementById("statsSection");
+const counters = document.querySelectorAll(".count");
+
+let started = false;
+
+function animateValue(el, target, duration){
+  let start = 0;
+  let startTime = null;
+
+  function step(timestamp){
+    if(!startTime) startTime = timestamp;
+
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    const value = Math.floor(progress * target);
+
+    el.innerText = value.toLocaleString();
+
+    if(progress < 1){
+      requestAnimationFrame(step);
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
+/* LIVE SIMULATION */
+function liveIncrement(counter){
+  setInterval(() => {
+    let current = parseInt(counter.innerText.replace(/,/g, ""));
+    let increase = Math.floor(Math.random() * 20);
+    counter.innerText = (current + increase).toLocaleString();
+  }, 4000);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting && !started){
+      started = true;
+
+      counters.forEach(counter => {
+        const target = +counter.getAttribute("data-count");
+
+        animateValue(counter, target, 100000);
+        liveIncrement(counter);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+observer.observe(statsSection);
+</script>
+<script>
+// ── Scroll Reveal ──
+(function(){
+  const els = document.querySelectorAll('.sohif-ns-reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('sohif-ns-visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  els.forEach(el => obs.observe(el));
+})();
+
+// ── Testimonial Carousel ──
+(function(){
+  const track   = document.getElementById('sohif-track');
+  const prevBtn = document.getElementById('sohif-prev');
+  const nextBtn = document.getElementById('sohif-next');
+  const dotsWrap= document.getElementById('sohif-dots');
+  const counter = document.getElementById('sohif-current');
+
+  const cards   = track.querySelectorAll('.sohif-ns-tcard');
+  const total   = cards.length;
+  let current   = 0;
+  let cardW     = 0;
+  let gap       = 24;
+  let auto;
+
+  function getCardW(){
+    if(cards[0]) cardW = cards[0].offsetWidth + gap;
+  }
+
+  // Build dots
+  cards.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'sohif-ns-dot' + (i === 0 ? ' sohif-ns-dot--active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+
+  function updateDots(){
+    dotsWrap.querySelectorAll('.sohif-ns-dot').forEach((d, i) => {
+      d.classList.toggle('sohif-ns-dot--active', i === current);
+    });
+    counter.textContent = current + 1;
+  }
+
+  function goTo(idx){
+    current = (idx + total) % total;
+    getCardW();
+    track.style.transform = 'translateX(-' + (current * cardW) + 'px)';
+    updateDots();
+  }
+
+  prevBtn.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  nextBtn.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+
+  function startAuto(){
+    auto = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  function resetAuto(){
+    clearInterval(auto);
+    startAuto();
+  }
+
+  // Touch/swipe
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 40){ goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+  }, {passive:true});
+
+  window.addEventListener('resize', () => {
+    getCardW();
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(-' + (current * cardW) + 'px)';
+    setTimeout(() => track.style.transition = '', 50);
+  });
+
+  getCardW();
+  startAuto();
+})();
+</script>
+
+</body>
+</html>

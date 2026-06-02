@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>SOHIF | Application Status | US-European Bilateral Housing Authority</title>
+<style>
+:root{
+  --primary:#0b2e4f;--gold:#d4a64f;--gold-light:#f0c97a;--white:#ffffff;
+  --text:#1f2937;--bg1:#030d1a;--bg2:#071c31;
+  --font-display:'Cinzel',Georgia,serif;--font-body:'Inter',Arial,sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ overflow-x:hidden; scroll-behavior:smooth; }
+body{ font-family:var(--font-body); background:#fff; }
+
+/* ===== NAVBAR — original untouched ===== */
+.navbar{ position:fixed;top:0;left:0;width:100%;z-index:1200;background:rgba(11,46,79,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.08); }
+.nav-container{ max-width:1400px;margin:auto;padding:25px 24px;display:flex;align-items:center;justify-content:space-between; }
+.logo{ color:white;font-size:1.5rem;font-weight:700;letter-spacing:1px; }
+.nav-links{ display:flex;align-items:center;gap:28px; }
+.nav-item{ position:relative; }
+.nav-item > a{ color:white;text-decoration:none;font-size:20px;font-weight:500;transition:0.3s; }
+.nav-item > a:hover{ color:var(--gold); }
+.dropdown{ position:absolute;top:38px;left:0;background:white;min-width:240px;border-radius:8px;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(10px);transition:0.3s ease;box-shadow:0 15px 40px rgba(0,0,0,0.15); }
+.nav-item:hover .dropdown{ opacity:1;visibility:visible;transform:translateY(0); }
+.dropdown a{ display:block;padding:14px 18px;color:var(--text);text-decoration:none;font-size:14px;transition:0.2s; }
+.dropdown a:hover{ background:#f3f4f6;color:var(--primary); }
+.apply-btn{ background:var(--gold);color:white;padding:12px 18px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;transition:0.3s; }
+.apply-btn:hover{ transform:translateY(-2px); }
+.hamburger{ display:none;width:30px;height:22px;position:relative;cursor:pointer;z-index:1300; }
+.hamburger span{ position:absolute;width:100%;height:3px;background:white;border-radius:20px;transition:0.35s ease; }
+.hamburger span:nth-child(1){ top:0; }
+.hamburger span:nth-child(2){ top:9px; }
+.hamburger span:nth-child(3){ top:18px; }
+.hamburger.active span:nth-child(1){ transform:rotate(45deg);top:9px; }
+.hamburger.active span:nth-child(2){ opacity:0; }
+.hamburger.active span:nth-child(3){ transform:rotate(-45deg);top:9px; }
+.overlay{ position:fixed;inset:0;background:rgba(0,0,0,0.5);opacity:0;visibility:hidden;transition:0.35s ease;z-index:1000; }
+.overlay.active{ opacity:1;visibility:visible; }
+.nav-item > a i,.dropdown a i,.apply-btn i{ margin-right:10px;color:var(--gold);font-size:24px; }
+.apply-btn i{ margin-right:10px;color:white;font-size:24px; }
+.dropdown a{ display:flex;align-items:center;gap:8px; }
+.nav-item > a{ display:flex;align-items:center;gap:8px; }
+.logo{ display:flex;align-items:center;gap:10px;color:white;font-size:1.5rem;font-weight:700;letter-spacing:1px; }
+.logo img{ width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,0.25); }
+@media(max-width:992px){
+  .hamburger{ display:block; }
+  .nav-links{ position:fixed;top:0;right:-100%;width:320px;height:100vh;background:var(--primary);flex-direction:column;align-items:flex-start;padding:110px 30px 80px;gap:25px;transition:0.4s ease;z-index:1100;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(212,166,79,0.6) transparent; }
+  .nav-links::-webkit-scrollbar{ width:6px; }
+  .nav-links::-webkit-scrollbar-thumb{ background:rgba(212,166,79,0.6);border-radius:10px; }
+  .nav-links.active{ right:0; }
+  .dropdown{ position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:transparent;display:none;margin-top:10px; }
+  .dropdown a{ color:white;padding:10px 0; }
+  .nav-item.open .dropdown{ display:block; }
+}
+
+/* ===== FOOTER — original untouched ===== */
+.elite-footer{margin-top:120px; background:#071c31;color:white;position:relative;overflow:hidden; }
+.footer-top{ background:linear-gradient(135deg,rgba(212,166,79,0.12),rgba(255,255,255,0.03));border-bottom:1px solid rgba(255,255,255,0.08); }
+.footer-top-content{ max-width:1400px;margin:auto;padding:70px 24px;text-align:center; }
+.footer-top-content h2{ font-size:2.7rem;margin-bottom:18px;line-height:1.2; }
+.footer-top-content p{ max-width:800px;margin:auto;line-height:1.8;color:rgba(255,255,255,0.8);font-size:1rem; }
+.footer-top-buttons{ display:flex;justify-content:center;align-items:center;gap:18px;margin-top:35px;flex-wrap:wrap; }
+.footer-btn{ padding:15px 28px;border-radius:8px;text-decoration:none;font-weight:600;transition:0.3s ease;display:flex;align-items:center;justify-content:center;gap:10px; }
+.primary-btn{ background:var(--gold);color:white; }
+.secondary-btn{ background:white;color:var(--primary); }
+.footer-btn:hover{ transform:translateY(-3px); }
+.footer-main{ max-width:1400px;margin:auto;padding:80px 40px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px;align-items:flex-start; }
+.footer-column{ width:100%;text-align:left; }
+.footer-brand{ padding-right:20px; }
+.footer-logo{ display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-bottom:22px; }
+.footer-logo img{ width:85px;height:85px;border-radius:50%;object-fit:cover;border:3px solid var(--gold); }
+.footer-brand p{ line-height:1.9;color:rgba(255,255,255,0.72);font-size:15px; }
+.footer-column h4{ margin-bottom:22px;font-size:1.08rem;position:relative; }
+.footer-column h4::after{ content:"";position:absolute;left:0;bottom:-8px;width:45px;height:2px;background:var(--gold); }
+.footer-column ul{ list-style:none; }
+.footer-column ul li{ margin-bottom:15px; }
+.footer-column ul li a{ text-decoration:none;color:rgba(255,255,255,0.75);transition:0.3s;font-size:15px; }
+.footer-column ul li a:hover{ color:var(--gold);padding-left:5px; }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,0.08);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;max-width:1400px;margin:auto; }
+.footer-bottom p{ color:rgba(255,255,255,0.65);font-size:14px; }
+.footer-bottom-links{ display:flex;gap:18px;flex-wrap:wrap; }
+.footer-bottom-links a{ color:rgba(255,255,255,0.7);text-decoration:none;transition:0.3s;font-size:14px; }
+.footer-bottom-links a:hover{ color:var(--gold); }
+@media(max-width:1100px){ .footer-main{ grid-template-columns:repeat(2,1fr);gap:45px; } }
+@media(max-width:768px){
+  .footer-top-content{ padding:60px 20px; } .footer-top-content h2{ font-size:2rem; }
+  .footer-top-buttons{ flex-direction:column;align-items:center; } .footer-btn{ width:100%;max-width:320px; }
+  .footer-main{ grid-template-columns:1fr;padding:60px 24px;gap:45px;text-align:center; }
+  .footer-column{ text-align:center; } .footer-brand{ padding-right:0; } .footer-logo{ justify-content:center; }
+  .footer-column h4::after{ left:50%;transform:translateX(-50%); }
+  .footer-bottom{ flex-direction:column;text-align:center;padding:24px; } .footer-bottom-links{ justify-content:center; }
+}
+@media(max-width:480px){ .footer-top-content h2{ font-size:1.6rem; } .footer-logo img{ width:70px;height:70px; } .footer-main{ padding:50px 18px; } }
+
+/* ===== PAGE SHELL ===== */
+.as-shell{
+  min-height:100vh;
+  margin-top:92px;
+  background:linear-gradient(160deg,#030d1a 0%,#071c31 55%,#0a2540 100%);
+  position:relative;overflow:hidden;isolation:isolate;
+  /* generous vertical padding so panel never touches edges */
+  padding-bottom:60px;
+}
+
+/* animated grid */
+.as-shell::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(212,166,79,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(212,166,79,0.035) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0.65),transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0.65),transparent 75%);
+  animation:gridDrift 22s linear infinite;
+}
+@keyframes gridDrift{ 0%{background-position:0 0,0 0;} 100%{background-position:60px 60px,60px 60px;} }
+
+/* orbs */
+.orb{ position:fixed;border-radius:50%;pointer-events:none;z-index:0; }
+.orb1{ width:600px;height:600px;top:-150px;left:-150px;background:radial-gradient(circle at 30% 30%,rgba(212,166,79,0.12),transparent 65%);animation:orbFloat 18s ease-in-out infinite;filter:blur(40px); }
+.orb2{ width:500px;height:500px;bottom:-100px;right:-100px;background:radial-gradient(circle at 70% 70%,rgba(11,46,79,0.5),transparent 65%);animation:orbFloat 22s ease-in-out -8s infinite;filter:blur(50px); }
+.orb3{ width:300px;height:300px;top:40%;left:60%;background:radial-gradient(circle,rgba(212,166,79,0.08),transparent 65%);animation:orbFloat 14s ease-in-out -4s infinite;filter:blur(35px); }
+@keyframes orbFloat{ 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-40px) scale(1.06);} 66%{transform:translate(-20px,20px) scale(0.96);} }
+
+/* stars canvas */
+.stars-canvas{ position:fixed;inset:0;z-index:0;pointer-events:none; }
+
+/* scanline */
+.scanline{ position:fixed;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,166,79,0.4),rgba(255,235,180,0.7),rgba(212,166,79,0.4),transparent);z-index:1;pointer-events:none;animation:scanAnim 10s cubic-bezier(0.4,0,0.6,1) infinite; }
+@keyframes scanAnim{ 0%{top:0;opacity:0;} 5%{opacity:0.8;} 48%{top:100%;opacity:0.8;} 55%,100%{top:100%;opacity:0;} }
+
+/* ===== HERO ===== */
+.as-hero{ position:relative;z-index:2;text-align:center;padding:48px 28px 0; }
+.as-hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(212,166,79,0.08);border:1px solid rgba(212,166,79,0.2);
+  border-radius:50px;padding:7px 16px;
+  font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:18px;
+  animation:badgeFloat 4s ease-in-out infinite;
+  white-space:normal;text-align:center;max-width:100%;
+  word-break:break-word;overflow-wrap:break-word;
+}
+@keyframes badgeFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+.badge-dot{ width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(212,166,79,0.9);animation:dotPulse 1.8s ease-in-out infinite; }
+@keyframes dotPulse{ 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.5);opacity:0.6;} }
+.as-hero-title{
+  font-family:var(--font-display);font-size:clamp(1.8rem,5vw,3.6rem);
+  font-weight:700;letter-spacing:2px;color:#fff;line-height:1.1;margin-bottom:14px;
+}
+.as-hero-title span{
+  background:linear-gradient(90deg,#fff 0%,#fff 30%,var(--gold-light) 45%,var(--gold) 50%,var(--gold-light) 55%,#fff 70%,#fff 100%);
+  background-size:250% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:titleShine 6s linear infinite;
+}
+@keyframes titleShine{ 0%{background-position:200% center;} 100%{background-position:-200% center;} }
+.as-hero-divider{ display:flex;align-items:center;justify-content:center;gap:16px;margin:18px auto 22px;max-width:380px; }
+.as-hero-divider::before,.as-hero-divider::after{ content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,166,79,0.4)); }
+.as-hero-divider::after{ background:linear-gradient(90deg,rgba(212,166,79,0.4),transparent); }
+.hdiv-icon{ color:var(--gold);font-size:13px;opacity:0.7; }
+.as-hero-sub{ font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:500px;margin:0 auto 36px;font-weight:300; }
+
+/* ===== MAIN ===== */
+.as-main{
+  position:relative;z-index:2;
+  max-width:480px;margin:0 auto;
+  padding:0 20px 80px;
+}
+
+/* ===== PROMPT SHELL — the single floating form container ===== */
+.prompt-shell{
+  position:relative;
+  background:rgba(5,18,35,0.72);
+  border:1px solid rgba(212,166,79,0.22);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 0 60px rgba(212,166,79,0.04) inset;
+  /* padding on all four sides — top/bottom/left/right breathing room */
+  padding:20px 20px 20px 20px;
+  /* top gold accent line */
+  animation:cardReveal 1.1s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+  box-sizing:border-box;
+  max-width:100%;
+}
+.prompt-shell::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent);
+  z-index:1;pointer-events:none;
+}
+
+/* ===== LOOKUP CARD — inner panel inside prompt-shell ===== */
+.lookup-card{
+  position:relative;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  overflow:visible;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+  animation:none;
+}
+.lookup-card::after{ display:none; }
+@keyframes cardReveal{ from{opacity:0;transform:translateY(50px) scale(0.96);} to{opacity:1;transform:translateY(0) scale(1);} }
+.lookup-card::after{ content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent); }
+.lc-body{ padding:4px 0 0;position:relative;z-index:1; }
+
+/* STATUS BAR */
+.status-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(212,166,79,0.06),rgba(255,255,255,0.01));
+  border:1px solid rgba(212,166,79,0.18);border-radius:10px;
+  position:relative;overflow:hidden;flex-wrap:wrap;
+  box-sizing:border-box;width:100%;
+}
+.status-bar .sheen{ position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(212,166,79,0.08) 48%,rgba(255,235,180,0.15) 50%,rgba(212,166,79,0.08) 52%,transparent 70%);transform:translateX(-100%);animation:foilSheen 8s ease-in-out infinite;pointer-events:none; }
+@keyframes foilSheen{ 0%,20%{transform:translateX(-100%);} 60%{transform:translateX(100%);} 100%{transform:translateX(100%);} }
+.sb-left{ display:flex;align-items:center;gap:9px;position:relative;z-index:1; }
+.sb-pip{ width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 0 3px rgba(212,166,79,0.15),0 0 14px rgba(212,166,79,0.7);animation:pip 2.8s ease-in-out infinite; }
+@keyframes pip{ 0%,100%{box-shadow:0 0 0 3px rgba(212,166,79,0.15),0 0 14px rgba(212,166,79,0.6);transform:scale(1);} 50%{box-shadow:0 0 0 7px rgba(212,166,79,0.2),0 0 26px rgba(212,166,79,0.95);transform:scale(1.2);} }
+.sb-label{ font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700; }
+.sb-clock{ position:relative;z-index:1;text-align:center; }
+.sb-time{ font-size:14px;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums;font-family:monospace; }
+.sb-time .c{ color:var(--gold);animation:cBlink 1s ease-in-out infinite; }
+@keyframes cBlink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+.sb-date{ font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:2px; }
+.sb-right{ position:relative;z-index:1;text-align:right;min-width:0;overflow:hidden; }
+.sb-sys{ font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(212,166,79,0.55);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.sb-ref{ font-size:9.5px;font-family:monospace;letter-spacing:1px;color:rgba(255,255,255,0.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+
+/* HEADING */
+.lc-heading{ margin-bottom:14px;opacity:0;animation:riseIn 0.7s ease 0.8s forwards; }
+@keyframes riseIn{ from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+.lc-eyebrow{ font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:flex;align-items:center;gap:9px; }
+.lc-eyebrow::before{ content:"";width:18px;height:1px;background:var(--gold);flex-shrink:0; }
+.lc-eyebrow-dot{ width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 7px rgba(212,166,79,0.8);animation:dotPulse 1.8s ease-in-out infinite; }
+.lc-title{ font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:1px;line-height:1.2;margin-bottom:3px; }
+.lc-sub{ font-size:11.5px;color:rgba(255,255,255,0.4);line-height:1.5;font-weight:300; }
+
+/* INPUT */
+.input-block{ margin-bottom:11px;opacity:0;animation:riseIn 0.7s ease 1s forwards; }
+.input-block label{ display:block;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:7px;font-weight:600; }
+.input-wrapper{
+  position:relative;display:flex;align-items:center;
+  background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;overflow:hidden;transition:0.3s ease;
+}
+.input-wrapper:focus-within{ border-color:var(--gold);background:rgba(212,166,79,0.04);box-shadow:0 0 0 3px rgba(212,166,79,0.08); }
+.inp-icon{ padding:0 12px;color:rgba(212,166,79,0.65);font-size:13px;flex-shrink:0;transition:color 0.25s; }
+.input-wrapper:focus-within .inp-icon{ color:var(--gold); }
+.inp-field{
+  flex:1;min-width:0;background:transparent;border:none;outline:none;
+  padding:11px 8px 11px 0;color:#fff;font-size:12.5px;
+  font-family:monospace;letter-spacing:1.5px;text-transform:uppercase;caret-color:var(--gold);
+}
+.inp-field::placeholder{ color:rgba(255,255,255,0.22);font-family:var(--font-body);font-size:11.5px;letter-spacing:0;text-transform:none; }
+.inp-clear{ padding:0 11px;color:rgba(255,255,255,0.3);font-size:12px;cursor:pointer;flex-shrink:0;transition:color 0.15s;display:none; }
+.inp-clear.visible{ display:block; }
+.inp-clear:hover{ color:#ff9090; }
+.inp-hint{ display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:10px;color:rgba(255,255,255,0.28);line-height:1.4; }
+.inp-hint i{ color:rgba(212,166,79,0.4);font-size:10px;flex-shrink:0;margin-top:1px; }
+
+/* QUICK CODES */
+.quick-codes{ display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;opacity:0;animation:riseIn 0.7s ease 1.1s forwards; }
+.qc-label{ font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.25);flex-shrink:0; }
+.qc-pill{ font-size:9px;font-family:monospace;letter-spacing:0.8px;padding:3px 9px;border-radius:20px;cursor:pointer;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);transition:0.2s ease; }
+.qc-pill:hover,.qc-pill:active{ background:rgba(212,166,79,0.1);border-color:rgba(212,166,79,0.3);color:var(--gold); }
+
+/* SUBMIT */
+.submit-btn{
+  width:100%;padding:12px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold) 0%,#c9922a 50%,var(--gold) 100%);
+  background-size:200% auto;
+  color:#fff;font-family:var(--font-display);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+  position:relative;overflow:hidden;
+  transition:background-position 0.5s ease,transform 0.25s,box-shadow 0.25s;
+  box-shadow:0 8px 24px rgba(212,166,79,0.26);margin-top:14px;
+  opacity:0;animation:riseIn 0.7s ease 1.2s forwards;
+}
+.submit-btn:hover{ background-position:right center;transform:translateY(-2px);box-shadow:0 14px 34px rgba(212,166,79,0.4); }
+.submit-btn:active{ transform:scale(0.98); }
+
+/* ERROR */
+.error-box{ display:none;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:9px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);font-size:11px;color:rgba(255,150,150,0.9);line-height:1.5;margin-top:10px; }
+.error-box.show{ display:flex; }
+.error-box i{ font-size:13px;flex-shrink:0;margin-top:1px; }
+
+/* SECURITY NOTICE — with moving green line */
+.sec-notice{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:9px;
+  background:rgba(0,0,0,0.18);border:1px solid rgba(255,255,255,0.05);
+  font-size:10.5px;color:rgba(255,255,255,0.35);line-height:1.5;margin-top:11px;
+  position:relative;overflow:hidden;
+  opacity:0;animation:riseIn 0.7s ease 1.35s forwards;
+  word-break:break-word;overflow-wrap:break-word;
+  box-sizing:border-box;width:100%;
+}
+.sec-notice span{ min-width:0;flex:1;word-break:break-word;overflow-wrap:break-word; }
+.sec-notice::before{ content:"";position:absolute;top:0;left:0;width:0;height:1px;background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:secLine 4.5s ease-in-out 2s infinite; }
+@keyframes secLine{ 0%{width:0;left:0;} 40%{width:100%;left:0;} 60%{width:100%;left:0;} 100%{width:0;left:100%;} }
+.sec-notice i{ color:#22c55e;font-size:16px;flex-shrink:0;animation:secGlow 2.4s ease-in-out infinite; }
+@keyframes secGlow{ 0%,100%{filter:drop-shadow(0 0 5px rgba(34,197,94,0.5));transform:scale(1);} 50%{filter:drop-shadow(0 0 16px rgba(34,197,94,1));transform:scale(1.15);} }
+
+/* ===== RESULT PANEL ===== */
+.result-panel{ display:none;margin-top:16px;border-top:1px solid rgba(212,166,79,0.12);padding-top:16px; }
+.result-panel.show{ display:block;animation:resultReveal 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes resultReveal{ from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+/* ===== VERIFIED BANNER — premium ===== */
+.verified-banner{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#071c31 0%,#0b2e4f 50%,#071c31 100%);
+  border:1px solid rgba(212,166,79,0.3);border-radius:14px;padding:0;margin-bottom:8px;
+}
+.verified-banner::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(212,166,79,0.07) 38%,rgba(255,235,170,0.13) 50%,rgba(212,166,79,0.07) 62%,transparent 80%);
+  background-size:200% 100%;animation:vbShimmer 4s ease-in-out infinite;
+}
+@keyframes vbShimmer{ 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+.verified-banner::after{ content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:1;background:linear-gradient(90deg,transparent 0%,var(--gold) 30%,var(--gold-light) 50%,var(--gold) 70%,transparent 100%); }
+.vb-inner{ position:relative;z-index:2;padding:16px 16px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center; }
+.vb-avatar-wrap{ position:relative;flex-shrink:0;display:grid;place-items:center;width:66px;height:66px; }
+.vb-avatar-ring{ position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(212,166,79,0.35);animation:ringPulse 3s ease-in-out infinite; }
+.vb-avatar-ring2{ position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(212,166,79,0.15);animation:ringPulse 3s ease-in-out 0.6s infinite; }
+@keyframes ringPulse{ 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.06);} }
+.vb-avatar{ width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,#9a6a20 100%);display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 0 3px rgba(212,166,79,0.2),0 6px 22px rgba(212,166,79,0.32);font-family:var(--font-display);font-size:19px;font-weight:700;color:#fff;position:relative;z-index:1; }
+.vb-info{ min-width:0; }
+.vb-eyebrow{ display:inline-flex;align-items:center;gap:5px;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(212,166,79,0.7);font-weight:700;margin-bottom:4px; }
+.vb-eyebrow-icon{ color:var(--gold);font-size:8px; }
+.vb-name{ font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.5px;margin-bottom:4px;line-height:1.1; }
+.vb-meta{ display:flex;align-items:center;gap:6px;flex-wrap:wrap; }
+.vb-caseid{ font-size:9.5px;font-family:monospace;letter-spacing:1.5px;color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:2px 7px; }
+.vb-program-tag{ font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(212,166,79,0.55);font-weight:600; }
+.vb-right{ display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0; }
+.status-pill{ display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.28);border-radius:50px;padding:5px 11px;font-size:10px;font-weight:700;color:#4ade80;white-space:nowrap;letter-spacing:0.5px; }
+.sp-dot{ width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;box-shadow:0 0 7px rgba(74,222,128,0.8);animation:spPulse 2.2s ease-in-out infinite; }
+@keyframes spPulse{ 0%,100%{box-shadow:0 0 6px rgba(74,222,128,0.7);transform:scale(1);} 50%{box-shadow:0 0 14px rgba(74,222,128,1);transform:scale(1.3);} }
+.vb-strip{ position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 16px;border-top:1px solid rgba(212,166,79,0.12);background:rgba(0,0,0,0.15);flex-wrap:wrap; }
+.vb-strip-left{ display:flex;align-items:center;gap:7px; }
+.vb-strip-icon{ color:#4ade80;font-size:11px; }
+.vb-strip-text{ font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:600; }
+.vb-strip-right{ font-size:7.5px;font-family:monospace;letter-spacing:1px;color:rgba(212,166,79,0.4); }
+
+/* TIMELINE */
+.timeline-card{ position:relative;overflow:hidden;background:rgba(7,28,49,0.5);border:1px solid rgba(212,166,79,0.15);border-radius:13px;padding:16px 16px 14px;margin-bottom:8px; }
+.timeline-card::before{ content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent);opacity:0.7; }
+.tc-head{ display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:6px; }
+.tc-title{ font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:6px; }
+.tc-ref{ font-size:8.5px;font-family:monospace;letter-spacing:1.5px;color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:4px;padding:2px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.tc-timeline{ position:relative;display:flex;align-items:flex-start;justify-content:space-between;overflow:visible; }
+.tc-rail-bg{ position:absolute;top:19px;left:0;right:0;height:2px;background:rgba(255,255,255,0.07);border-radius:2px;z-index:0;margin:0 calc(100%/10); }
+.tc-rail{ position:absolute;top:19px;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:2px;z-index:1;width:0%;transition:width 1.8s cubic-bezier(0.22,1,0.36,1);box-shadow:0 0 8px rgba(212,166,79,0.5);margin-left:calc(100%/10);max-width:calc(100% - 100%/10 * 2); }
+.tc-step{ flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:2;min-width:0; }
+.tc-node{ width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex-shrink:0; }
+.tc-step.done .tc-node{ background:linear-gradient(135deg,var(--gold),#b88a3a);border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(212,166,79,0.1),0 3px 12px rgba(212,166,79,0.28);color:#fff; }
+.tc-step.active .tc-node{ background:rgba(212,166,79,0.07);border:2px solid var(--gold);color:var(--gold); }
+.tc-step.pending .tc-node{ background:rgba(255,255,255,0.03);border:2px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.22); }
+.tc-info{ display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;width:100%;min-width:0; }
+.tc-name{ font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;line-height:1.2;word-break:break-word; }
+.tc-step.done .tc-name{ color:#fff; }
+.tc-step.active .tc-name{ color:var(--gold); }
+.tc-step.pending .tc-name{ color:rgba(255,255,255,0.24); }
+.tc-date{ font-size:7.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%; }
+.tc-step.done .tc-date{ color:rgba(212,166,79,0.5); }
+.tc-step.active .tc-date{ color:rgba(212,166,79,0.62); }
+.tc-step.pending .tc-date{ color:rgba(255,255,255,0.18); }
+.tc-badge{ display:none;font-size:7px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 5px;border-radius:20px;font-weight:700;margin-top:1px; }
+.tc-step.active .tc-badge{ display:inline-block;background:rgba(212,166,79,0.1);color:var(--gold);border:1px solid rgba(212,166,79,0.25);animation:blink 2s ease-in-out infinite; }
+@keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.45;} }
+.tc-detail{ margin-top:13px;padding:11px 12px;background:rgba(212,166,79,0.05);border:1px solid rgba(212,166,79,0.11);border-radius:9px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap; }
+.tc-detail-icon{ width:28px;height:28px;border-radius:6px;background:rgba(212,166,79,0.09);border:1px solid rgba(212,166,79,0.17);display:grid;place-items:center;flex-shrink:0; }
+.tc-detail-icon i{ color:var(--gold);font-size:11px; }
+.tc-detail-body{ flex:1;min-width:0; }
+.tc-detail-lbl{ font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.33);margin-bottom:2px; }
+.tc-detail-msg{ font-size:11.5px;color:#fff;font-weight:700;margin-bottom:3px;line-height:1.3; }
+.tc-detail-sub{ font-size:10.5px;color:rgba(255,255,255,0.42);line-height:1.6;overflow-wrap:break-word; }
+.tc-detail-sub strong{ color:rgba(255,255,255,0.72); }
+.tc-detail-time{ font-size:8px;font-family:monospace;letter-spacing:0.8px;color:rgba(212,166,79,0.48);white-space:nowrap;flex-shrink:0;align-self:flex-end; }
+
+/* PROGRESS */
+.progress-card{ position:relative;overflow:hidden;background:rgba(7,28,49,0.5);border:1px solid rgba(212,166,79,0.13);border-radius:12px;padding:14px 16px;margin-bottom:8px; }
+.progress-card::before{ content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,166,79,0.35),transparent); }
+.pc-head{ display:flex;justify-content:space-between;align-items:center;margin-bottom:9px; }
+.pc-label{ font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.38); }
+.pc-pct{ font-size:1.3rem;font-weight:700;color:var(--gold);font-family:var(--font-display); }
+.pc-track{ height:7px;background:rgba(255,255,255,0.06);border-radius:50px;overflow:hidden; }
+.pc-fill{ height:100%;border-radius:50px;width:0%;transition:width 2s cubic-bezier(0.22,1,0.36,1);background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));background-size:200% auto;animation:fillShimmer 3s linear infinite;box-shadow:0 0 10px rgba(212,166,79,0.5); }
+@keyframes fillShimmer{ 0%{background-position:200% center;} 100%{background-position:-200% center;} }
+
+/* METRICS */
+.metrics-row{ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px; }
+.metric-card{ background:rgba(7,28,49,0.5);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:13px 11px;transition:border-color 0.2s,transform 0.2s; }
+.metric-card:hover{ border-color:rgba(212,166,79,0.18);transform:translateY(-2px); }
+.mc-icon{ width:26px;height:26px;border-radius:6px;background:rgba(212,166,79,0.09);border:1px solid rgba(212,166,79,0.15);display:grid;place-items:center;margin-bottom:7px; }
+.mc-icon i{ color:var(--gold);font-size:11px; }
+.mc-label{ font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.33);margin-bottom:3px; }
+.mc-val{ font-size:0.85rem;font-weight:700;color:#fff;line-height:1.2; }
+.mc-val.gold{ color:var(--gold); }
+.mc-sub{ font-size:8px;color:rgba(255,255,255,0.26);margin-top:2px; }
+
+/* INFO GRID — always 2 col */
+.info-grid{ display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px; }
+.ig-card{ background:rgba(7,28,49,0.5);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:13px 13px;transition:border-color 0.2s,transform 0.2s; }
+.ig-card:hover{ border-color:rgba(212,166,79,0.15);transform:translateY(-1px); }
+.ig-label{ font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.33);margin-bottom:4px; }
+.ig-val{ font-size:12.5px;font-weight:700;color:#fff;word-break:break-word; }
+.ig-val.gold{ color:var(--gold); }
+.ig-sub{ font-size:8.5px;color:rgba(255,255,255,0.26);margin-top:2px; }
+
+/* ACTIONS */
+.result-actions{ display:flex;gap:8px;margin-top:4px; }
+.res-btn{ flex:1;padding:11px;border-radius:10px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s,color 0.2s; }
+.res-btn-primary{ background:linear-gradient(135deg,var(--gold),#b88a3a);border:none;color:#fff;box-shadow:0 5px 18px rgba(212,166,79,0.22); }
+.res-btn-primary:hover{ transform:translateY(-2px);box-shadow:0 9px 24px rgba(212,166,79,0.36); }
+.res-btn-secondary{ background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.58); }
+.res-btn-secondary:hover{ border-color:rgba(212,166,79,0.28);color:var(--gold); }
+.res-btn i{ font-size:11px;color:inherit; }
+
+/* ENC FOOTER — moving green line */
+.enc-footer{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:9px;
+  background:rgba(0,0,0,0.18);border:1px solid rgba(255,255,255,0.05);
+  font-size:10px;color:rgba(255,255,255,0.3);line-height:1.55;margin-top:8px;
+  position:relative;overflow:hidden;
+  word-break:break-word;overflow-wrap:break-word;
+  box-sizing:border-box;width:100%;
+}
+.enc-footer span{ min-width:0;flex:1; }
+.enc-footer::before{ content:"";position:absolute;top:0;left:0;width:0;height:1px;background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:secLine 5s ease-in-out 1.5s infinite; }
+.enc-footer i{ color:#22c55e;font-size:14px;flex-shrink:0;animation:secGlow 2.4s ease-in-out infinite; }
+
+/* SHAKE */
+@keyframes shakeField{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-3px);} 80%{transform:translateX(3px);} }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .as-shell{ margin-top:80px; padding-bottom:52px; }
+  .as-hero{ padding:32px 20px 0; }
+  .as-hero-sub{ margin-bottom:20px; font-size:12.5px; }
+  .as-main{ padding:0 18px 72px; }
+  .prompt-shell{ padding:18px 18px 18px 18px; border-radius:18px; }
+  .status-bar{ padding:8px 12px; margin-bottom:14px; }
+  .lc-heading{ margin-bottom:13px; }
+  .submit-btn{ margin-top:12px; }
+  .sec-notice{ margin-top:11px; }
+  .metrics-row{ grid-template-columns:1fr 1fr; }
+  .metrics-row .metric-card:last-child{ grid-column:1/-1; }
+  .info-grid{ grid-template-columns:1fr 1fr; }
+  .vb-inner{ grid-template-columns:auto 1fr; grid-template-rows:auto auto; padding:15px 14px 13px; gap:11px; }
+  .vb-right{ grid-column:1/-1; grid-row:3; flex-direction:row; align-items:center; }
+  .vb-strip{ padding:8px 14px; }
+  .vb-avatar{ width:46px; height:46px; font-size:16px; }
+  .vb-avatar-wrap{ width:58px; height:58px; }
+  .result-actions{ flex-direction:column; }
+  .tc-node{ width:32px; height:32px; font-size:12px; }
+  .tc-name{ font-size:8.5px; }
+  .tc-date{ display:none; }
+  .tc-rail-bg{ top:16px; }
+  .tc-rail{ top:16px; }
+  .tc-detail{ flex-direction:column; gap:7px; }
+  .tc-detail-icon{ display:none; }
+  .tc-detail-time{ align-self:flex-start; }
+}
+@media(max-width:480px){
+  .as-shell{ margin-top:76px; padding-bottom:48px; }
+  .as-main{ padding:0 16px 64px; }
+  .prompt-shell{ padding:16px 16px 16px 16px; border-radius:16px; }
+  .as-hero{ padding:26px 16px 0; }
+  .as-hero-badge{ font-size:8.5px; padding:6px 13px; margin-bottom:12px; }
+  .as-hero-title{ font-size:clamp(1.4rem,7vw,2.2rem); margin-bottom:8px; }
+  .as-hero-sub{ font-size:12px; margin-bottom:16px; }
+  .lc-title{ font-size:1.05rem; }
+  .inp-field{ font-size:12px; letter-spacing:1px; }
+  .metrics-row{ grid-template-columns:1fr 1fr; }
+  .metrics-row .metric-card:last-child{ grid-column:1/-1; }
+  .info-grid{ grid-template-columns:1fr 1fr; }
+  .ig-val{ font-size:12px; }
+  .ig-card{ padding:11px 11px; }
+  .tc-node{ width:28px; height:28px; font-size:10px; }
+  .tc-name{ font-size:7.5px; }
+  .tc-rail-bg{ top:14px; }
+  .tc-rail{ top:14px; }
+  .timeline-card{ padding:14px 12px 12px; }
+  .submit-btn{ font-size:10.5px; letter-spacing:1.5px; }
+  .enc-footer{ font-size:9.5px; }
+  .result-actions{ gap:7px; }
+}
+@media(max-width:360px){
+  .as-main{ padding:0 14px 56px; }
+  .prompt-shell{ padding:14px 14px 14px 14px; border-radius:14px; }
+  .as-hero{ padding:22px 14px 0; }
+  .tc-node{ width:24px; height:24px; font-size:9px; }
+  .tc-name{ font-size:7px; }
+  .tc-rail-bg{ top:12px; }
+  .tc-rail{ top:12px; }
+  .timeline-card{ padding:12px 10px 10px; }
+  .ig-card{ padding:10px 9px; }
+  .vb-name{ font-size:1rem; }
+  .sb-right{ display:none; }
+  .sb-clock{ flex:1; text-align:right; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="sohif.jpg" alt="SOHIF Logo">
+      <span>SOHIF</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-layer-group"></i> Programs</a>
+        <div class="dropdown">
+          <a href="programs.html#stabilization"><i class="fa-solid fa-shield-heart"></i> Emergency Stabilization</a>
+          <a href="programs.html#recovery"><i class="fa-solid fa-house-medical"></i> Recovery Housing Support</a>
+          <a href="programs.html#rehabilitation"><i class="fa-solid fa-hammer"></i> Housing Rehabilitation</a>
+          <a href="programs.html#restoration"><i class="fa-solid fa-building-circle-check"></i> Full Restoration Grant</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" onclick="return false;"><i class="fa-solid fa-cloud-bolt"></i> Disaster Recovery</a>
+        <div class="dropdown">
+          <a href="disaster.html#flood"><i class="fa-solid fa-water"></i> Flood Recovery</a>
+          <a href="disaster.html#wildfire"><i class="fa-solid fa-fire-flame-curved"></i> Wildfire Assistance</a>
+          <a href="disaster.html#hurricane"><i class="fa-solid fa-wind"></i> Hurricane Support</a>
+          <a href="disaster.html#shelter"><i class="fa-solid fa-house-circle-check"></i> Emergency Shelter</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="login.html"><i class="fa-solid fa-user-shield"></i> Grant Portal</a>
+      </div>
+      <div class="nav-item">
+        <a href="applicationstatus.html"><i class="fa-solid fa-file-circle-check"></i> Application Status</a>
+      </div>
+      <div class="nav-item">
+        <a href="resources.html"><i class="fa-solid fa-book"></i> Resources</a>
+      </div>
+      <div class="nav-item">
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </div>
+      <a href="apply.html" class="apply-btn"><i class="fa-solid fa-circle-exclamation"></i> Apply Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- PAGE -->
+<section class="as-shell">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <canvas class="stars-canvas" id="starsCanvas"></canvas>
+  <div class="scanline"></div>
+
+  <div class="as-hero">
+    <div class="as-hero-badge"><span class="badge-dot"></span> Secure Federal Portal &nbsp;·&nbsp; Real-Time Status</div>
+    <h1 class="as-hero-title"><span>APPLICATION STATUS</span></h1>
+    <div class="as-hero-divider"><span class="hdiv-icon"><i class="fa-solid fa-shield-halved"></i></span></div>
+    <p class="as-hero-sub">Enter your SOHIF application code to retrieve your real-time grant status, disbursement stage, and full case record.</p>
+  </div>
+
+  <div class="as-main">
+    <div class="prompt-shell">
+
+    <!-- LOOKUP CARD -->
+    <div class="lookup-card" id="lookupCard">
+      <div class="lc-body">
+        <div class="status-bar">
+          <span class="sheen"></span>
+          <div class="sb-left"><span class="sb-pip"></span><span class="sb-label">System Online</span></div>
+          <div class="sb-clock">
+            <div class="sb-time"><span id="tHH">00</span><span class="c">:</span><span id="tMM">00</span><span class="c">:</span><span id="tSS">00</span></div>
+            <div class="sb-date" id="tDate">—</div>
+          </div>
+          <div class="sb-right">
+            <div class="sb-sys">SOHIF · Lookup Portal</div>
+            <div class="sb-ref">AES-256 ENCRYPTED</div>
+          </div>
+        </div>
+        <div class="lc-heading">
+          <div class="lc-eyebrow"><span class="lc-eyebrow-dot"></span> Grant Lookup System</div>
+          <div class="lc-title">Track Your Application</div>
+          <div class="lc-sub">Provide your unique case identifier to access your real-time disbursement record.</div>
+        </div>
+        <div class="input-block">
+          <label for="codeInput">Application Code / Case ID</label>
+          <div class="input-wrapper" id="inputWrapper">
+            <i class="fa-solid fa-magnifying-glass inp-icon"></i>
+            <input type="text" id="codeInput" class="inp-field" placeholder="e.g. SOHIF-2026-AX88422" maxlength="22" autocomplete="off" spellcheck="false" inputmode="text">
+            <span class="inp-clear" id="inpClear"><i class="fa-solid fa-xmark"></i></span>
+          </div>
+          <div class="inp-hint"><i class="fa-solid fa-circle-info"></i> Your code is in your confirmation email or grant portal. Format: SOHIF-YYYY-XXXXXX</div>
+        </div>
+        <div class="quick-codes">
+          <span class="qc-label">Demo:</span>
+          <span class="qc-pill" data-code="SOHIF-2026-AX88422">SOHIF-2026-AX88422</span>
+        </div>
+        <button class="submit-btn" id="submitBtn">
+          <i class="fa-solid fa-shield-halved"></i>
+          Retrieve Application Status
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+        <div class="error-box" id="errorBox">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span id="errorMsg">Application code not found. Please verify your code and try again.</span>
+        </div>
+        <div class="sec-notice">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>This lookup is encrypted and logged under federal protocol. Only authorised case IDs return results. Unauthorised access attempts are monitored and subject to investigation.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT PANEL -->
+    <div class="result-panel" id="resultPanel">
+      <div class="verified-banner">
+        <div class="vb-inner">
+          <div class="vb-avatar-wrap">
+            <div class="vb-avatar-ring"></div>
+            <div class="vb-avatar-ring2"></div>
+            <div class="vb-avatar" id="vbInitials">--</div>
+          </div>
+          <div class="vb-info">
+            <div class="vb-eyebrow"><i class="fa-solid fa-shield-halved vb-eyebrow-icon"></i> Verified Grant Beneficiary</div>
+            <div class="vb-name" id="vbName">—</div>
+            <div class="vb-meta">
+              <div class="vb-caseid" id="vbCase">—</div>
+              <div class="vb-program-tag" id="vbProgram">—</div>
+            </div>
+          </div>
+          <div class="vb-right">
+            <div class="status-pill"><span class="sp-dot"></span><span id="vbStatus">Active</span></div>
+          </div>
+        </div>
+        <div class="vb-strip">
+          <div class="vb-strip-left"><i class="fa-solid fa-circle-check vb-strip-icon"></i><span class="vb-strip-text">Identity Verified · Record Authenticated</span></div>
+          <div class="vb-strip-right">SOHIF · FEDERAL REGISTRY</div>
+        </div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="tc-head">
+          <div class="tc-title"><i class="fa-solid fa-route"></i> Application Timeline</div>
+          <div class="tc-ref" id="tcRef">—</div>
+        </div>
+        <div class="tc-timeline">
+          <div class="tc-rail-bg"></div>
+          <div class="tc-rail" id="tcRail"></div>
+          <div class="tc-step done"><div class="tc-node"><i class="fa-solid fa-check"></i></div><div class="tc-info"><div class="tc-name">Applied</div><div class="tc-date" id="td1">—</div><div class="tc-badge">Done</div></div></div>
+          <div class="tc-step done"><div class="tc-node"><i class="fa-solid fa-check"></i></div><div class="tc-info"><div class="tc-name">Reviewed</div><div class="tc-date" id="td2">—</div><div class="tc-badge">Done</div></div></div>
+          <div class="tc-step done"><div class="tc-node"><i class="fa-solid fa-check"></i></div><div class="tc-info"><div class="tc-name">Approved</div><div class="tc-date" id="td3">—</div><div class="tc-badge">Done</div></div></div>
+          <div class="tc-step active"><div class="tc-node"><i class="fa-solid fa-money-bill-transfer"></i></div><div class="tc-info"><div class="tc-name">Disbursing</div><div class="tc-date" id="td4">In Progress</div><div class="tc-badge">Active</div></div></div>
+          <div class="tc-step pending"><div class="tc-node"><i class="fa-solid fa-flag-checkered"></i></div><div class="tc-info"><div class="tc-name">Complete</div><div class="tc-date" id="td5">—</div><div class="tc-badge">Pending</div></div></div>
+        </div>
+        <div class="tc-detail">
+          <div class="tc-detail-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+          <div class="tc-detail-body">
+            <div class="tc-detail-lbl">Current Stage</div>
+            <div class="tc-detail-msg">Active Disbursement — Tier 1 Node</div>
+            <div class="tc-detail-sub">Funds releasing in scheduled tranches. Next disbursement within <strong>7 business days</strong>. Keep linked bank account active.</div>
+          </div>
+          <div class="tc-detail-time" id="tcTimestamp">—</div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="pc-head"><div class="pc-label">Disbursement Progress</div><div class="pc-pct" id="pcPct">0%</div></div>
+        <div class="pc-track"><div class="pc-fill" id="pcFill"></div></div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card"><div class="mc-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="mc-label">Application Date</div><div class="mc-val" id="mcAppDate">—</div><div class="mc-sub">Submission received</div></div>
+        <div class="metric-card"><div class="mc-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="mc-label">Expiry Date</div><div class="mc-val" id="mcExpiry">—</div><div class="mc-sub" id="mcDays">—</div></div>
+        <div class="metric-card"><div class="mc-icon"><i class="fa-solid fa-chart-pie"></i></div><div class="mc-label">Disbursement Stage</div><div class="mc-val gold">Step 4 / 5</div><div class="mc-sub">Active disbursing</div></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="ig-card"><div class="ig-label">Total Grant Amount</div><div class="ig-val gold" id="igAmount">—</div><div class="ig-sub">Approved disbursement</div></div>
+        <div class="ig-card"><div class="ig-label">Disbursed To Date</div><div class="ig-val gold" id="igDisbursed">—</div><div class="ig-sub">As of today</div></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="res-btn res-btn-primary" onclick="window.location.href='login.html'"><i class="fa-solid fa-lock"></i> Go To Login Page</button>
+        <button class="res-btn res-btn-secondary" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> New Lookup</button>
+      </div>
+
+      <div class="enc-footer">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>This record is encrypted, verified, and updated in real time under federal protocol. Status data is read-only. Any attempt to tamper with or falsify application records is subject to prosecution.</span>
+      </div>
+    </div><!-- /result-panel -->
+
+    </div><!-- /prompt-shell -->
+  </div><!-- /as-main -->
+</section>
+
+<!-- FOOTER -->
+<footer class="elite-footer">
+  <div class="footer-top">
+    <div class="footer-top-content">
+      <h2>Need Emergency Housing Assistance?</h2>
+      <p>Apply for structured disaster housing support, recovery grants, and humanitarian assistance programs — serving both US and European applicants under bilateral grant authority.</p>
+      <div class="footer-top-buttons">
+        <a href="apply.html" class="footer-btn primary-btn"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        <a href="index.html" class="footer-btn secondary-btn">SILVER OAK HOUSING INITIATIVE FUND</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="sohif.jpg" alt="SOHIF Logo">
+        <div>
+          <h3 style="color:white;font-size:1.1rem;margin-bottom:3px;">SOHIF</h3>
+          <span>US&#x2013;European Bilateral Grant Authority</span>
+        </div>
+      </div>
+      <p>Silver Oak Housing Initiative Fund operates as a US&#x2013;European bilateral housing grant authority under both US federal frameworks (FEMA, HUD, SBA) and EU grant standards (ERDF, Horizon Europe, ESF+). Supporting disaster-affected families through structured housing assistance and long-term recovery programs.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#stabilization">Emergency Stabilization</a></li>
+        <li><a href="programs.html#recovery">Housing Recovery Support</a></li>
+        <li><a href="programs.html#rehabilitation">Structural Rehabilitation</a></li>
+        <li><a href="programs.html#restoration">Full Restoration Grants</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="disaster.html">Disaster Recovery</a></li>
+        <li><a href="resources.html#counseling">Housing Counseling</a></li>
+        <li><a href="disaster.html#shelter">Emergency Shelters</a></li>
+        <li><a href="resources.html#community">Community Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="non-discrimination.html">Non-Discrimination</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Silver Oak Housing Initiative Fund (SOHIF) &middot; US&#x2013;European Bilateral Grant Authority. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* NAVBAR */
+const hamburger=document.getElementById("hamburger"),navLinks=document.getElementById("navLinks"),overlay=document.getElementById("overlay");
+hamburger.addEventListener("click",()=>{hamburger.classList.toggle("active");navLinks.classList.toggle("active");overlay.classList.toggle("active");});
+function closeMenu(){hamburger.classList.remove("active");navLinks.classList.remove("active");overlay.classList.remove("active");}
+overlay.addEventListener("click",closeMenu);
+document.querySelectorAll(".nav-item").forEach(item=>{item.addEventListener("click",(e)=>{if(window.innerWidth<=992){const dd=item.querySelector(".dropdown");if(dd&&dd.contains(e.target))return;item.classList.toggle("open");}});});
+window.addEventListener("resize",()=>{if(window.innerWidth>992)closeMenu();});
+
+/* STAR FIELD */
+(function(){
+  const canvas=document.getElementById("starsCanvas"),ctx=canvas.getContext("2d");
+  let W,H,stars=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  function mkStar(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+0.3,a:Math.random(),da:(Math.random()-0.5)*0.006,speed:Math.random()*0.15+0.05};}
+  function init(){resize();stars=[];for(let i=0;i<(window.innerWidth<600?55:100);i++)stars.push(mkStar());}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.a+=s.da;if(s.a<=0||s.a>=1)s.da*=-1;
+      s.y-=s.speed;if(s.y<-2){s.y=H+2;s.x=Math.random()*W;}
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(212,166,79,${s.a*0.7})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  init();draw();window.addEventListener("resize",init);
+})();
+
+/* LIVE CLOCK */
+(function(){
+  const hh=document.getElementById("tHH"),mm=document.getElementById("tMM"),ss=document.getElementById("tSS"),dateEl=document.getElementById("tDate");
+  if(!hh)return;
+  const tFmt=new Intl.DateTimeFormat("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  const dFmt=new Intl.DateTimeFormat("en-US",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+  const zFmt=new Intl.DateTimeFormat("en-US",{timeZoneName:"short"});
+  function tick(){
+    const now=new Date();
+    const tp=tFmt.formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});
+    hh.textContent=tp.hour==="24"?"00":tp.hour;mm.textContent=tp.minute;ss.textContent=tp.second;
+    const dp=dFmt.formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});
+    const tz=(zFmt.formatToParts(now).find(p=>p.type==="timeZoneName")||{}).value||"";
+    dateEl.textContent=`${(dp.weekday||"").toUpperCase()} · ${dp.day} ${(dp.month||"").toUpperCase()} ${dp.year} · ${tz}`;
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ============================================================
+   CASE DATABASE
+   ============================================================
+   HOW TO ADD A NEW CASE:
+   Copy one of the blocks below, paste it after the last entry
+   (before the closing }; ), add a comma after the previous
+   entry's closing brace, then fill in all the fields.
+
+   FIELD GUIDE:
+   ┌─────────────────┬────────────────────────────────────────────────────┐
+   │ name            │ Full name of the applicant                         │
+   │ initials        │ 2-letter initials shown in the avatar circle       │
+   │ program         │ Grant program name displayed under the name        │
+   │ status          │ Short status string shown in the green pill        │
+   │ currentStage    │ Label shown in the timeline detail box             │
+   │ stageDetail     │ One-line description of the current stage          │
+   │ nextAction      │ What happens next (shown in the detail sub-text)   │
+   │ amount          │ Total approved grant amount                        │
+   │ disbursed       │ Amount disbursed so far                            │
+   │ pct             │ Number (0-100) — disbursement % for the bar        │
+   │ appDate         │ Date application was submitted                     │
+   │ applied         │ Date shown under "Applied" on timeline             │
+   │ reviewed        │ Date shown under "Reviewed" on timeline            │
+   │ approved        │ Date shown under "Approved" on timeline            │
+   │ expiry          │ Grant expiry / completion target date              │
+   │ daysLeft        │ Text shown under the expiry date metric card       │
+   │ timelineStep    │ Which step is "active": 1=Applied 2=Reviewed       │
+   │                 │ 3=Approved 4=Disbursing 5=Complete                 │
+   └─────────────────┴────────────────────────────────────────────────────┘
+
+   EXAMPLE — add a new case like this:
+
+   "SOHIF-2026-WM86360": {
+     name:         "William Perry Knapp Jr.",
+     initials:     "GW",
+     program:      "Full Restoration Grant · EU",
+     status:       "Active · Under Review",
+     currentStage: "Document Review — Stage 2",
+     stageDetail:  "Case officer reviewing supporting documents.",
+     nextAction:   "Approval decision expected within <strong>10 business days</strong>.",
+     amount:       "$22,000.00",
+     disbursed:    "$0.00",
+     pct:          20,
+     appDate:      "01 May 2026",
+     applied:      "01 May 2026",
+     reviewed:     "In Progress",
+     approved:     "—",
+     expiry:       "01 May 2027",
+     daysLeft:     "336 days remaining",
+     timelineStep: 2
+   }
+   ============================================================ */
+
+const CASES = {
+
+  "SOHIF-2026-WM86360": {
+    name:         "William Perry Knapp Jr.",
+    initials:     "WK",
+    program:      "Innovation Fund · Federal",
+    status:       "Active · Disbursing",
+    currentStage: "Active Disbursement — Tier 1 Node",
+    stageDetail:  "Funds releasing in scheduled tranches.",
+    nextAction:   "Disbursement <strong> Immediately</strong> after processing fee is confirmed. Keep linked bank account active.",
+    amount:       "$2,000,000",
+    disbursed:    "$2,000,000",
+    pct:          90,
+    appDate:      "14 May 2026",
+    applied:      "14 May 2026",
+    reviewed:     "24 May 2026",
+    approved:     "27 May 2026",
+    expiry:       "05 Jun 2026",
+    daysLeft:     "3 days remaining",
+    timelineStep: 4
+  },
+
+  "SOHIF-2026-AH44712": {
+    name:         "Arther Holmes",
+    initials:     "AH",
+    program:      "Innovation Fund · Federal",
+    status:       "Active · Disbursing",
+    currentStage: "Active Disbursement — Tier 1 Node",
+    stageDetail:  "Funds releasing in scheduled tranches.",
+    nextAction:   "Disbursement <strong> Immediately</strong> after processing fee is confirmed. Keep linked bank account active.",
+    amount:       "$2,000,000",
+    disbursed:    "$2,000,000",
+    pct:          90,
+    appDate:      "19 May 2026",
+    applied:      "19 May 2026",
+    reviewed:     "28 May 2026",
+    approved:     "28 May 2026",
+    expiry:       "05 Jun 2026",
+    daysLeft:     "3 days remaining",
+    timelineStep: 4
+  },
+
+  "SOHIF-2025-ZRft$30091": {
+    name:         "Emmanuel Okafor",
+    initials:     "EO",
+    program:      "Housing Rehabilitation · Federal",
+    status:       "Active · Disbursing",
+    currentStage: "Rehabilitation Fund Release — Phase 1",
+    stageDetail:  "Phase 1 rehabilitation funds released. Awaiting contractor confirmation.",
+    nextAction:   "Phase 2 funds release upon submission of contractor completion report within <strong>21 business days</strong>.",
+    amount:       "₦6,200,000",
+    disbursed:    "₦2,480,000",
+    pct:          40,
+    appDate:      "15 Nov 2025",
+    applied:      "15 Nov 2025",
+    reviewed:     "01 Dec 2025",
+    approved:     "20 Dec 2025",
+    expiry:       "15 Nov 2026",
+    daysLeft:     "177 days remaining",
+    timelineStep: 4
+  }
+
+  /* ── ADD NEW CASES BELOW THIS LINE ──────────────────────────
+     Remember: add a comma after the closing } of the entry above,
+     then paste your new entry block.
+  ─────────────────────────────────────────────────────────── */
+
+};
+
+/* INPUT */
+const codeInput=document.getElementById("codeInput"),inpClear=document.getElementById("inpClear");
+codeInput.addEventListener("input",function(){
+  const pos=this.selectionStart;
+  this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-]/g,"");
+  try{this.setSelectionRange(pos,pos);}catch(e){}
+  inpClear.classList.toggle("visible",this.value.length>0);
+  document.getElementById("errorBox").classList.remove("show");
+});
+inpClear.addEventListener("click",()=>{codeInput.value="";inpClear.classList.remove("visible");codeInput.focus();document.getElementById("errorBox").classList.remove("show");});
+document.querySelectorAll(".qc-pill").forEach(pill=>{
+  pill.addEventListener("click",()=>{codeInput.value=pill.dataset.code;inpClear.classList.add("visible");codeInput.focus();document.getElementById("errorBox").classList.remove("show");});
+});
+document.getElementById("submitBtn").addEventListener("click",doLookup);
+codeInput.addEventListener("keydown",e=>{if(e.key==="Enter")doLookup();});
+
+function doLookup(){
+  const raw=codeInput.value.trim().toUpperCase();
+  const btn=document.getElementById("submitBtn");
+  const errEl=document.getElementById("errorBox"),errMsg=document.getElementById("errorMsg");
+  errEl.classList.remove("show");
+  if(!raw){shake(document.getElementById("inputWrapper"));errMsg.textContent="Please enter your Application Code to continue.";errEl.classList.add("show");return;}
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Searching Federal Records...';
+  btn.style.pointerEvents="none";btn.style.opacity="0.75";
+  setTimeout(()=>{
+    const data=CASES[raw];
+    if(data){
+      btn.innerHTML='<i class="fa-solid fa-circle-check"></i>&nbsp; Record Located';
+      btn.style.background="linear-gradient(135deg,#16a34a,#22c55e)";btn.style.opacity="1";btn.style.boxShadow="0 8px 24px rgba(34,197,94,0.3)";
+      setTimeout(()=>{btn.innerHTML='<i class="fa-solid fa-shield-halved"></i> Retrieve Application Status <i class="fa-solid fa-arrow-right-long"></i>';btn.style.background="";btn.style.boxShadow="";btn.style.pointerEvents="";btn.style.opacity="";},3000);
+      populateResult(raw,data);
+    }else{
+      btn.innerHTML='<i class="fa-solid fa-shield-halved"></i> Retrieve Application Status <i class="fa-solid fa-arrow-right-long"></i>';
+      btn.style.background="";btn.style.pointerEvents="";btn.style.opacity="";
+      errMsg.textContent=`No record found for "${raw}". Please verify your application code.`;
+      errEl.classList.add("show");shake(document.getElementById("inputWrapper"));
+    }
+  },1800);
+}
+
+function populateResult(code,d){
+  document.getElementById("vbInitials").textContent=d.initials;
+  document.getElementById("vbName").textContent=d.name;
+  document.getElementById("vbCase").textContent=code;
+  document.getElementById("vbStatus").textContent=d.status;
+  document.getElementById("vbProgram").textContent=d.program;
+  document.getElementById("tcRef").textContent=code;
+  document.getElementById("td1").textContent=d.applied;
+  document.getElementById("td2").textContent=d.reviewed;
+  document.getElementById("td3").textContent=d.approved;
+  document.getElementById("td5").textContent=d.expiry;
+
+  /* Update timeline step states based on per-case timelineStep */
+  const stepLabels=["Applied","Reviewed","Approved","Disbursing","Complete"];
+  const stepIcons=["fa-check","fa-check","fa-check","fa-money-bill-transfer","fa-flag-checkered"];
+  document.querySelectorAll(".tc-step").forEach((s,i)=>{
+    s.classList.remove("done","active","pending");
+    const node=s.querySelector(".tc-node");
+    node.innerHTML="";
+    const icon=document.createElement("i");
+    icon.className="fa-solid "+stepIcons[i];
+    node.appendChild(icon);
+    if(i+1 < d.timelineStep){ s.classList.add("done"); node.innerHTML='<i class="fa-solid fa-check"></i>'; }
+    else if(i+1 === d.timelineStep){ s.classList.add("active"); }
+    else{ s.classList.add("pending"); }
+  });
+
+  /* Per-case stage detail text */
+  document.querySelector(".tc-detail-msg").textContent=d.currentStage;
+  document.querySelector(".tc-detail-sub").innerHTML=d.stageDetail+" "+d.nextAction;
+
+  setTimeout(()=>{
+    /* Rail width: (timelineStep-1) / 4 of the full width */
+    const railPct=Math.min(100,((d.timelineStep-1)/4)*100);
+    document.getElementById("tcRail").style.width=railPct+"%";
+  },500);
+
+  const tsFmt=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  document.getElementById("tcTimestamp").textContent=tsFmt.format(new Date());
+  document.getElementById("pcPct").textContent="0%";
+  let cur=0;const ci=setInterval(()=>{cur+=2;if(cur>=d.pct){cur=d.pct;clearInterval(ci);}document.getElementById("pcPct").textContent=cur+"%";},28);
+  setTimeout(()=>{document.getElementById("pcFill").style.width=d.pct+"%";},600);
+  document.getElementById("mcAppDate").textContent=d.appDate;
+  document.getElementById("mcExpiry").textContent=d.expiry;
+  document.getElementById("mcDays").textContent=d.daysLeft;
+  document.getElementById("igAmount").textContent=d.amount;
+  document.getElementById("igDisbursed").textContent=d.disbursed;
+
+  /* Update disbursement stage metric dynamically */
+  document.querySelector(".metric-card:nth-child(3) .mc-val").textContent="Step "+d.timelineStep+" / 5";
+  document.querySelector(".metric-card:nth-child(3) .mc-sub").textContent=d.status;
+
+  const panel=document.getElementById("resultPanel");
+  panel.style.display="block";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    panel.classList.add("show");
+    setTimeout(()=>{
+      const navH=document.querySelector(".navbar").offsetHeight;
+      const top=panel.getBoundingClientRect().top+window.scrollY-navH-16;
+      window.scrollTo({top,behavior:"smooth"});
+    },120);
+  }));
+  document.querySelectorAll(".tc-step").forEach((s,i)=>{
+    s.style.opacity="0";s.style.transform="translateY(10px)";s.style.transition="opacity 0.5s ease,transform 0.5s ease";
+    setTimeout(()=>{s.style.opacity="1";s.style.transform="translateY(0)";},350+i*120);
+  });
+}
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  const panel=document.getElementById("resultPanel");
+  panel.classList.remove("show");
+  setTimeout(()=>{panel.style.display="none";},500);
+  codeInput.value="";inpClear.classList.remove("visible");
+  document.getElementById("errorBox").classList.remove("show");
+  document.getElementById("tcRail").style.width="0%";
+  document.getElementById("pcFill").style.width="0%";
+  document.getElementById("pcPct").textContent="0%";
+  document.querySelectorAll(".tc-step").forEach(s=>{s.style.opacity="";s.style.transform="";});
+  codeInput.focus();
+  document.querySelector(".as-hero").scrollIntoView({behavior:"smooth"});
+});
+
+function shake(el){el.style.animation="none";void el.offsetWidth;el.style.animation="shakeField 0.45s cubic-bezier(0.36,0.07,0.19,0.97)";setTimeout(()=>{el.style.animation="";},600);}
+
+(function(){const p=new URLSearchParams(window.location.search),c=p.get("code");if(c){codeInput.value=c.toUpperCase();inpClear.classList.add("visible");doLookup();}})();
+</script>
+</body>
+</html>
